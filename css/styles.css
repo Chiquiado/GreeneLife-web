@@ -1,0 +1,225 @@
+/* =====================================================================
+   GREENLIFE — HOJA DE ESTILOS
+   ---------------------------------------------------------------------
+   Este archivo está escrito "mobile-first": primero se escriben los
+   estilos para celular y después, dentro de @media (min-width: ...),
+   se agregan los cambios para pantallas más grandes.
+
+   Índice:
+     1. Colores y medidas (variables)
+     2. Base: reinicio y tipografía
+     3. Utilidades: contenedor, botones, enlaces con flecha, marcadores de foto
+     4. Secciones de la página (se agregan en orden)
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. COLORES Y MEDIDAS (variables CSS)
+   ---------------------------------------------------------------------
+   Las variables se declaran en :root y se usan con var(--nombre).
+   Si quieres cambiar un color en TODO el sitio, cámbialo solo aquí.
+
+   Contraste medido (WCAG AA pide 4.5:1 en texto normal y 3:1 en texto grande):
+     blanco sobre --verde (#4aa177) ............ 3.16:1  ✗ no alcanza para texto normal
+     blanco sobre --verde-boton (#2f7a55) ...... 5.20:1  ✓ por eso los botones usan este verde
+     blanco sobre --verde-oscuro (#1b4a33) ..... 10.1:1  ✓ portada y pie de página
+     --azul (#4684ad) sobre blanco ............. 4.07:1  ✗ no alcanza para texto normal
+     --azul-enlace (#33698f) sobre blanco ...... 5.90:1  ✓ por eso los enlaces usan este azul
+     --texto-suave (#5c6863) sobre blanco ...... 5.81:1  ✓
+     --verde-claro (#8ece6e) sobre verde oscuro  5.40:1  ✓
+   ===================================================================== */
+:root {
+  /* --- Colores de la marca (tomados del logo) --- */
+  --verde: #4aa177;          /* verde principal: acentos, íconos, títulos grandes */
+  --verde-claro: #8ece6e;    /* verde claro: detalles y efectos al pasar el mouse */
+  --azul: #4684ad;           /* azul: color secundario de apoyo */
+
+  /* --- Versiones más oscuras para que el texto se lea bien (accesibilidad) --- */
+  --verde-boton: #2f7a55;        /* botones y fondos que llevan texto blanco */
+  --verde-boton-hover: #2a6e4c;  /* botón al pasar el mouse */
+  --verde-oscuro: #1b4a33;       /* portada */
+  --verde-noche: #12301f;        /* pie de página (aún más oscuro) */
+  --azul-enlace: #33698f;        /* enlaces de texto */
+
+  /* --- Grises neutros --- */
+  --texto: #1f2a25;          /* texto principal (casi negro, con un toque verde) */
+  --texto-suave: #5c6863;    /* texto secundario */
+  --borde: #dfe6e2;          /* líneas y bordes */
+  --fondo-suave: #f4f7f5;    /* fondo gris muy claro para alternar secciones */
+  --blanco: #ffffff;
+
+  /* --- Medidas reutilizables --- */
+  --ancho-max: 1200px;       /* ancho máximo del contenido */
+  --radio: 14px;             /* redondeo de esquinas */
+  --sombra: 0 10px 30px rgba(18, 48, 31, 0.08);
+  --alto-barra: 72px;        /* alto de la barra superior */
+  --fuente: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+
+/* =====================================================================
+   2. BASE
+   ===================================================================== */
+
+/* box-sizing: border-box hace que el padding no agrande las cajas (más fácil de calcular) */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;                         /* desplazamiento suave al usar el menú */
+  scroll-padding-top: calc(var(--alto-barra) + 8px); /* evita que la barra fija tape el título de la sección */
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: 1.0625rem;      /* 17px: cómodo de leer en celular */
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--blanco);
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+
+/* Los íconos SVG usan trazo (línea) del color del texto */
+svg use { stroke: currentColor; }
+.icono {
+  width: 24px; height: 24px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+h1, h2, h3, h4 { margin: 0 0 .5em; line-height: 1.15; font-weight: 800; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); letter-spacing: -.01em; }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1em; }
+
+a { color: var(--azul-enlace); text-underline-offset: 3px; }
+a:hover { color: var(--verde-boton-hover); }
+
+/* Foco visible: el contorno azul que aparece al navegar con Tab.
+   Nunca lo quites: es como el "cursor" de quien no usa mouse. */
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Enlace "Saltar al contenido": escondido arriba hasta que recibe el foco */
+.salto {
+  position: absolute; left: 16px; top: -60px; z-index: 200;
+  background: var(--verde-boton); color: var(--blanco);
+  padding: 10px 16px; border-radius: 8px; font-weight: 700;
+}
+.salto:focus { top: 12px; color: var(--blanco); }
+
+/* Texto solo para lectores de pantalla (invisible en pantalla) */
+.solo-lector {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+
+/* =====================================================================
+   3. UTILIDADES
+   ===================================================================== */
+
+/* Contenedor: centra el contenido y deja 16px de margen a los lados en celular */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+@media (min-width: 768px) { .contenedor { padding-inline: 32px; } }
+
+/* Espaciado vertical de cada sección */
+.seccion { padding-block: 72px; }
+@media (min-width: 1024px) { .seccion { padding-block: 104px; } }
+.seccion--suave { background: var(--fondo-suave); }
+
+/* Encabezado de sección: etiqueta pequeña + título + descripción */
+.encabezado { max-width: 720px; margin-bottom: 40px; }
+.encabezado--centro { margin-inline: auto; text-align: center; }
+.etiqueta {
+  display: inline-block; margin-bottom: 12px;
+  font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--verde-boton);
+}
+.encabezado h2 { color: var(--texto); }
+.encabezado h2 .acento { color: var(--verde); } /* el verde de marca solo en texto grande (cumple 3:1) */
+.encabezado p { color: var(--texto-suave); font-size: 1.125rem; }
+
+/* --- Botones ---
+   min-height: 48px garantiza que sean fáciles de tocar con el dedo */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 24px;
+  border: 2px solid transparent; border-radius: 999px;
+  font: inherit; font-weight: 800; font-size: 1rem; line-height: 1.2;
+  text-decoration: none; cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+}
+.boton:active { transform: translateY(1px); }
+.boton .icono { width: 20px; height: 20px; }
+
+/* Botón principal: verde oscurecido para que el texto blanco tenga buen contraste */
+.boton--principal { background: var(--verde-boton); color: var(--blanco); }
+.boton--principal:hover { background: var(--verde-boton-hover); color: var(--blanco); }
+
+/* Botón claro: para usar sobre fondos oscuros (portada) */
+.boton--claro { background: var(--blanco); color: var(--verde-oscuro); }
+.boton--claro:hover { background: var(--verde-claro); color: var(--texto); }
+
+/* Botón con borde: secundario */
+.boton--borde { border-color: currentColor; background: transparent; color: var(--verde-boton); }
+.boton--borde:hover { background: var(--verde-boton); border-color: var(--verde-boton); color: var(--blanco); }
+
+/* --- Enlace de acción con flecha: "Conocer más →" ---
+   La flecha se mueve un poco a la derecha al pasar el mouse */
+.enlace-flecha {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-weight: 800; color: var(--verde-boton); text-decoration: none;
+}
+.enlace-flecha .icono { width: 18px; height: 18px; transition: transform .2s; }
+.enlace-flecha:hover { color: var(--verde-boton-hover); text-decoration: underline; }
+.enlace-flecha:hover .icono { transform: translateX(4px); }
+
+/* --- Marcadores de foto ---
+   Mientras no haya fotos reales usamos un bloque con degradado y la leyenda "FOTO: ...".
+   Para reemplazarlo, cambia el <div class="foto">...</div> por una etiqueta <img> (ver README). */
+.foto {
+  position: relative;
+  display: flex; align-items: flex-end;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radio);
+  background:
+    /* rayas suaves para que se note que es un marcador */
+    repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 14px, transparent 14px 28px),
+    linear-gradient(135deg, var(--verde) 0%, var(--azul) 100%);
+}
+.foto__leyenda {
+  margin: 12px; padding: 6px 12px;
+  background: rgba(18, 48, 31, .82); color: var(--blanco);
+  border-radius: 999px;
+  font-size: .8rem; font-weight: 700; letter-spacing: .02em;
+}
+/* Cuando ya pongas fotos reales: */
+.foto-real { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radio); }
+
+
+/* =====================================================================
+   4. SECCIONES DE LA PÁGINA
+   ===================================================================== */
+
+
+/* =====================================================================
+   MOVIMIENTO REDUCIDO
+   Si la persona pidió a su sistema "reducir movimiento", quitamos animaciones.
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto; }
+}
