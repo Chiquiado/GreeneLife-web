@@ -282,6 +282,105 @@
       </div>
     </section>
 
+    <!-- =================================================================
+         5. CÓMO FUNCIONA — 3 pasos
+         <ol> es una lista ORDENADA: el orden importa (paso 1, 2, 3).
+         ================================================================= -->
+    <section class="seccion seccion--suave" id="como-funciona" aria-labelledby="como-titulo">
+      <div class="contenedor">
+        <div class="encabezado encabezado--centro">
+          <span class="etiqueta">Cómo funciona</span>
+          <h2 id="como-titulo">Tu sistema solar en <span class="acento">3 pasos</span></h2>
+          <p>Te acompañamos desde la primera llamada hasta que empiezas a ahorrar.</p>
+        </div>
+
+        <ol class="pasos">
+          <li class="paso">
+            <span class="paso__numero" aria-hidden="true">1</span>
+            <svg class="icono paso__icono" aria-hidden="true"><use href="#i-cotizar"/></svg>
+            <h3>Cotización gratis</h3>
+            <p>Cuéntanos cuánto pagas de luz o mándanos una foto de tu recibo de CFE. Analizamos tu consumo y te proponemos el sistema adecuado, sin costo.</p>
+          </li>
+          <li class="paso">
+            <span class="paso__numero" aria-hidden="true">2</span>
+            <svg class="icono paso__icono" aria-hidden="true"><use href="#i-instalar"/></svg>
+            <h3>Instalación</h3>
+            <p>Nuestro equipo instala los paneles, el inversor y todo lo necesario, cuidando la seguridad de tu casa o negocio.</p>
+          </li>
+          <li class="paso">
+            <span class="paso__numero" aria-hidden="true">3</span>
+            <svg class="icono paso__icono" aria-hidden="true"><use href="#i-ahorro"/></svg>
+            <h3>Ahorro</h3>
+            <p>Empiezas a generar tu propia energía y a notar la diferencia en tu recibo. Te damos mantenimiento para que tu sistema siga rindiendo.</p>
+          </li>
+        </ol>
+
+        <div class="como__accion">
+          <a class="enlace-flecha" href="#contacto">
+            Empieza con tu cotización gratis <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. CALCULADORA DE AHORRO
+         El cálculo lo hace main.js cada vez que cambias un valor.
+         ================================================================= -->
+    <section class="seccion" id="ahorro" aria-labelledby="ahorro-titulo">
+      <div class="contenedor calculadora">
+        <div class="calculadora__formulario">
+          <span class="etiqueta">Calculadora de ahorro</span>
+          <h2 id="ahorro-titulo">¿Cuánto podrías <span class="acento">ahorrar</span>?</h2>
+          <p class="calculadora__intro">Escribe cuánto pagas de luz y elige qué parte de tu consumo quieres cubrir con energía solar.</p>
+
+          <!-- Cada <label> está unido a su campo con for="..." = id="...":
+               al tocar el texto se activa el campo y los lectores de pantalla lo leen en voz alta. -->
+          <form id="form-calculadora" novalidate>
+            <div class="campo">
+              <label for="calc-pago">¿Cuánto pagas de luz al mes? (MXN)</label>
+              <div class="campo__con-prefijo">
+                <span aria-hidden="true">$</span>
+                <!-- inputmode="numeric" abre el teclado de números en el celular -->
+                <input id="calc-pago" name="pago" type="number" inputmode="numeric" min="0" step="1" placeholder="Ej. 2500" aria-describedby="calc-pago-ayuda">
+              </div>
+              <p class="campo__ayuda" id="calc-pago-ayuda">Si tu recibo de CFE llega cada dos meses (bimestral), divide el total entre 2.</p>
+            </div>
+
+            <div class="campo">
+              <label for="calc-porcentaje">Porcentaje de tu consumo a cubrir:
+                <!-- <output> muestra el valor elegido en la barra deslizable -->
+                <output id="calc-porcentaje-valor" for="calc-porcentaje">80 %</output>
+              </label>
+              <input id="calc-porcentaje" name="porcentaje" type="range" min="10" max="100" step="5" value="80">
+              <div class="campo__extremos" aria-hidden="true"><span>10 %</span><span>100 %</span></div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Resultados. aria-live="polite" hace que el lector de pantalla anuncie los cambios -->
+        <div class="calculadora__resultado" aria-live="polite">
+          <div class="resultado">
+            <span class="resultado__etiqueta">Ahorro mensual aproximado</span>
+            <span class="resultado__valor" id="calc-mensual">$0</span>
+          </div>
+          <div class="resultado">
+            <span class="resultado__etiqueta">Ahorro anual aproximado</span>
+            <span class="resultado__valor resultado__valor--grande" id="calc-anual">$0</span>
+          </div>
+          <a class="boton boton--claro" id="calc-whatsapp" href="https://wa.me/524491835772" data-whatsapp target="_blank" rel="noopener">
+            <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            Quiero una cotización exacta
+          </a>
+          <p class="calculadora__aviso">
+            <strong>Importante:</strong> este cálculo es solo un estimado con fines informativos.
+            El ahorro real depende de tu tarifa y consumo, la ubicación, la orientación del techo
+            y el equipo que se instale. Para conocer un número exacto, pide tu cotización gratis.
+          </p>
+        </div>
+      </div>
+    </section>
+
   </main>
 </body>
 </html>

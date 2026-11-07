@@ -102,4 +102,61 @@ window.addEventListener('scroll', function () {
 }, { passive: true }); // passive: le dice al navegador que no bloquearemos el scroll (más fluido)
 
 
+/* =====================================================================
+   CALCULADORA DE AHORRO
+   Fórmula (aproximada):
+     ahorro mensual = pago mensual × (porcentaje ÷ 100)
+     ahorro anual   = ahorro mensual × 12
+   ===================================================================== */
+
+// Da formato de dinero mexicano: 2500 → "$2,500"
+const formatoPesos = new Intl.NumberFormat('es-MX', {
+  style: 'currency',
+  currency: 'MXN',
+  maximumFractionDigits: 0
+});
+
+const formCalculadora = document.getElementById('form-calculadora');
+const campoPago = document.getElementById('calc-pago');
+const campoPorcentaje = document.getElementById('calc-porcentaje');
+const textoPorcentaje = document.getElementById('calc-porcentaje-valor');
+const textoMensual = document.getElementById('calc-mensual');
+const textoAnual = document.getElementById('calc-anual');
+const botonCalcWhatsApp = document.getElementById('calc-whatsapp');
+
+function calcularAhorro() {
+  // Number() convierte el texto del campo en número. Si está vacío o es inválido, usamos 0.
+  let pago = Number(campoPago.value);
+  if (!pago || pago < 0) pago = 0;
+
+  const porcentaje = Number(campoPorcentaje.value);
+  const mensual = pago * (porcentaje / 100);
+  const anual = mensual * 12;
+
+  // Mostramos los resultados en la página
+  textoPorcentaje.textContent = porcentaje + ' %';
+  textoMensual.textContent = formatoPesos.format(mensual);
+  textoAnual.textContent = formatoPesos.format(anual);
+
+  // El botón de WhatsApp lleva los datos de la calculadora en el mensaje
+  let mensaje = WHATSAPP_MENSAJE;
+  if (pago > 0) {
+    mensaje = 'Hola Greenlife, pago aproximadamente ' + formatoPesos.format(pago) +
+      ' de luz al mes y me interesa cubrir el ' + porcentaje + ' % con energía solar. ¿Me pueden cotizar?';
+  }
+  botonCalcWhatsApp.href = enlaceWhatsApp(mensaje);
+}
+
+// El evento "input" se dispara cada vez que el valor cambia (al escribir o mover la barra)
+campoPago.addEventListener('input', calcularAhorro);
+campoPorcentaje.addEventListener('input', calcularAhorro);
+
+// Evita que la página se recargue si alguien presiona Enter dentro de la calculadora
+formCalculadora.addEventListener('submit', function (evento) {
+  evento.preventDefault();
+});
+
+calcularAhorro(); // primer cálculo al cargar la página
+
+
 // Fin de main.js

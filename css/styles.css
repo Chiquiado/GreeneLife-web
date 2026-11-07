@@ -460,6 +460,87 @@ a:hover { color: var(--verde-boton-hover); }
 .para-quien__lista li:hover { border-color: var(--verde-claro); background: var(--blanco); }
 .para-quien__lista .icono { width: 32px; height: 32px; color: var(--azul-enlace); }
 
+/* ---------- 4.5 Cómo funciona ---------- */
+.pasos {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 24px;
+  counter-reset: none;
+}
+@media (min-width: 900px) { .pasos { grid-template-columns: repeat(3, 1fr); } }
+
+.paso {
+  position: relative;
+  padding: 32px 28px;
+  background: var(--blanco);
+  border-radius: var(--radio);
+  border-top: 4px solid var(--verde);
+}
+.paso:nth-child(2) { border-top-color: var(--azul); }
+.paso:nth-child(3) { border-top-color: var(--verde-claro); }
+.paso p { color: var(--texto-suave); margin: 0; }
+
+/* Número grande y suave en la esquina */
+.paso__numero {
+  position: absolute; top: 16px; right: 24px;
+  font-size: 4rem; font-weight: 800; line-height: 1;
+  color: var(--fondo-suave);
+}
+.paso__icono { width: 40px; height: 40px; margin-bottom: 16px; color: var(--verde-boton); }
+
+.como__accion { margin-top: 40px; text-align: center; }
+
+/* ---------- 4.6 Calculadora de ahorro ---------- */
+.calculadora { display: grid; gap: 32px; align-items: start; }
+@media (min-width: 900px) { .calculadora { grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; } }
+
+.calculadora__intro { color: var(--texto-suave); font-size: 1.125rem; }
+
+/* Campos de formulario (se reutilizan también en Contacto) */
+.campo { margin-bottom: 24px; }
+.campo label, .campo legend { display: block; margin-bottom: 8px; font-weight: 700; }
+.campo input[type="text"],
+.campo input[type="tel"],
+.campo input[type="email"],
+.campo input[type="number"],
+.campo select,
+.campo textarea {
+  width: 100%; min-height: 52px; padding: 12px 16px;
+  font: inherit; color: var(--texto);
+  background: var(--blanco);
+  border: 1.5px solid #8a9690;      /* borde gris con contraste 3:1 (requisito para controles) */
+  border-radius: 10px;
+}
+.campo textarea { min-height: 130px; resize: vertical; }
+.campo input:focus, .campo select:focus, .campo textarea:focus { border-color: var(--verde-boton); }
+.campo__ayuda { margin: 8px 0 0; font-size: .925rem; color: var(--texto-suave); }
+
+/* Campo con el signo $ dentro */
+.campo__con-prefijo { position: relative; }
+.campo__con-prefijo span {
+  position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+  font-weight: 800; color: var(--texto-suave);
+}
+.campo__con-prefijo input { padding-left: 34px; font-size: 1.25rem; font-weight: 700; }
+
+/* Barra deslizable (range) */
+.campo input[type="range"] { width: 100%; height: 32px; accent-color: var(--verde-boton); cursor: pointer; }
+.campo output { color: var(--verde-boton); font-weight: 800; }
+.campo__extremos { display: flex; justify-content: space-between; font-size: .875rem; color: var(--texto-suave); }
+
+/* Tarjeta de resultados */
+.calculadora__resultado {
+  padding: 32px 28px;
+  background: var(--verde-oscuro); color: var(--blanco);
+  border-radius: 20px;
+  background-image: radial-gradient(circle at 100% 0%, rgba(142, 206, 110, .25), transparent 50%);
+}
+.resultado { display: flex; flex-direction: column; gap: 4px; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,.15); }
+.resultado__etiqueta { color: #e6efe9; font-weight: 600; }
+.resultado__valor { font-size: 2rem; font-weight: 800; line-height: 1.1; color: var(--blanco); }
+.resultado__valor--grande { font-size: clamp(2.4rem, 6vw, 3.25rem); color: var(--verde-claro); }
+.calculadora__resultado .boton { width: 100%; margin-top: 4px; }
+.calculadora__aviso { margin: 20px 0 0; font-size: .875rem; color: #d4e2da; }
+
 
 /* =====================================================================
    MOVIMIENTO REDUCIDO
