@@ -347,7 +347,10 @@ a:hover { color: var(--verde-boton-hover); }
 .boton--borde-claro { border-color: var(--blanco); color: var(--blanco); background: transparent; }
 .boton--borde-claro:hover { background: var(--blanco); color: var(--verde-oscuro); }
 
-.portada__leyenda { position: absolute; right: 0; bottom: 0; }
+/* Leyenda a la izquierda para que el botón flotante de WhatsApp no la tape */
+.portada__leyenda { position: absolute; left: 0; bottom: 0; }
+/* En escritorio la franja de cifras tapa la parte de abajo: la leyenda va arriba a la derecha */
+@media (min-width: 900px) { .portada__leyenda { top: 0; right: 0; left: auto; bottom: auto; } }
 
 /* ---------- 4.3 Cifras destacadas ---------- */
 .cifras { position: relative; z-index: 1; padding-block: 40px 0; }
@@ -417,6 +420,7 @@ a:hover { color: var(--verde-boton-hover); }
 .servicio__cuerpo .enlace-flecha { margin-top: auto; padding-top: 8px; }
 
 .servicio__icono {
+  position: relative; z-index: 1;   /* para quedar ENCIMA de la foto (que también tiene position) */
   display: grid; place-items: center;
   width: 52px; height: 52px; margin: -54px 0 16px;   /* margen negativo: el ícono "monta" sobre la foto */
   background: var(--blanco); color: var(--verde-boton);
@@ -520,7 +524,7 @@ a:hover { color: var(--verde-boton-hover); }
   position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
   font-weight: 800; color: var(--texto-suave);
 }
-.campo__con-prefijo input { padding-left: 34px; font-size: 1.25rem; font-weight: 700; }
+.campo .campo__con-prefijo input { padding-left: 34px; font-size: 1.25rem; font-weight: 700; }
 
 /* Barra deslizable (range) */
 .campo input[type="range"] { width: 100%; height: 32px; accent-color: var(--verde-boton); cursor: pointer; }
@@ -601,9 +605,10 @@ a:hover { color: var(--verde-boton-hover); }
 .campo--opciones { border: 0; padding: 0; margin-inline: 0; }
 .campo--opciones { display: flex; flex-wrap: wrap; gap: 12px; }
 .campo--opciones legend { width: 100%; }
-.opcion {
+/* ".campo .opcion" (y no solo ".opcion") para ganarle a la regla ".campo label" de arriba */
+.campo .opcion {
   display: inline-flex; align-items: center; gap: 10px;
-  min-height: 48px; padding: 0 18px;
+  min-height: 48px; padding: 0 18px; margin: 0;
   border: 1.5px solid #8a9690; border-radius: 999px;
   font-weight: 600; cursor: pointer;
 }
@@ -630,7 +635,6 @@ a:hover { color: var(--verde-boton-hover); }
   padding-block: 64px 96px;   /* espacio extra abajo para que el botón flotante no tape el texto */
   font-size: .975rem;
 }
-@media (min-width: 768px) { .pie { padding-bottom: 32px; } }
 
 .pie__columnas { display: grid; gap: 40px; }
 @media (min-width: 768px)  { .pie__columnas { grid-template-columns: 1fr 1fr; } }
