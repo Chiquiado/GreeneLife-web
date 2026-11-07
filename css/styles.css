@@ -623,6 +623,69 @@ a:hover { color: var(--verde-boton-hover); }
 /* Campo trampa: fuera de la pantalla */
 .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
+/* ---------- 4.9 Pie de página ---------- */
+.pie {
+  background: var(--verde-noche);
+  color: #d4e2da;
+  padding-block: 64px 96px;   /* espacio extra abajo para que el botón flotante no tape el texto */
+  font-size: .975rem;
+}
+@media (min-width: 768px) { .pie { padding-bottom: 32px; } }
+
+.pie__columnas { display: grid; gap: 40px; }
+@media (min-width: 768px)  { .pie__columnas { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .pie__columnas { grid-template-columns: 1.5fr 1fr 1.1fr 1.3fr; } }
+
+.pie a { color: var(--blanco); text-decoration: none; }
+.pie a:hover { color: var(--verde-claro); text-decoration: underline; }
+.pie ul { list-style: none; margin: 0; padding: 0; }
+.pie li { margin-bottom: 10px; }
+.pie address { font-style: normal; }
+
+.pie__titulo {
+  margin-bottom: 16px;
+  font-size: .85rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--verde-claro);
+}
+.pie__sede { color: var(--verde-claro); font-weight: 700; }
+
+/* Logo del pie: placa blanca redondeada (también disimula un fondo gris del JPG) */
+.logo--pie { padding: 8px 14px; margin-bottom: 20px; background: var(--blanco); border-radius: 12px; }
+
+.pie__inferior {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px;
+  margin-top: 48px; padding-top: 24px;
+  border-top: 1px solid rgba(142, 206, 110, .25);
+  font-size: .9rem;
+}
+.pie__inferior p { margin: 0; }
+.pie__inferior ul { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.pie__inferior li { margin: 0; }
+
+/* ---------- 4.10 Botón flotante de WhatsApp ---------- */
+.whatsapp-flotante {
+  position: fixed;            /* fijo en la pantalla aunque hagas scroll */
+  right: 16px; bottom: 16px;
+  z-index: 90;
+  display: grid; place-items: center;
+  width: 60px; height: 60px;
+  background: var(--verde-boton); color: var(--blanco);
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(18, 48, 31, .35);
+  transition: transform .2s, background-color .2s;
+}
+.whatsapp-flotante:hover { background: var(--verde-boton-hover); color: var(--blanco); transform: scale(1.06); }
+.whatsapp-flotante .icono { width: 30px; height: 30px; }
+@media (min-width: 768px) { .whatsapp-flotante { right: 24px; bottom: 24px; } }
+
+/* ---------- 4.11 Página sencilla (aviso de privacidad) ---------- */
+.pagina-simple { max-width: 760px; }
+.pagina-simple h1 { font-size: clamp(2rem, 5vw, 2.75rem); }
+.aviso-pendiente {
+  padding: 20px 24px; margin: 24px 0;
+  background: var(--fondo-suave); border-left: 4px solid var(--azul); border-radius: 10px;
+}
+
 
 /* =====================================================================
    MOVIMIENTO REDUCIDO
