@@ -214,6 +214,141 @@ a:hover { color: var(--verde-boton-hover); }
    4. SECCIONES DE LA PÁGINA
    ===================================================================== */
 
+/* ---------- 4.1 Barra superior ---------- */
+.barra {
+  position: sticky;          /* se queda pegada arriba al hacer scroll */
+  top: 0;
+  z-index: 100;              /* por encima del resto del contenido */
+  background: var(--blanco);
+  border-bottom: 1px solid var(--borde);
+  transition: box-shadow .2s;
+}
+.barra.con-sombra { box-shadow: 0 4px 20px rgba(18, 48, 31, .08); } /* main.js la agrega al bajar */
+
+.barra__interior {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  height: var(--alto-barra);
+}
+
+/* Logo: imagen o texto provisional */
+.logo { display: inline-flex; align-items: center; text-decoration: none; }
+.logo__imagen {
+  height: 48px; width: auto;
+  /* "multiply" mezcla la imagen con el fondo blanco: atenúa un fondo gris claro del JPG */
+  mix-blend-mode: multiply;
+}
+.logo__texto {
+  display: none;
+  font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; line-height: 1;
+  color: var(--verde);        /* texto grande en negrita: el verde de marca cumple 3:1 */
+}
+.logo__texto span { color: var(--texto-suave); }
+/* Si la imagen no existe, main.js agrega la clase "sin-imagen" */
+.logo.sin-imagen .logo__imagen { display: none; }
+.logo.sin-imagen .logo__texto { display: inline; }
+
+/* Botón hamburguesa */
+.barra__boton-menu {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px;
+  border: 1px solid var(--borde); border-radius: 12px;
+  background: var(--blanco); color: var(--verde-boton);
+  cursor: pointer;
+}
+.barra__boton-menu .icono--cerrar { display: none; }
+.barra__boton-menu[aria-expanded="true"] .icono--abrir { display: none; }
+.barra__boton-menu[aria-expanded="true"] .icono--cerrar { display: block; }
+
+/* Menú en celular: un panel que se despliega debajo de la barra */
+.menu {
+  display: none;
+  position: absolute; left: 0; right: 0; top: 100%;
+  padding: 8px 16px 20px;
+  background: var(--blanco);
+  border-bottom: 1px solid var(--borde);
+  box-shadow: 0 16px 30px rgba(18, 48, 31, .10);
+}
+.menu.abierto { display: block; }   /* main.js agrega "abierto" al tocar la hamburguesa */
+
+.menu__lista { list-style: none; margin: 0 0 12px; padding: 0; }
+.menu__lista a {
+  display: block; padding: 14px 8px;
+  color: var(--texto); font-weight: 700; text-decoration: none;
+  border-bottom: 1px solid var(--borde);
+}
+.menu__lista a:hover { color: var(--verde-boton); }
+.menu__whatsapp { width: 100%; }
+
+/* En pantallas de 1100px o más el menú se muestra en línea y la hamburguesa desaparece */
+@media (min-width: 1100px) {
+  .barra__boton-menu { display: none; }
+  .menu, .menu.abierto {
+    display: flex; align-items: center; gap: 24px;
+    position: static; padding: 0; border: 0; box-shadow: none; background: none;
+  }
+  .menu__lista { display: flex; gap: 4px; margin: 0; }
+  .menu__lista a {
+    padding: 10px 12px; border: 0; border-radius: 8px;
+    box-shadow: inset 0 -3px 0 transparent;       /* línea inferior invisible… */
+    transition: box-shadow .2s, color .2s;
+  }
+  .menu__lista a:hover { box-shadow: inset 0 -3px 0 var(--verde-claro); } /* …que se pinta al pasar el mouse */
+  .menu__whatsapp { width: auto; }
+}
+
+/* ---------- 4.2 Portada ---------- */
+.portada {
+  position: relative;
+  isolation: isolate;        /* crea una "capa" propia para ordenar fondo, sombra y texto */
+  display: flex; align-items: center;
+  min-height: min(calc(100svh - var(--alto-barra)), 760px);
+  padding-block: 80px 96px;
+  color: var(--blanco);
+  overflow: hidden;
+}
+
+/* Fondo: marcador de foto (o la foto real cuando la pongas) */
+.portada__fondo {
+  position: absolute; inset: 0; z-index: -2;
+  width: 100%; height: 100%; object-fit: cover;
+}
+.portada__fondo--marcador {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(142, 206, 110, .45), transparent 40%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 18px, transparent 18px 36px),
+    linear-gradient(135deg, var(--verde) 0%, var(--azul) 100%);
+}
+
+/* Capa oscura encima del fondo para que el texto blanco siempre se lea (contraste) */
+.portada::after {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  background: rgba(18, 48, 31, .80);
+}
+@media (min-width: 768px) {
+  /* En pantallas grandes: oscuro a la izquierda (donde va el texto) y más transparente a la derecha */
+  .portada::after {
+    background: linear-gradient(90deg, rgba(18,48,31,.94) 0%, rgba(18,48,31,.78) 45%, rgba(18,48,31,.30) 100%);
+  }
+}
+
+.portada__contenido { position: relative; }
+.portada h1 {
+  max-width: 14ch;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  letter-spacing: -.02em;
+}
+.portada__texto { max-width: 52ch; font-size: 1.2rem; color: #e6efe9; }
+.etiqueta--clara { color: var(--verde-claro); }
+
+.portada__botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+/* Botón con borde blanco, para fondos oscuros */
+.boton--borde-claro { border-color: var(--blanco); color: var(--blanco); background: transparent; }
+.boton--borde-claro:hover { background: var(--blanco); color: var(--verde-oscuro); }
+
+.portada__leyenda { position: absolute; right: 0; bottom: 0; }
+
 
 /* =====================================================================
    MOVIMIENTO REDUCIDO

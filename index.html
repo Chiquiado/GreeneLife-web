@@ -58,11 +58,88 @@
   </svg>
 
   <!-- =====================================================================
+       1. BARRA SUPERIOR
+       <header> es la etiqueta semántica para el encabezado del sitio.
+       Se queda fija arriba al hacer scroll (position: sticky en el CSS).
+       ===================================================================== -->
+  <header class="barra">
+    <div class="contenedor barra__interior">
+
+      <!-- LOGO
+           Se intenta mostrar assets/logo.jpg. Si ese archivo todavía no existe,
+           main.js muestra en su lugar el texto "Greenlife" (logotipo provisional).
+           Cuando subas el logo a assets/logo.jpg aparecerá solo, sin tocar nada más. -->
+      <a class="logo" href="#inicio" aria-label="Greenlife, ir al inicio">
+        <img class="logo__imagen" src="assets/logo.jpg" alt="Greenlife" width="180" height="54">
+        <span class="logo__texto" aria-hidden="true">Green<span>life</span></span>
+      </a>
+
+      <!-- Botón hamburguesa (solo se ve en celular y tableta).
+           aria-expanded dice a los lectores de pantalla si el menú está abierto (true) o cerrado (false). -->
+      <button class="barra__boton-menu" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <svg class="icono icono--abrir" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icono icono--cerrar" aria-hidden="true"><use href="#i-cerrar"/></svg>
+        <span class="solo-lector">Menú</span>
+      </button>
+
+      <!-- MENÚ: <nav> indica que es navegación. aria-label le pone nombre. -->
+      <nav class="menu" id="menu-principal" aria-label="Menú principal">
+        <ul class="menu__lista">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#ahorro">Ahorro</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <!-- data-whatsapp: main.js usa este atributo para armar el enlace con el número y el mensaje.
+             El href ya funciona aunque el JavaScript no cargue. -->
+        <a class="boton boton--principal menu__whatsapp"
+           href="https://wa.me/524491835772?text=Hola%20Greenlife%2C%20me%20gustar%C3%ADa%20recibir%20una%20cotizaci%C3%B3n."
+           data-whatsapp target="_blank" rel="noopener">
+          <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          Cotizar por WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
        CONTENIDO PRINCIPAL
        Cada sección es un <section> con un id. Ese id es el que usa el menú
        para llevarte a la sección (por ejemplo href="#servicios").
        ===================================================================== -->
   <main id="contenido">
+
+    <!-- =================================================================
+         2. PORTADA (a ancho completo)
+         ================================================================= -->
+    <section class="portada" id="inicio" aria-labelledby="portada-titulo">
+
+      <!-- FONDO DE LA PORTADA — REEMPLAZAR con foto real.
+           Cambia este <div> por:
+           <img class="portada__fondo" src="assets/fotos/portada.jpg" alt="" fetchpriority="high">
+           (alt vacío porque es decorativa; aquí NO se usa loading="lazy" porque es lo primero que se ve) -->
+      <div class="portada__fondo portada__fondo--marcador" aria-hidden="true"></div>
+
+      <div class="contenedor portada__contenido">
+        <span class="etiqueta etiqueta--clara">Energía solar · Hogares y empresas</span>
+        <h1 id="portada-titulo">Genera tu propia energía y paga menos luz</h1>
+        <p class="portada__texto">
+          Diseñamos, instalamos y damos mantenimiento a sistemas de paneles solares e inversores.
+          Tenemos sede en Aguascalientes y atendemos en todo México.
+        </p>
+        <div class="portada__botones">
+          <a class="boton boton--claro" href="#contacto">Cotizar gratis</a>
+          <a class="boton boton--borde-claro" href="#ahorro">
+            Calcula tu ahorro
+            <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <span class="foto__leyenda portada__leyenda">FOTO: paneles solares instalados en un techo</span>
+    </section>
+
   </main>
 </body>
 </html>
