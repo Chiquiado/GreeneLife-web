@@ -1,9 +1,12 @@
-# Greenlife — sitio web
+# GreatLife — sitio web
 
-Sitio web de **Green Life Systems S.A. de C.V.** (nombre comercial: Greenlife), empresa de Aguascalientes que instala paneles solares y equipos de energía en todo México.
+Sitio web de **GreatLife**, empresa con sede en Aguascalientes que instala paneles solares y equipos de energía para hogares y empresas en todo México.
 
 - Dominio: **greenlife.mx**
 - Tecnología: HTML, CSS y JavaScript puros. No hay frameworks ni paso de compilación: los archivos se publican tal cual.
+
+> **Nombre de marca:** en todo lo visible se usa **"GreatLife"** (con t), por razones legales.
+> Las únicas excepciones son técnicas: el dominio `greenlife.mx` (URLs, sitemap, canonical) y el nombre del repositorio `GreeneLife-web`.
 
 ---
 
@@ -14,10 +17,16 @@ index.html              Página principal (todas las secciones)
 aviso-privacidad.html   Página del aviso de privacidad (PENDIENTE)
 css/styles.css          Estilos: colores, tipografía y diseño de cada sección
 js/main.js              Comportamiento: menú, calculadora, preguntas, formulario
+site.webmanifest        Íconos grandes para Android
 assets/
-  favicon.svg           Ícono de la pestaña del navegador (provisional)
-  og-image.jpg          Imagen que aparece al compartir el enlace (provisional)
-  logo.jpg              ← AQUÍ va el logo (todavía no está)
+  logo.png              Logo con fondo transparente (barra superior)
+  logo-fondo-blanco.png Logo con fondo blanco (pie de página)
+  favicon.ico           Ícono de la pestaña (16, 32 y 48 px)
+  favicon-32.png        Ícono de la pestaña en PNG
+  favicon-192.png       Ícono para Android
+  favicon-512.png       Ícono grande para Android
+  apple-touch-icon.png  Ícono para iPhone (180 px)
+  og-image.jpg          Imagen que aparece al compartir el enlace
   fotos/                ← aquí van las fotos reales cuando las tengas
 sitemap.xml             Lista de páginas para Google
 robots.txt              Instrucciones para buscadores
@@ -57,33 +66,39 @@ Están todos al inicio de `css/styles.css`, dentro de `:root`. Cambia el valor y
 | Variable | Color | Uso |
 |---|---|---|
 | `--verde` | `#4aa177` | Verde principal de la marca: acentos, íconos, títulos grandes |
-| `--verde-claro` | `#8ece6e` | Detalles y efectos al pasar el mouse |
-| `--azul` | `#4684ad` | Color secundario de apoyo |
+| `--verde-logo` | `#62b05a` | Verde del texto "Great": detalles decorativos (bordes, líneas) |
+| `--verde-claro` | `#8bc850` | Verde de la hoja: detalles, hover y textos en el pie oscuro |
+| `--azul` | `#2582c5` | Azul del globo: color secundario de apoyo |
+| `--gris-logo` | `#a0a0a8` | Gris del texto "Life": bordes y detalles |
 | `--verde-boton` | `#2f7a55` | Botones y fondos con texto blanco |
 | `--verde-oscuro` | `#1b4a33` | Portada y tarjeta de la calculadora |
 | `--verde-noche` | `#12301f` | Pie de página |
-| `--azul-enlace` | `#33698f` | Enlaces de texto |
-| `--texto-suave` | `#5c6863` | Texto secundario |
-| `--fondo-suave` | `#f4f7f5` | Fondos claros |
+| `--azul-enlace` | `#1f6fa8` | Enlaces de texto |
+| `--texto-suave` | `#63636b` | Texto secundario |
+| `--fondo-suave` | `#f5f6f8` | Fondos claros |
 
-**¿Por qué hay "versiones oscuras"?** Por accesibilidad. Las normas WCAG AA piden un contraste mínimo de 4.5:1 para leer texto normal:
+**¿Por qué hay "versiones oscuras"?** Por accesibilidad. Las normas WCAG AA piden un contraste mínimo de 4.5:1 para leer texto normal (3:1 para texto grande y bordes de campos):
 
-| Combinación | Contraste | ¿Cumple? |
+| Combinación | Contraste | ¿Cumple para texto normal? |
 |---|---|---|
-| Blanco sobre `#4aa177` (verde de marca) | 3.16:1 | ❌ Solo sirve para texto grande |
+| Blanco sobre `#4aa177` (verde de marca) | 3.16:1 | ❌ Solo texto grande |
 | Blanco sobre `#2f7a55` (verde de botón) | 5.20:1 | ✅ |
-| `#4684ad` (azul de marca) sobre blanco | 4.07:1 | ❌ Solo sirve para texto grande |
-| `#33698f` (azul de enlace) sobre blanco | 5.90:1 | ✅ |
+| `#62b05a` (verde del logo) sobre blanco | 2.67:1 | ❌ Solo decoración |
+| `#8bc850` (verde claro) sobre blanco | 2.00:1 | ❌ Solo decoración |
+| `#8bc850` sobre `#12301f` (pie) | 7.13:1 | ✅ |
+| `#2582c5` (azul del logo) sobre blanco | 4.14:1 | ❌ Solo texto grande |
+| `#1f6fa8` (azul de enlace) sobre blanco | 5.39:1 | ✅ |
+| `#a0a0a8` (gris del logo) sobre blanco | 2.60:1 | ❌ Solo bordes y detalles |
+| `#63636b` (texto suave) sobre blanco | 5.95:1 | ✅ |
 | Blanco sobre `#1b4a33` (verde oscuro) | 10.1:1 | ✅ |
 
-Por eso el verde y el azul originales se usan en acentos, íconos y títulos grandes, y sus versiones más oscuras en botones y enlaces. No se usa amarillo.
+Por eso los colores originales del logo se usan en acentos, íconos, bordes y títulos grandes, y sus versiones oscuras en botones, enlaces y textos. No se usa amarillo.
 
 ### Logo
-1. Guarda el logo con el nombre exacto **`logo.jpg`** dentro de la carpeta `assets/`.
-2. Listo: aparece solo en la barra superior y en el pie de página (con `alt="Greenlife"`).
-   Mientras no exista, se muestra el texto "Greenlife" como logotipo provisional.
-
-Si el JPG trae fondo gris: en la barra se atenúa con `mix-blend-mode: multiply`, y en el pie va sobre una placa blanca. Aun así, **conviene pedir una versión PNG con fondo transparente (o SVG)**. Si usas PNG, cambia `logo.jpg` por `logo.png` en `index.html` (aparece 2 veces) y en el JSON-LD.
+- **Barra superior:** `assets/logo.png` (fondo transparente), a 56 px de alto. En el CSS solo se fija la altura (`height`) y el ancho queda en `auto`, así nunca se deforma.
+- **Pie de página:** `assets/logo-fondo-blanco.png` dentro de una tarjeta blanca, para que se lea sobre el fondo oscuro.
+- Ambos se generaron a partir de `GREATLIFE LOGO.pdf`. Si te dan una versión nueva, reemplaza los dos archivos **con el mismo nombre**. Si la proporción cambia, ajusta `width` y `height` en las etiquetas `<img>` de `index.html`.
+- Si un archivo del logo llegara a faltar, la página muestra el texto "GreatLife" en su lugar.
 
 ### Fotos
 Las fotos son bloques de color con la leyenda **"FOTO: …"**. Para cambiar una:
@@ -105,10 +120,10 @@ Las fotos son bloques de color con la leyenda **"FOTO: …"**. Para cambiar una:
 | 3 | Servicios: Inversores | Inversor instalado en muro | 1600 × 900 px |
 | 4 | Servicios: Aires acondicionados | Equipo de aire acondicionado | 1600 × 900 px |
 | 5 | Servicios: Ingeniería y auditoría | Revisión de tablero eléctrico | 1600 × 900 px |
-| 6 | Redes sociales (`assets/og-image.jpg`) | Imagen con logo y foto real | 1200 × 630 px |
+| 6 | Redes sociales (`assets/og-image.jpg`) | Ya tiene el logo; opcionalmente rehacerla con una foto real | 1200 × 630 px |
 
 ### Número de WhatsApp y mensaje
-Al inicio de `js/main.js` están `WHATSAPP_NUMERO` y `WHATSAPP_MENSAJE`. Desde ahí se actualizan todos los botones de WhatsApp.
+Al inicio de `js/main.js` están `WHATSAPP_NUMERO` y `WHATSAPP_MENSAJE` ("Hola GreatLife, me gustaría recibir una cotización."). Desde ahí se actualizan todos los botones de WhatsApp.
 Los enlaces de `index.html` también traen el número escrito, para que funcionen aunque el JavaScript falle. Si cambias de número, busca `524491835772` con `Ctrl + F` y reemplázalo en todos los archivos.
 
 ### Formulario de contacto
@@ -202,15 +217,15 @@ Las cifras de la franja bajo la portada son **valores de ejemplo y no deben publ
 En `index.html` cada una está marcada con el comentario `REEMPLAZAR con datos reales`.
 
 ### Lista de pendientes
-- [ ] **Logo en alta calidad**: `assets/logo.jpg`. Mejor aún, PNG transparente o SVG, más una versión blanca para el pie de página.
-- [ ] **Fotos reales**: las 6 de la tabla de la sección 3.
+- [ ] **Fotos reales**: las de la tabla de la sección 3.
 - [ ] **Aires acondicionados**: detalles del dueño. La tarjeta tiene texto genérico (`REEMPLAZAR`) y una lista `fichas` oculta lista para añadir una ficha por tipo de equipo. No se inventaron marcas, modelos, capacidades ni precios.
 - [ ] **Cifras reales**: ver el aviso de arriba.
 - [ ] **Confirmar con el dueño** los datos de referencia de SolarStrom que se usan en Preguntas frecuentes:
   - vida útil de los sistemas de 20 a 25 años;
   - garantía de inversores de 60 meses, ampliable a 120.
 - [ ] **Aviso de privacidad**: `aviso-privacidad.html` solo dice "en preparación". Es obligatorio en México (Ley Federal de Protección de Datos Personales en Posesión de los Particulares) porque el formulario recibe datos personales. Cuando esté listo, quita `<meta name="robots" content="noindex">` de esa página y agrégala a `sitemap.xml`.
+- [ ] **Razón social**: por ahora no aparece en ningún texto visible del sitio (el pie dice "© 2026 GreatLife" y el JSON-LD no incluye `legalName`). Decidir con el dueño y con asesoría legal cómo y dónde mostrarla, por ejemplo en el aviso de privacidad, donde normalmente debe identificarse al responsable de los datos.
 - [ ] **Endpoint del formulario**: configurar Formspree o Web3Forms (sección 3). Mientras tanto, el formulario abre WhatsApp.
 - [ ] **Marcas con las que trabajan**: paneles, inversores y aires acondicionados. Se pueden agregar como una franja de logos cuando estén confirmadas.
-- [ ] **Favicon e imagen para redes**: rehacerlos con el logo real.
+- [ ] **Logo en mayor resolución o vectorial (SVG)**: el PDF recibido parece contener el logo como imagen (se notan bordes suaves y un fondo no totalmente blanco), no en vectores. Con un SVG el logo y los favicon se verían perfectamente nítidos en cualquier tamaño.
 - [ ] (Sugerencia) **Correo con dominio propio**, por ejemplo `contacto@greenlife.mx`, que se ve más profesional que una cuenta de Gmail.
