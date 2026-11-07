@@ -19,6 +19,15 @@ const WHATSAPP_NUMERO = '524491835772';
 // Mensaje que aparece ya escrito cuando alguien abre WhatsApp desde el sitio
 const WHATSAPP_MENSAJE = 'Hola Greenlife, me gustaría recibir una cotización.';
 
+// Dirección del servicio de formularios (Formspree o Web3Forms). Ver README, sección "Formulario".
+//   Formspree:  'https://formspree.io/f/TU_CODIGO'
+//   Web3Forms:  'https://api.web3forms.com/submit'  (y pon tu llave en FORM_ACCESS_KEY)
+// Si lo dejas vacío (''), el formulario abre WhatsApp con los datos escritos.
+const FORM_ENDPOINT = '';
+
+// Solo para Web3Forms: la "Access Key" que te dan al registrarte (es pública, no es una contraseña).
+const FORM_ACCESS_KEY = '';
+
 
 /* =====================================================================
    FUNCIONES DE APOYO
@@ -157,6 +166,170 @@ formCalculadora.addEventListener('submit', function (evento) {
 });
 
 calcularAhorro(); // primer cálculo al cargar la página
+
+
+/* =====================================================================
+   PREGUNTAS FRECUENTES (acordeón)
+   Al cargar cerramos todas las respuestas. Al tocar una pregunta,
+   se abre o se cierra su respuesta y se actualiza aria-expanded.
+   ===================================================================== */
+document.querySelectorAll('.acordeon__boton').forEach(function (boton) {
+  const panel = document.getElementById(boton.getAttribute('aria-controls'));
+
+  // Estado inicial: cerrado
+  boton.setAttribute('aria-expanded', 'false');
+  panel.hidden = true;
+
+  boton.addEventListener('click', function () {
+    const estabaAbierto = boton.getAttribute('aria-expanded') === 'true';
+    boton.setAttribute('aria-expanded', estabaAbierto ? 'false' : 'true');
+    panel.hidden = estabaAbierto; // hidden = true lo oculta
+  });
+});
+
+
+/* =====================================================================
+   ENLACES "COTIZAR ESTE SERVICIO"
+   Los enlaces con data-interes (en las tarjetas de servicios) eligen
+   automáticamente la opción correspondiente en el formulario.
+   ===================================================================== */
+const selectInteres = document.getElementById('interes');
+document.querySelectorAll('[data-interes]').forEach(function (enlace) {
+  enlace.addEventListener('click', function () {
+    selectInteres.value = enlace.dataset.interes;
+  });
+});
+
+
+/* =====================================================================
+   FORMULARIO DE CONTACTO
+   1. Revisa que los datos obligatorios estén bien escritos.
+   2. Si FORM_ENDPOINT tiene una dirección, envía los datos a ese servicio.
+   3. Si FORM_ENDPOINT está vacío, abre WhatsApp con los datos ya escritos.
+   ===================================================================== */
+const formContacto = document.getElementById('form-contacto');
+const estadoFormulario = document.getElementById('form-estado');
+
+// Muestra (o borra) el mensaje de error de un campo
+function marcarError(campo, mensaje) {
+  const error = document.getElementById(campo.id + '-error');
+  error.textContent = mensaje;
+  if (mensaje) {
+    campo.setAttribute('aria-invalid', 'true');
+  } else {
+    campo.removeAttribute('aria-invalid');
+  }
+}
+
+// ¿Parece un correo? (algo@algo.algo)
+function esCorreo(texto) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(texto);
+}
+
+// ¿Parece un teléfono? (al menos 10 dígitos, ignorando espacios, guiones y paréntesis)
+function esTelefono(texto) {
+  return texto.replace(/\D/g, '').length >= 10;
+}
+
+function validarFormulario() {
+  const nombre = formContacto.elements.nombre;
+  const medio = formContacto.elements.contacto;
+  let valido = true;
+
+  if (nombre.value.trim() === '') {
+    marcarError(nombre, 'Escribe tu nombre.');
+    valido = false;
+  } else {
+    marcarError(nombre, '');
+  }
+
+  const textoMedio = medio.value.trim();
+  if (textoMedio === '') {
+    marcarError(medio, 'Escribe un teléfono o un correo para poder responderte.');
+    valido = false;
+  } else if (!esCorreo(textoMedio) && !esTelefono(textoMedio)) {
+    marcarError(medio, 'Revisa el dato: escribe un teléfono de 10 dígitos o un correo válido.');
+    valido = false;
+  } else {
+    marcarError(medio, '');
+  }
+
+  // Si hay errores, llevamos el foco al primer campo con problema
+  if (!valido) {
+    formContacto.querySelector('[aria-invalid="true"]').focus();
+  }
+  return valido;
+}
+
+function mostrarEstado(mensaje, tipo) {
+  estadoFormulario.textContent = mensaje;
+  estadoFormulario.className = 'formulario__estado ' + tipo;
+}
+
+formContacto.addEventListener('submit', async function (evento) {
+  evento.preventDefault(); // evitamos que la página se recargue
+
+  // Si el campo trampa viene lleno, probablemente es un robot: no hacemos nada
+  if (formContacto.elements._gotcha.value) return;
+
+  if (!validarFormulario()) return;
+
+  // Juntamos los datos escritos
+  const datos = {
+    nombre: formContacto.elements.nombre.value.trim(),
+    contacto: formContacto.elements.contacto.value.trim(),
+    tipo: formContacto.elements.tipo.value,
+    // Tomamos el texto visible de la opción elegida (por ejemplo "Paneles solares")
+    interes: selectInteres.value ? selectInteres.options[selectInteres.selectedIndex].text : 'Sin especificar',
+    mensaje: formContacto.elements.mensaje.value.trim()
+  };
+
+  // --- Opción A: no hay servicio configurado → WhatsApp ---
+  if (!FORM_ENDPOINT) {
+    const texto =
+      'Hola Greenlife, les escribo desde su sitio web.\n' +
+      'Nombre: ' + datos.nombre + '\n' +
+      'Contacto: ' + datos.contacto + '\n' +
+      'Tipo de cliente: ' + datos.tipo + '\n' +
+      'Me interesa: ' + datos.interes +
+      (datos.mensaje ? '\nMensaje: ' + datos.mensaje : '');
+    window.open(enlaceWhatsApp(texto), '_blank', 'noopener');
+    mostrarEstado('Abrimos WhatsApp con tus datos. Solo presiona "Enviar" en WhatsApp.', 'exito');
+    return;
+  }
+
+  // --- Opción B: enviar al servicio de formularios ---
+  const botonEnviar = formContacto.querySelector('.formulario__enviar');
+  botonEnviar.disabled = true;
+  mostrarEstado('Enviando…', '');
+
+  const envio = new FormData();
+  envio.append('nombre', datos.nombre);
+  envio.append('contacto', datos.contacto);
+  envio.append('tipo_cliente', datos.tipo);
+  envio.append('interes', datos.interes);
+  envio.append('mensaje', datos.mensaje);
+  envio.append('subject', 'Nuevo contacto desde greenlife.mx');
+  if (FORM_ACCESS_KEY) envio.append('access_key', FORM_ACCESS_KEY);
+
+  try {
+    // fetch envía los datos sin salir de la página; "await" espera la respuesta
+    const respuesta = await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      body: envio,
+      headers: { Accept: 'application/json' }
+    });
+    if (!respuesta.ok) throw new Error('Respuesta ' + respuesta.status);
+
+    formContacto.reset();
+    mostrarEstado('¡Gracias! Recibimos tu mensaje y te contactaremos pronto.', 'exito');
+  } catch (error) {
+    // Si algo falla (sin internet, servicio caído…), ofrecemos WhatsApp
+    mostrarEstado('No pudimos enviar el mensaje. Intenta de nuevo o escríbenos por WhatsApp al (449) 183 57 72.', 'error');
+  } finally {
+    botonEnviar.disabled = false; // finally se ejecuta siempre, haya salido bien o mal
+  }
+});
 
 
 // Fin de main.js

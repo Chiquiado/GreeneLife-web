@@ -381,6 +381,204 @@
       </div>
     </section>
 
+    <!-- =================================================================
+         7. PREGUNTAS FRECUENTES (acordeón accesible)
+         Cada pregunta es un <button> dentro de un título.
+         - aria-expanded indica si la respuesta está abierta.
+         - aria-controls apunta al id del panel con la respuesta.
+         Sin JavaScript todas las respuestas se ven abiertas; main.js las cierra al cargar.
+         ================================================================= -->
+    <section class="seccion seccion--suave" id="preguntas" aria-labelledby="preguntas-titulo">
+      <div class="contenedor preguntas">
+        <div class="encabezado">
+          <span class="etiqueta">Preguntas frecuentes</span>
+          <h2 id="preguntas-titulo">Resolvemos <span class="acento">tus dudas</span></h2>
+          <p>¿No encuentras tu pregunta? Escríbenos por WhatsApp y con gusto te respondemos.</p>
+        </div>
+
+        <div class="acordeon">
+          <div class="acordeon__item">
+            <h3 class="acordeon__titulo">
+              <button class="acordeon__boton" type="button" id="faq-1" aria-expanded="true" aria-controls="faq-1-panel">
+                ¿Cuánto cuesta un sistema de paneles solares?
+                <svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>
+              </button>
+            </h3>
+            <div class="acordeon__panel" id="faq-1-panel" role="region" aria-labelledby="faq-1">
+              <p>Depende de tu consumo de energía, del espacio disponible y del equipo que elijas. Por eso cada proyecto se cotiza a la medida. La cotización es gratis y sin compromiso.</p>
+            </div>
+          </div>
+
+          <div class="acordeon__item">
+            <h3 class="acordeon__titulo">
+              <button class="acordeon__boton" type="button" id="faq-2" aria-expanded="true" aria-controls="faq-2-panel">
+                ¿Cuánto puedo ahorrar en mi recibo de luz?
+                <svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>
+              </button>
+            </h3>
+            <div class="acordeon__panel" id="faq-2-panel" role="region" aria-labelledby="faq-2">
+              <p>Depende de tu tarifa, tu consumo y el tamaño del sistema. Puedes hacer un cálculo rápido con nuestra <a href="#ahorro">calculadora de ahorro</a> y después pedir una cotización para conocer el número exacto.</p>
+            </div>
+          </div>
+
+          <div class="acordeon__item">
+            <h3 class="acordeon__titulo">
+              <button class="acordeon__boton" type="button" id="faq-3" aria-expanded="true" aria-controls="faq-3-panel">
+                ¿Cuánto tiempo duran los paneles solares?
+                <svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>
+              </button>
+            </h3>
+            <div class="acordeon__panel" id="faq-3-panel" role="region" aria-labelledby="faq-3">
+              <!-- CONFIRMAR CON EL DUEÑO: dato de referencia tomado de SolarStrom (20 a 25 años) -->
+              <p>Un sistema fotovoltaico bien instalado y con mantenimiento tiene una vida útil estimada de 20 a 25 años.</p>
+            </div>
+          </div>
+
+          <div class="acordeon__item">
+            <h3 class="acordeon__titulo">
+              <button class="acordeon__boton" type="button" id="faq-4" aria-expanded="true" aria-controls="faq-4-panel">
+                ¿Qué garantía tienen los inversores?
+                <svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>
+              </button>
+            </h3>
+            <div class="acordeon__panel" id="faq-4-panel" role="region" aria-labelledby="faq-4">
+              <!-- CONFIRMAR CON EL DUEÑO: dato de referencia tomado de SolarStrom (60 meses, ampliable a 120) -->
+              <p>Los inversores cuentan con garantía de 60 meses, ampliable hasta 120 meses. Te confirmamos las condiciones exactas de cada equipo en tu cotización.</p>
+            </div>
+          </div>
+
+          <div class="acordeon__item">
+            <h3 class="acordeon__titulo">
+              <button class="acordeon__boton" type="button" id="faq-5" aria-expanded="true" aria-controls="faq-5-panel">
+                ¿Los paneles funcionan en días nublados o de noche?
+                <svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>
+              </button>
+            </h3>
+            <div class="acordeon__panel" id="faq-5-panel" role="region" aria-labelledby="faq-5">
+              <p>En días nublados generan menos energía y de noche no generan. En un sistema conectado a la red, cuando tus paneles no producen, tomas la energía de CFE como siempre.</p>
+            </div>
+          </div>
+
+          <div class="acordeon__item">
+            <h3 class="acordeon__titulo">
+              <button class="acordeon__boton" type="button" id="faq-6" aria-expanded="true" aria-controls="faq-6-panel">
+                ¿Atienden fuera de Aguascalientes?
+                <svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>
+              </button>
+            </h3>
+            <div class="acordeon__panel" id="faq-6-panel" role="region" aria-labelledby="faq-6">
+              <p>Sí. Nuestra sede está en Aguascalientes y atendemos proyectos en todo México.</p>
+            </div>
+          </div>
+
+          <div class="acordeon__item">
+            <h3 class="acordeon__titulo">
+              <button class="acordeon__boton" type="button" id="faq-7" aria-expanded="true" aria-controls="faq-7-panel">
+                ¿Qué mantenimiento necesita un sistema solar?
+                <svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>
+              </button>
+            </h3>
+            <div class="acordeon__panel" id="faq-7-panel" role="region" aria-labelledby="faq-7">
+              <p>Principalmente limpieza periódica de los paneles y revisión de conexiones e inversor. Ofrecemos servicio de mantenimiento para que tu sistema siga rindiendo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         8. CONTACTO
+         ================================================================= -->
+    <section class="seccion" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="contenedor contacto">
+
+        <!-- Columna de datos de contacto -->
+        <div class="contacto__info">
+          <span class="etiqueta">Contacto</span>
+          <h2 id="contacto-titulo">Hablemos de <span class="acento">tu proyecto</span></h2>
+          <p class="contacto__intro">Cotización gratis y sin compromiso. Escríbenos por WhatsApp o déjanos tus datos y te contactamos.</p>
+
+          <a class="boton boton--principal contacto__whatsapp" href="https://wa.me/524491835772" data-whatsapp target="_blank" rel="noopener">
+            <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            Escríbenos por WhatsApp
+          </a>
+
+          <!-- <address> es la etiqueta semántica para datos de contacto -->
+          <address class="datos">
+            <p class="dato">
+              <svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg>
+              <span><strong>Teléfono y WhatsApp</strong><br>
+              <!-- tel: abre la app de llamadas en el celular -->
+              <a href="tel:+524491835772">(449) 183 57 72</a></span>
+            </p>
+            <p class="dato">
+              <svg class="icono" aria-hidden="true"><use href="#i-correo"/></svg>
+              <span><strong>Correo</strong><br>
+              <a href="mailto:ing.vidal@gmail.com">ing.vidal@gmail.com</a></span>
+            </p>
+            <p class="dato">
+              <svg class="icono" aria-hidden="true"><use href="#i-ubicacion"/></svg>
+              <span><strong>Oficina</strong><br>
+              Av. Independencia #124 Int 1, Loc. Miravalle,<br>
+              Jesús María, Aguascalientes, México</span>
+            </p>
+          </address>
+          <p class="contacto__cobertura">Sede en Aguascalientes · Atendemos en todo México</p>
+        </div>
+
+        <!-- Formulario. novalidate: la validación la hace main.js con mensajes en español -->
+        <form class="formulario" id="form-contacto" novalidate>
+          <h3 class="formulario__titulo">Envíanos un mensaje</h3>
+
+          <div class="campo">
+            <label for="nombre">Nombre <span class="requerido">(obligatorio)</span></label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="nombre-error">
+            <p class="campo__error" id="nombre-error"></p>
+          </div>
+
+          <div class="campo">
+            <label for="medio">Teléfono o correo <span class="requerido">(obligatorio)</span></label>
+            <input id="medio" name="contacto" type="text" autocomplete="on" required aria-describedby="medio-error">
+            <p class="campo__error" id="medio-error"></p>
+          </div>
+
+          <!-- fieldset + legend agrupan opciones relacionadas (los radio buttons) -->
+          <fieldset class="campo campo--opciones">
+            <legend>Tipo de cliente</legend>
+            <label class="opcion"><input type="radio" name="tipo" value="Hogar" checked> Hogar</label>
+            <label class="opcion"><input type="radio" name="tipo" value="Empresa"> Empresa</label>
+          </fieldset>
+
+          <div class="campo">
+            <label for="interes">Me interesa</label>
+            <select id="interes" name="interes">
+              <option value="">Selecciona una opción</option>
+              <option value="paneles">Paneles solares</option>
+              <option value="inversores">Inversores</option>
+              <option value="aire">Aire acondicionado</option>
+              <option value="ingenieria">Ingeniería y auditoría</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos sobre tu proyecto"></textarea>
+          </div>
+
+          <!-- Campo trampa para robots: las personas no lo ven; si viene lleno, es spam -->
+          <div class="trampa" aria-hidden="true">
+            <label for="sitio-web">No llenar este campo</label>
+            <input id="sitio-web" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <p class="formulario__privacidad">Al enviar aceptas nuestro <a href="aviso-privacidad.html">aviso de privacidad</a>.</p>
+          <button class="boton boton--principal formulario__enviar" type="submit">Enviar mensaje</button>
+          <!-- role="status": aquí aparece el resultado del envío y el lector de pantalla lo anuncia -->
+          <p class="formulario__estado" id="form-estado" role="status"></p>
+        </form>
+      </div>
+    </section>
+
   </main>
 </body>
 </html>
