@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Favicon provisional: hoja verde sobre círculo azul (colores de la marca). Reemplazar por una versión del logo. -->
-  <circle cx="32" cy="32" r="30" fill="#4684ad"/>
-  <path d="M17 47c0-17 12-30 31-30 0 19-13 31-29 31z" fill="#8ece6e"/>
-  <path d="M19 45l15-15" stroke="#1b4a33" stroke-width="4" stroke-linecap="round"/>
-</svg>
