@@ -1,0 +1,6 @@
+# Instrucciones para los buscadores (Google, Bing...)
+# "Allow: /" permite revisar todo el sitio.
+User-agent: *
+Allow: /
+
+Sitemap: https://greenlife.mx/sitemap.xml

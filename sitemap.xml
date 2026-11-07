@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mapa del sitio: lista de páginas para que Google las encuentre.
+     Cuando agregues páginas nuevas, añade un bloque <url> por cada una. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://greenlife.mx/</loc>
+    <lastmod>2026-11-07</lastmod>
+  </url>
+</urlset>
