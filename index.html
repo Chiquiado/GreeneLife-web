@@ -140,6 +140,148 @@
       <span class="foto__leyenda portada__leyenda">FOTO: paneles solares instalados en un techo</span>
     </section>
 
+    <!-- =================================================================
+         3. CIFRAS DESTACADAS
+         Usamos una lista (<ul>) porque son varios datos del mismo tipo.
+         ================================================================= -->
+    <section class="cifras" aria-label="Greenlife en números">
+      <div class="contenedor">
+        <ul class="cifras__lista">
+          <!-- REEMPLAZAR con datos reales (valor de ejemplo, sin confirmar) -->
+          <li class="cifra">
+            <span class="cifra__numero">+100</span>
+            <span class="cifra__texto">clientes atendidos</span>
+          </li>
+          <!-- REEMPLAZAR con datos reales (valor de ejemplo, sin confirmar) -->
+          <li class="cifra">
+            <span class="cifra__numero">+6</span>
+            <span class="cifra__texto">años de experiencia</span>
+          </li>
+          <!-- REEMPLAZAR con datos reales (32 = todas las entidades del país, porque se atiende en todo México) -->
+          <li class="cifra">
+            <span class="cifra__numero">32</span>
+            <span class="cifra__texto">estados con cobertura</span>
+          </li>
+          <!-- REEMPLAZAR con datos reales (confirmar que la cotización siempre es gratuita) -->
+          <li class="cifra">
+            <span class="cifra__numero">$0</span>
+            <span class="cifra__texto">costo de tu cotización</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. SERVICIOS — "Qué ofrecemos"
+         Cada servicio es un <article> (contenido que tiene sentido por sí solo).
+         ================================================================= -->
+    <section class="seccion" id="servicios" aria-labelledby="servicios-titulo">
+      <div class="contenedor">
+        <div class="encabezado">
+          <span class="etiqueta">Qué ofrecemos</span>
+          <h2 id="servicios-titulo">Soluciones de energía <span class="acento">de principio a fin</span></h2>
+          <p>Desde el análisis de tu consumo hasta la instalación y el mantenimiento: un solo equipo se encarga de todo.</p>
+        </div>
+
+        <div class="servicios">
+          <!-- a. Sistemas fotovoltaicos -->
+          <article class="servicio">
+            <!-- FOTO — REEMPLAZAR por: <img class="foto-real" src="assets/fotos/paneles.jpg" alt="Describe la foto" loading="lazy" width="800" height="600"> -->
+            <div class="foto" role="img" aria-label="Marcador de foto: paneles solares">
+              <span class="foto__leyenda">FOTO: paneles solares en techo o terreno</span>
+            </div>
+            <div class="servicio__cuerpo">
+              <span class="servicio__icono"><svg class="icono" aria-hidden="true"><use href="#i-panel"/></svg></span>
+              <h3>Sistemas fotovoltaicos</h3>
+              <p>Paneles solares dimensionados a partir de tu consumo real, para que generes tu propia electricidad y reduzcas tu pago a CFE. Proyectos para casa, comercio e industria.</p>
+              <a class="enlace-flecha" href="#contacto" data-interes="paneles">
+                Cotizar paneles solares <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- b. Inversores de energía -->
+          <article class="servicio">
+            <!-- FOTO — REEMPLAZAR por una <img class="foto-real" ... loading="lazy"> -->
+            <div class="foto" role="img" aria-label="Marcador de foto: inversor de energía">
+              <span class="foto__leyenda">FOTO: inversor instalado en muro</span>
+            </div>
+            <div class="servicio__cuerpo">
+              <span class="servicio__icono"><svg class="icono" aria-hidden="true"><use href="#i-inversor"/></svg></span>
+              <h3>Inversores de energía</h3>
+              <!-- Garantía de referencia (SolarStrom): 60 meses ampliable a 120. CONFIRMAR CON EL DUEÑO antes de publicarla aquí. -->
+              <p>El inversor convierte la energía de los paneles en electricidad lista para usar. Te ayudamos a elegir el equipo adecuado, lo instalamos y lo reemplazamos cuando hace falta.</p>
+              <a class="enlace-flecha" href="#contacto" data-interes="inversores">
+                Cotizar inversores <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- c. Aires acondicionados — PENDIENTE: el dueño dará los detalles -->
+          <article class="servicio">
+            <!-- FOTO — REEMPLAZAR por una <img class="foto-real" ... loading="lazy"> -->
+            <div class="foto" role="img" aria-label="Marcador de foto: aire acondicionado">
+              <span class="foto__leyenda">FOTO: equipo de aire acondicionado</span>
+            </div>
+            <div class="servicio__cuerpo">
+              <span class="servicio__icono"><svg class="icono" aria-hidden="true"><use href="#i-aire"/></svg></span>
+              <h3>Aires acondicionados</h3>
+              <!-- REEMPLAZAR: texto genérico provisional. No agregar marcas, modelos, capacidades ni precios hasta que el dueño los confirme. -->
+              <p>Equipos de aire acondicionado para tu casa o negocio. Escríbenos y te contamos qué opción conviene para tu espacio.</p>
+
+              <!-- ESPACIO PARA FICHAS POR TIPO DE EQUIPO
+                   Cuando tengas los datos, quita el atributo "hidden" de la lista y agrega una ficha por tipo así:
+                   <li class="ficha">
+                     <h4 class="ficha__titulo">Nombre del tipo de equipo</h4>
+                     <p>Descripción breve.</p>
+                   </li>
+              -->
+              <ul class="fichas" hidden></ul>
+
+              <a class="enlace-flecha" href="#contacto" data-interes="aire">
+                Preguntar por aire acondicionado <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- d. Ingeniería y auditoría eléctrica -->
+          <article class="servicio">
+            <!-- FOTO — REEMPLAZAR por una <img class="foto-real" ... loading="lazy"> -->
+            <div class="foto" role="img" aria-label="Marcador de foto: ingeniero revisando un tablero eléctrico">
+              <span class="foto__leyenda">FOTO: revisión de tablero eléctrico</span>
+            </div>
+            <div class="servicio__cuerpo">
+              <span class="servicio__icono"><svg class="icono" aria-hidden="true"><use href="#i-auditoria"/></svg></span>
+              <h3>Ingeniería y auditoría eléctrica</h3>
+              <p>Revisamos tus instalaciones y diseñamos la solución que tu proyecto necesita.</p>
+              <ul class="lista-check">
+                <li>Auditoría de instalaciones eléctricas</li>
+                <li>Auditoría de sistemas de energía renovable</li>
+                <li>Diseño de sistemas a la medida</li>
+                <li>Mantenimiento de sistemas fotovoltaicos</li>
+              </ul>
+              <a class="enlace-flecha" href="#contacto" data-interes="ingenieria">
+                Solicitar una auditoría <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- ----- Subsección: Para quién ----- -->
+        <div class="para-quien">
+          <h3 class="para-quien__titulo">¿Para quién?</h3>
+          <ul class="para-quien__lista">
+            <li><svg class="icono" aria-hidden="true"><use href="#i-hogar"/></svg>Hogares</li>
+            <li><svg class="icono" aria-hidden="true"><use href="#i-negocio"/></svg>Pequeños negocios</li>
+            <li><svg class="icono" aria-hidden="true"><use href="#i-industria"/></svg>Industria</li>
+            <li><svg class="icono" aria-hidden="true"><use href="#i-agro"/></svg>Sector agropecuario</li>
+            <li><svg class="icono" aria-hidden="true"><use href="#i-mineria"/></svg>Minería</li>
+            <li><svg class="icono" aria-hidden="true"><use href="#i-gobierno"/></svg>Gobierno</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
   </main>
 </body>
 </html>

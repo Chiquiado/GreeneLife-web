@@ -349,6 +349,117 @@ a:hover { color: var(--verde-boton-hover); }
 
 .portada__leyenda { position: absolute; right: 0; bottom: 0; }
 
+/* ---------- 4.3 Cifras destacadas ---------- */
+.cifras { position: relative; z-index: 1; padding-block: 40px 0; }
+.cifras__lista {
+  list-style: none; margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   /* 2 columnas en celular */
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+.cifra {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 24px 20px;
+}
+/* Líneas divisorias entre cifras (en celular: cuadrícula de 2 × 2) */
+.cifra:nth-child(odd) { border-right: 1px solid var(--borde); }
+.cifra:nth-child(-n+2) { border-bottom: 1px solid var(--borde); }
+
+.cifra__numero {
+  font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1;
+  color: var(--verde-boton);
+}
+.cifra__texto { color: var(--texto-suave); font-weight: 600; }
+
+@media (min-width: 900px) {
+  /* En escritorio la franja "sube" un poco sobre la portada, como una tarjeta flotante */
+  .cifras { margin-top: -56px; padding-top: 0; }
+  .cifras__lista { grid-template-columns: repeat(4, 1fr); }
+  .cifra { padding: 32px; }
+  .cifra:nth-child(-n+2) { border-bottom: 0; }
+  .cifra:not(:last-child) { border-right: 1px solid var(--borde); }
+}
+
+/* ---------- 4.4 Servicios ---------- */
+.servicios {
+  display: grid; gap: 24px;
+  grid-template-columns: 1fr;                /* 1 columna en celular */
+}
+@media (min-width: 768px) { .servicios { grid-template-columns: repeat(2, 1fr); } }
+
+.servicio {
+  display: flex; flex-direction: column;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+  transition: box-shadow .25s, transform .25s;
+}
+.servicio:hover { box-shadow: var(--sombra); transform: translateY(-3px); }
+.servicio .foto, .servicio .foto-real { border-radius: 0; aspect-ratio: 16 / 9; }
+.servicio .foto { justify-content: flex-end; }   /* leyenda a la derecha para no chocar con el ícono */
+/* Alternamos el degradado del marcador para que no se vean todos iguales */
+.servicio:nth-child(even) .foto {
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 14px, transparent 14px 28px),
+    linear-gradient(135deg, var(--azul) 0%, var(--verde-oscuro) 100%);
+}
+
+.servicio__cuerpo {
+  display: flex; flex-direction: column; align-items: flex-start;
+  flex: 1;                  /* ocupa el alto sobrante para alinear los enlaces abajo */
+  padding: 28px 24px 32px;
+}
+.servicio__cuerpo p { color: var(--texto-suave); }
+.servicio__cuerpo .enlace-flecha { margin-top: auto; padding-top: 8px; }
+
+.servicio__icono {
+  display: grid; place-items: center;
+  width: 52px; height: 52px; margin: -54px 0 16px;   /* margen negativo: el ícono "monta" sobre la foto */
+  background: var(--blanco); color: var(--verde-boton);
+  border-radius: 14px; box-shadow: var(--sombra);
+}
+.servicio__icono .icono { width: 28px; height: 28px; }
+
+/* Lista con palomitas (✓) */
+.lista-check { list-style: none; margin: 0 0 20px; padding: 0; }
+.lista-check li { position: relative; padding-left: 30px; margin-bottom: 8px; }
+.lista-check li::before {
+  content: ""; position: absolute; left: 0; top: 4px;
+  width: 20px; height: 20px; border-radius: 50%;
+  /* la palomita es un pequeño SVG escrito directamente en el CSS */
+  background: var(--verde-claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312301f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+/* Fichas de aire acondicionado (para cuando haya datos) */
+.fichas { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 12px; width: 100%; }
+.ficha { padding: 16px; border: 1px solid var(--borde); border-left: 4px solid var(--azul); border-radius: 10px; }
+.ficha__titulo { font-size: 1rem; margin-bottom: 4px; }
+.ficha p { margin: 0; }
+
+/* Subsección "¿Para quién?" */
+.para-quien { margin-top: 64px; }
+.para-quien__titulo { font-size: 1.5rem; color: var(--texto); }
+.para-quien__lista {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 768px) { .para-quien__lista { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1100px) { .para-quien__lista { grid-template-columns: repeat(6, 1fr); } }
+.para-quien__lista li {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 20px 12px; text-align: center; font-weight: 700;
+  background: var(--fondo-suave);
+  border: 1px solid transparent; border-radius: var(--radio);
+  transition: border-color .2s, background-color .2s;
+}
+.para-quien__lista li:hover { border-color: var(--verde-claro); background: var(--blanco); }
+.para-quien__lista .icono { width: 32px; height: 32px; color: var(--azul-enlace); }
+
 
 /* =====================================================================
    MOVIMIENTO REDUCIDO
