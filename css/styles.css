@@ -23,29 +23,35 @@
      blanco sobre --verde (#4aa177) ............ 3.16:1  ✗ no alcanza para texto normal
      blanco sobre --verde-boton (#2f7a55) ...... 5.20:1  ✓ por eso los botones usan este verde
      blanco sobre --verde-oscuro (#1b4a33) ..... 10.1:1  ✓ portada y pie de página
-     --azul (#4684ad) sobre blanco ............. 4.07:1  ✗ no alcanza para texto normal
-     --azul-enlace (#33698f) sobre blanco ...... 5.90:1  ✓ por eso los enlaces usan este azul
-     --texto-suave (#5c6863) sobre blanco ...... 5.81:1  ✓
-     --verde-claro (#8ece6e) sobre verde oscuro  5.40:1  ✓
+     --verde-logo (#62b05a) sobre blanco ....... 2.67:1  ✗ solo decoración (líneas, bordes)
+     --verde-claro (#8bc850) sobre blanco ...... 2.00:1  ✗ solo decoración y hover
+     --verde-claro sobre --verde-noche ......... 7.13:1  ✓ sí sirve como texto en el pie
+     --azul (#2582c5) sobre blanco ............. 4.14:1  ✗ no alcanza para texto normal
+     --azul-enlace (#1f6fa8) sobre blanco ...... 5.39:1  ✓ por eso los enlaces usan este azul
+     --gris-logo (#a0a0a8) sobre blanco ........ 2.60:1  ✗ solo bordes y detalles
+     --texto-suave (#63636b) sobre blanco ...... 5.95:1  ✓ texto secundario
    ===================================================================== */
 :root {
   /* --- Colores de la marca (tomados del logo) --- */
   --verde: #4aa177;          /* verde principal: acentos, íconos, títulos grandes */
-  --verde-claro: #8ece6e;    /* verde claro: detalles y efectos al pasar el mouse */
-  --azul: #4684ad;           /* azul: color secundario de apoyo */
+  --verde-logo: #62b05a;     /* verde del texto "Great" del logo: detalles decorativos */
+  --verde-claro: #8bc850;    /* verde claro (la hoja del logo): detalles y efectos al pasar el mouse */
+  --azul: #2582c5;           /* azul del globo: color secundario de apoyo */
+  --gris-logo: #a0a0a8;      /* gris del texto "Life": bordes y detalles (NO para texto) */
 
   /* --- Versiones más oscuras para que el texto se lea bien (accesibilidad) --- */
   --verde-boton: #2f7a55;        /* botones y fondos que llevan texto blanco */
   --verde-boton-hover: #2a6e4c;  /* botón al pasar el mouse */
   --verde-oscuro: #1b4a33;       /* portada */
   --verde-noche: #12301f;        /* pie de página (aún más oscuro) */
-  --azul-enlace: #33698f;        /* enlaces de texto */
+  --azul-enlace: #1f6fa8;        /* enlaces de texto */
 
   /* --- Grises neutros --- */
   --texto: #1f2a25;          /* texto principal (casi negro, con un toque verde) */
-  --texto-suave: #5c6863;    /* texto secundario */
-  --borde: #dfe6e2;          /* líneas y bordes */
-  --fondo-suave: #f4f7f5;    /* fondo gris muy claro para alternar secciones */
+  --texto-suave: #63636b;    /* texto secundario: el gris del logo, oscurecido para que se lea */
+  --borde: #e2e3e8;          /* líneas y bordes */
+  --borde-campo: #8c8c95;    /* borde de campos de formulario (3.33:1, mínimo 3:1 para controles) */
+  --fondo-suave: #f5f6f8;    /* fondo gris muy claro para alternar secciones */
   --blanco: #ffffff;
 
   /* --- Medidas reutilizables --- */
@@ -314,7 +320,7 @@ a:hover { color: var(--verde-boton-hover); }
 }
 .portada__fondo--marcador {
   background:
-    radial-gradient(circle at 80% 20%, rgba(142, 206, 110, .45), transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(139, 200, 80, .45), transparent 40%),
     repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 18px, transparent 18px 36px),
     linear-gradient(135deg, var(--verde) 0%, var(--azul) 100%);
 }
@@ -440,7 +446,7 @@ a:hover { color: var(--verde-boton-hover); }
 
 /* Fichas de aire acondicionado (para cuando haya datos) */
 .fichas { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 12px; width: 100%; }
-.ficha { padding: 16px; border: 1px solid var(--borde); border-left: 4px solid var(--azul); border-radius: 10px; }
+.ficha { padding: 16px; border: 1px solid var(--gris-logo); border-left: 4px solid var(--azul); border-radius: 10px; }
 .ficha__titulo { font-size: 1rem; margin-bottom: 4px; }
 .ficha p { margin: 0; }
 
@@ -461,7 +467,7 @@ a:hover { color: var(--verde-boton-hover); }
   border: 1px solid transparent; border-radius: var(--radio);
   transition: border-color .2s, background-color .2s;
 }
-.para-quien__lista li:hover { border-color: var(--verde-claro); background: var(--blanco); }
+.para-quien__lista li:hover { border-color: var(--verde-logo); background: var(--blanco); }
 .para-quien__lista .icono { width: 32px; height: 32px; color: var(--azul-enlace); }
 
 /* ---------- 4.5 Cómo funciona ---------- */
@@ -480,7 +486,7 @@ a:hover { color: var(--verde-boton-hover); }
   border-top: 4px solid var(--verde);
 }
 .paso:nth-child(2) { border-top-color: var(--azul); }
-.paso:nth-child(3) { border-top-color: var(--verde-claro); }
+.paso:nth-child(3) { border-top-color: var(--verde-logo); }
 .paso p { color: var(--texto-suave); margin: 0; }
 
 /* Número grande y suave en la esquina */
@@ -511,7 +517,7 @@ a:hover { color: var(--verde-boton-hover); }
   width: 100%; min-height: 52px; padding: 12px 16px;
   font: inherit; color: var(--texto);
   background: var(--blanco);
-  border: 1.5px solid #8a9690;      /* borde gris con contraste 3:1 (requisito para controles) */
+  border: 1.5px solid var(--borde-campo);   /* borde gris con contraste de al menos 3:1 (requisito para controles) */
   border-radius: 10px;
 }
 .campo textarea { min-height: 130px; resize: vertical; }
@@ -536,7 +542,7 @@ a:hover { color: var(--verde-boton-hover); }
   padding: 32px 28px;
   background: var(--verde-oscuro); color: var(--blanco);
   border-radius: 20px;
-  background-image: radial-gradient(circle at 100% 0%, rgba(142, 206, 110, .25), transparent 50%);
+  background-image: radial-gradient(circle at 100% 0%, rgba(139, 200, 80, .25), transparent 50%);
 }
 .resultado { display: flex; flex-direction: column; gap: 4px; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,.15); }
 .resultado__etiqueta { color: #e6efe9; font-weight: 600; }
@@ -609,7 +615,7 @@ a:hover { color: var(--verde-boton-hover); }
 .campo .opcion {
   display: inline-flex; align-items: center; gap: 10px;
   min-height: 48px; padding: 0 18px; margin: 0;
-  border: 1.5px solid #8a9690; border-radius: 999px;
+  border: 1.5px solid var(--borde-campo); border-radius: 999px;
   font-weight: 600; cursor: pointer;
 }
 .opcion input { width: 20px; height: 20px; accent-color: var(--verde-boton); margin: 0; }
@@ -659,7 +665,7 @@ a:hover { color: var(--verde-boton-hover); }
 .pie__inferior {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px;
   margin-top: 48px; padding-top: 24px;
-  border-top: 1px solid rgba(142, 206, 110, .25);
+  border-top: 1px solid rgba(139, 200, 80, .25);
   font-size: .9rem;
 }
 .pie__inferior p { margin: 0; }
