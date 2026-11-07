@@ -1,5 +1,5 @@
 /* =====================================================================
-   GREENLIFE — JAVASCRIPT PRINCIPAL
+   GREATLIFE — JAVASCRIPT PRINCIPAL
    ---------------------------------------------------------------------
    Este archivo se carga con "defer" (ver index.html), así que cuando se
    ejecuta, todo el HTML ya existe y podemos buscar elementos con
@@ -17,7 +17,7 @@
 const WHATSAPP_NUMERO = '524491835772';
 
 // Mensaje que aparece ya escrito cuando alguien abre WhatsApp desde el sitio
-const WHATSAPP_MENSAJE = 'Hola Greenlife, me gustaría recibir una cotización.';
+const WHATSAPP_MENSAJE = 'Hola GreatLife, me gustaría recibir una cotización.';
 
 // Dirección del servicio de formularios (Formspree o Web3Forms). Ver README, sección "Formulario".
 //   Formspree:  'https://formspree.io/f/TU_CODIGO'
@@ -55,7 +55,7 @@ document.querySelectorAll('[data-whatsapp]').forEach(function (enlace) {
 /* =====================================================================
    LOGO PROVISIONAL
    Si assets/logo.jpg no existe (la imagen da error), agregamos la clase
-   "sin-imagen" para que el CSS muestre el texto "Greenlife".
+   "sin-imagen" para que el CSS muestre el texto "GreatLife".
    ===================================================================== */
 document.querySelectorAll('.logo__imagen').forEach(function (imagen) {
   function usarTexto() {
@@ -150,7 +150,7 @@ function calcularAhorro() {
   // El botón de WhatsApp lleva los datos de la calculadora en el mensaje
   let mensaje = WHATSAPP_MENSAJE;
   if (pago > 0) {
-    mensaje = 'Hola Greenlife, pago aproximadamente ' + formatoPesos.format(pago) +
+    mensaje = 'Hola GreatLife, pago aproximadamente ' + formatoPesos.format(pago) +
       ' de luz al mes y me interesa cubrir el ' + porcentaje + ' % con energía solar. ¿Me pueden cotizar?';
   }
   botonCalcWhatsApp.href = enlaceWhatsApp(mensaje);
@@ -287,7 +287,7 @@ formContacto.addEventListener('submit', async function (evento) {
   // --- Opción A: no hay servicio configurado → WhatsApp ---
   if (!FORM_ENDPOINT) {
     const texto =
-      'Hola Greenlife, les escribo desde su sitio web.\n' +
+      'Hola GreatLife, les escribo desde su sitio web.\n' +
       'Nombre: ' + datos.nombre + '\n' +
       'Contacto: ' + datos.contacto + '\n' +
       'Tipo de cliente: ' + datos.tipo + '\n' +
@@ -309,7 +309,7 @@ formContacto.addEventListener('submit', async function (evento) {
   envio.append('tipo_cliente', datos.tipo);
   envio.append('interes', datos.interes);
   envio.append('mensaje', datos.mensaje);
-  envio.append('subject', 'Nuevo contacto desde greenlife.mx');
+  envio.append('subject', 'Nuevo contacto desde el sitio de GreatLife');
   if (FORM_ACCESS_KEY) envio.append('access_key', FORM_ACCESS_KEY);
 
   try {
