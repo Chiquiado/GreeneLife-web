@@ -172,8 +172,13 @@ a:hover { color: var(--verde-boton-hover); }
 .seccion--suave { background: var(--fondo-suave); }
 
 /* Encabezado de sección: etiqueta pequeña + título + descripción */
-.encabezado { max-width: 720px; margin-bottom: 40px; }
-.encabezado--centro { margin-inline: auto; text-align: center; }
+/* El título puede usar todo el ancho (así cabe en una línea en computadora);
+   solo el párrafo se limita a 720px para que sea cómodo de leer. */
+.encabezado { margin-bottom: 40px; }
+.encabezado h2 { text-wrap: balance; } /* en celular, reparte las palabras en líneas parejas */
+.encabezado p { max-width: 720px; }
+.encabezado--centro { text-align: center; }
+.encabezado--centro p { margin-inline: auto; }
 .etiqueta {
   display: inline-block; margin-bottom: 12px;
   font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
