@@ -202,7 +202,6 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
   const tarjetas = Array.from(carrusel.querySelectorAll('.carrusel__tarjeta'));
   const total = tarjetas.length;
   const escenario = carrusel.querySelector('.carrusel__escenario');
-  const botonPausa = carrusel.querySelector('.carrusel__pausa');
   const anuncio = carrusel.querySelector('[data-carrusel-anuncio]');
   const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -210,7 +209,7 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
   let temporizador = null;   // el "reloj" del avance automático
   let esperaFlechas = null;
   // Motivos por los que el carrusel está en pausa. Mientras haya al menos uno, no avanza.
-  // Usamos un Set (una lista sin repetidos): 'mouse', 'foco', 'pestana', 'flechas', 'usuario'
+  // Usamos un Set (una lista sin repetidos): 'mouse', 'foco', 'pestana', 'flechas', 'arrastre'
   const pausas = new Set();
 
   function nombreDe(i) {
@@ -288,25 +287,61 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
     });
   });
 
-  // --- Deslizar con el dedo (o arrastrar con el mouse) ---
-  // pointer = mouse, dedo o lápiz. Guardamos dónde empezó y comparamos al soltar.
+  // --- Arrastrar con el mouse o deslizar con el dedo ---
+  // pointer = mouse, dedo o lápiz. Mientras se arrastra, toda la pista sigue
+  // al cursor. Al soltar, calculamos cuántas tarjetas se recorrió y avanzamos.
+  const pista = carrusel.querySelector('.carrusel__pista');
   let inicioX = null;
+  let recorrido = 0;
+
+  // Distancia entre la tarjeta central y la de al lado (la leemos del CSS: --x de data-pos="1")
+  function anchoPaso() {
+    const lateral = carrusel.querySelector('.carrusel__tarjeta[data-pos="1"]');
+    return Math.abs(parseFloat(getComputedStyle(lateral).getPropertyValue('--x'))) || 200;
+  }
+
   escenario.addEventListener('pointerdown', function (evento) {
     if (evento.target.closest('button')) return; // las flechas tienen su propio clic
+    if (evento.pointerType === 'mouse' && evento.button !== 0) return; // solo botón izquierdo
     inicioX = evento.clientX;
+    recorrido = 0;
     seDeslizo = false;
+    pista.style.transition = 'none';
+    escenario.classList.add('arrastrando');
+    pausar('arrastre');
   });
-  escenario.addEventListener('pointerup', function (evento) {
+
+  escenario.addEventListener('pointermove', function (evento) {
     if (inicioX === null) return;
-    const recorrido = evento.clientX - inicioX;
-    inicioX = null;
-    if (Math.abs(recorrido) > 40) {        // más de 40 px cuenta como deslizar
-      seDeslizo = true;
-      pausaPorInteraccion();
-      irA(recorrido < 0 ? actual + 1 : actual - 1, true); // hacia la izquierda = siguiente
+    recorrido = evento.clientX - inicioX;
+    if (!seDeslizo && Math.abs(recorrido) > 5) {
+      seDeslizo = true;  // ya no cuenta como clic
+      // "Captura" el puntero: seguimos recibiendo el movimiento aunque salga del carrusel
+      escenario.setPointerCapture(evento.pointerId);
     }
+    pista.style.transform = 'translateX(' + recorrido + 'px)';
   });
-  escenario.addEventListener('pointercancel', function () { inicioX = null; });
+
+  function soltar() {
+    if (inicioX === null) return;
+    inicioX = null;
+    escenario.classList.remove('arrastrando');
+    // ¿Cuántas tarjetas recorrió? (al menos 1 si pasó de 40 px)
+    let pasos = Math.round(-recorrido / anchoPaso());
+    if (pasos === 0 && Math.abs(recorrido) > 40) pasos = recorrido < 0 ? 1 : -1;
+    // La pista regresa a su lugar con animación mientras las tarjetas cambian de posición
+    pista.style.transition = 'transform var(--duracion) ease-in-out';
+    pista.style.transform = '';
+    reanudar('arrastre');
+    if (pasos !== 0) {
+      pausaPorInteraccion();
+      irA(actual + pasos, true);
+    }
+  }
+  escenario.addEventListener('pointerup', soltar);
+  escenario.addEventListener('pointercancel', soltar);
+  // Evita que el navegador intente "arrastrar" la imagen o el texto como archivo
+  escenario.addEventListener('dragstart', function (evento) { evento.preventDefault(); });
 
   // --- Pausas automáticas ---
   carrusel.addEventListener('mouseenter', function () { pausar('mouse'); });
@@ -321,18 +356,6 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
   });
   // Si la persona cambia la preferencia de "reducir movimiento" con la página abierta
   reducirMovimiento.addEventListener('change', reiniciarReloj);
-
-  // --- Botón de pausa / reproducir ---
-  botonPausa.addEventListener('click', function () {
-    const pausadoAhora = !pausas.has('usuario');
-    if (pausadoAhora) pausar('usuario'); else reanudar('usuario');
-    botonPausa.setAttribute('aria-label', pausadoAhora ? 'Reanudar carrusel' : 'Pausar carrusel');
-    botonPausa.querySelector('use').setAttribute('href', pausadoAhora ? '#i-play' : '#i-pausa');
-  });
-  // Con movimiento reducido no hay avance automático, así que el botón no hace falta
-  function ajustarBotonPausa() { botonPausa.hidden = reducirMovimiento.matches; }
-  reducirMovimiento.addEventListener('change', ajustarBotonPausa);
-  ajustarBotonPausa();
 
   // --- Arranque ---
   // Ponemos la duración en 0 para que las tarjetas aparezcan en su lugar sin animarse

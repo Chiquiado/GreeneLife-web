@@ -587,16 +587,9 @@ a:hover { color: var(--verde-boton-hover); }
   .carrusel__flecha--siguiente { right: 24px; }
 }
 
-/* Botón de pausa */
-.carrusel__controles { display: flex; align-items: center; justify-content: center; margin-top: 20px; padding-inline: 16px; }
-.carrusel__pausa {
-  display: grid; place-items: center;
-  width: 36px; height: 36px; padding: 0;
-  background: transparent; color: var(--blanco);
-  border: 1.5px solid rgba(255, 255, 255, .6); border-radius: 50%;
-  cursor: pointer;
-}
-.carrusel__pausa .icono { width: 16px; height: 16px; }
+/* Arrastrar con el mouse: la "manita" indica que se puede agarrar */
+.carrusel--listo .carrusel__escenario { cursor: grab; }
+.carrusel__escenario.arrastrando { cursor: grabbing; }
 
 /* SIN JavaScript: las tarjetas se muestran en una fila que se puede deslizar */
 .carrusel:not(.carrusel--listo) .carrusel__escenario { height: auto; perspective: none; }
@@ -604,8 +597,7 @@ a:hover { color: var(--verde-boton-hover); }
   position: static; display: flex; gap: 16px; overflow-x: auto; padding: 16px;
 }
 .carrusel:not(.carrusel--listo) .carrusel__tarjeta { position: static; flex: 0 0 var(--tarjeta-ancho); transform: none; opacity: 1; }
-.carrusel:not(.carrusel--listo) .carrusel__flecha,
-.carrusel:not(.carrusel--listo) .carrusel__controles { display: none; }
+.carrusel:not(.carrusel--listo) .carrusel__flecha { display: none; }
 
 /* ---------- 4.5 Cómo funciona ---------- */
 .pasos {
