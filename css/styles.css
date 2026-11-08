@@ -76,12 +76,12 @@
   --sombra: 0 10px 30px rgba(18, 48, 31, 0.08);
   --alto-barra: 72px;        /* alto de la barra superior */
   --fuente: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  /* Títulos: Myriad Pro Light. Myriad Pro es una fuente de pago de Adobe, así que
+  /* Títulos: Myriad Pro en negritas. Myriad Pro es una fuente de pago de Adobe, así que
      solo se ve si está instalada en la computadora de quien visita (o si la cargas
-     con Adobe Fonts, ver README). Si no, se usa Source Sans 3 Light: gratuita,
+     con Adobe Fonts, ver README). Si no, se usa Source Sans 3 Bold: gratuita,
      también de Adobe y muy parecida. Se carga desde Google Fonts en el <head>. */
   --fuente-titulos: "Myriad Pro", "Source Sans 3", var(--fuente);
-  --peso-titulos: 300;       /* 300 = Light (delgada) */
+  --peso-titulos: 700;       /* 700 = Bold (negritas). Para la versión delgada (Light) usa 300 y carga ese peso en el <head> */
 }
 
 
