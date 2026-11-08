@@ -202,7 +202,6 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
   const tarjetas = Array.from(carrusel.querySelectorAll('.carrusel__tarjeta'));
   const total = tarjetas.length;
   const escenario = carrusel.querySelector('.carrusel__escenario');
-  const contenedorPuntos = carrusel.querySelector('.carrusel__puntos');
   const botonPausa = carrusel.querySelector('.carrusel__pausa');
   const anuncio = carrusel.querySelector('[data-carrusel-anuncio]');
   const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -227,18 +226,7 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
     return Math.max(-3, Math.min(3, distancia));    // más allá de 3 = escondida
   }
 
-  // Crea un punto (botón) por cada tarjeta
-  const puntos = tarjetas.map(function (tarjeta, i) {
-    const punto = document.createElement('button');
-    punto.type = 'button';
-    punto.className = 'carrusel__punto';
-    punto.setAttribute('aria-label', 'Mostrar ' + nombreDe(i));
-    punto.addEventListener('click', function () { irA(i, true); });
-    contenedorPuntos.appendChild(punto);
-    return punto;
-  });
-
-  // Pinta el estado actual: lugar de cada tarjeta y punto activo
+  // Pinta el estado actual: el lugar de cada tarjeta
   function mostrar() {
     tarjetas.forEach(function (tarjeta, i) {
       const pos = posicion(i);
@@ -246,9 +234,6 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
       // El lector de pantalla solo "ve" la tarjeta del centro
       if (pos === 0) tarjeta.removeAttribute('aria-hidden');
       else tarjeta.setAttribute('aria-hidden', 'true');
-    });
-    puntos.forEach(function (punto, i) {
-      punto.setAttribute('aria-current', i === actual ? 'true' : 'false');
     });
   }
 

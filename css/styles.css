@@ -587,20 +587,8 @@ a:hover { color: var(--verde-boton-hover); }
   .carrusel__flecha--siguiente { right: 24px; }
 }
 
-/* Puntos y botón de pausa */
-.carrusel__controles { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 20px; padding-inline: 16px; }
-.carrusel__puntos { display: flex; flex-wrap: wrap; justify-content: center; }
-.carrusel__punto {
-  display: grid; place-items: center;
-  width: 24px; height: 24px; padding: 0;   /* área cómoda para el dedo aunque el punto sea chico */
-  background: transparent; border: 0; cursor: pointer;
-}
-.carrusel__punto::before {
-  content: ""; width: 8px; height: 8px; border-radius: 50%;
-  background: rgba(255, 255, 255, .45);
-  transition: transform .3s, background-color .3s;
-}
-.carrusel__punto[aria-current="true"]::before { background: var(--verde-claro); transform: scale(1.4); }
+/* Botón de pausa */
+.carrusel__controles { display: flex; align-items: center; justify-content: center; margin-top: 20px; padding-inline: 16px; }
 .carrusel__pausa {
   display: grid; place-items: center;
   width: 36px; height: 36px; padding: 0;
