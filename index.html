@@ -197,13 +197,19 @@
     </section>
 
     <!-- =================================================================
-         3. CIFRAS DESTACADAS
-         Usamos una lista (<ul>) porque son varios datos del mismo tipo.
+         3. QUIÉNES SOMOS
+         Dos columnas en escritorio: el texto a la izquierda y las cifras
+         en vertical a la derecha. En celular quedan una debajo de la otra.
          ================================================================= -->
-    <section class="cifras" aria-label="GreatLife en números">
-      <div class="contenedor">
-        <ul class="cifras__lista">
-          <!-- Datos confirmados por el cliente -->
+    <section class="seccion" id="sectores" aria-labelledby="sectores-titulo">
+      <div class="contenedor quienes">
+        <div class="encabezado">
+          <span class="etiqueta">Quiénes somos</span>
+          <h2 id="sectores-titulo">Proyectos integrales para <span class="acento">cada sector</span></h2>
+          <p>Somos GreatLife: más de 12 años en desarrollo tecnológico, asesoría e implementación de proyectos de generación eléctrica y aprovechamiento de recursos naturales. Atendemos a los sectores industrial, comercial, ganadero, minero, agrícola y de vivienda.</p>
+        </div>
+        <!-- Cifras (datos confirmados por el cliente). Usamos una lista porque son varios datos del mismo tipo. -->
+        <ul class="cifras__lista cifras__lista--vertical" aria-label="GreatLife en números">
           <li class="cifra">
             <span class="cifra__numero">+12</span>
             <span class="cifra__texto">años de experiencia</span>
@@ -217,20 +223,6 @@
             <span class="cifra__texto">paneles solares suministrados</span>
           </li>
         </ul>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         4. SECTORES — a quién atiende GreatLife (solo texto;
-         las empresas se presentan en el carrusel de abajo)
-         ================================================================= -->
-    <section class="seccion" id="sectores" aria-labelledby="sectores-titulo">
-      <div class="contenedor">
-        <div class="encabezado">
-          <span class="etiqueta">Quiénes somos</span>
-          <h2 id="sectores-titulo">Proyectos integrales para <span class="acento">cada sector</span></h2>
-          <p>Desarrollamos tecnología y proyectos de energía limpia para los sectores industrial, comercial, ganadero, minero, agrícola y de vivienda.</p>
-        </div>
       </div>
     </section>
 

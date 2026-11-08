@@ -417,6 +417,15 @@ a:hover { color: var(--verde-boton-hover); }
   .cifra { padding: 32px; }
 }
 
+/* "Quiénes somos" (portada): texto a la izquierda y cifras en vertical a la derecha */
+.quienes { display: grid; gap: 32px; align-items: center; }
+.quienes .encabezado { margin-bottom: 0; }
+@media (min-width: 900px) { .quienes { grid-template-columns: 1.5fr 1fr; gap: 64px; } }
+/* Versión vertical de las cifras: siempre una debajo de otra, con línea divisoria abajo */
+.cifras__lista--vertical { grid-template-columns: 1fr !important; }
+.cifras__lista--vertical .cifra { padding: 24px 28px; }
+.cifras__lista--vertical .cifra:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--borde); }
+
 /* ---------- 4.4 Servicios ---------- */
 .servicios {
   display: grid; gap: 24px;
