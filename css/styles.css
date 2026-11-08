@@ -46,6 +46,22 @@
   --verde-noche: #12301f;        /* pie de página (aún más oscuro) */
   --azul-enlace: #1f6fa8;        /* enlaces de texto */
 
+  /* --- Tonos "más claros" para el efecto al pasar el mouse (ver sección 5) ---
+     Contraste medido:
+       --hover-sobre-claro (#2f7a55) sobre blanco 5.20:1 ✓ · sobre --fondo-suave 4.81:1 ✓
+       --hover-sobre-oscuro (#8bc850) sobre --verde-oscuro 5.05:1 ✓ · sobre --verde-noche 7.13:1 ✓
+     Por eso los botones verdes OSCURECEN su fondo a --verde-oscuro al pasar el mouse:
+     así el texto verde claro sí se lee (sobre --verde-boton solo daría 2.6:1 ✗). */
+  --hover-sobre-claro: var(--verde-boton);    /* texto oscuro → este verde, en fondos claros */
+  --hover-sobre-oscuro: var(--verde-claro);   /* texto blanco → este verde claro, en fondos oscuros */
+  --hover-fondo-boton: var(--verde-oscuro);   /* fondo de botones verdes al pasar el mouse */
+
+  /* --- Movimiento del efecto --- */
+  --interaccion-escala: 1.05;     /* se agranda 5 % */
+  --interaccion-subir: -2px;      /* y sube 2 px */
+  --interaccion-presion: .97;     /* al presionar se encoge un poco */
+  --interaccion-tiempo: 250ms;
+
   /* --- Grises neutros --- */
   --texto: #1f2a25;          /* texto principal (casi negro, con un toque verde) */
   --texto-suave: #63636b;    /* texto secundario: el gris del logo, oscurecido para que se lea */
@@ -165,32 +181,25 @@ a:hover { color: var(--verde-boton-hover); }
   border: 2px solid transparent; border-radius: 999px;
   font: inherit; font-weight: 800; font-size: 1rem; line-height: 1.2;
   text-decoration: none; cursor: pointer;
-  transition: background-color .2s, color .2s, border-color .2s, transform .2s;
 }
-.boton:active { transform: translateY(1px); }
 .boton .icono { width: 20px; height: 20px; }
+/* El efecto al pasar el mouse de TODOS los botones está en la sección 5 */
 
 /* Botón principal: verde oscurecido para que el texto blanco tenga buen contraste */
 .boton--principal { background: var(--verde-boton); color: var(--blanco); }
-.boton--principal:hover { background: var(--verde-boton-hover); color: var(--blanco); }
 
 /* Botón claro: para usar sobre fondos oscuros (portada) */
 .boton--claro { background: var(--blanco); color: var(--verde-oscuro); }
-.boton--claro:hover { background: var(--verde-claro); color: var(--texto); }
 
 /* Botón con borde: secundario */
-.boton--borde { border-color: currentColor; background: transparent; color: var(--verde-boton); }
-.boton--borde:hover { background: var(--verde-boton); border-color: var(--verde-boton); color: var(--blanco); }
+.boton--borde { border-color: currentColor; background: transparent; color: var(--verde-oscuro); }
 
-/* --- Enlace de acción con flecha: "Conocer más →" ---
-   La flecha se mueve un poco a la derecha al pasar el mouse */
+/* --- Enlace de acción con flecha: "Conocer más →" --- */
 .enlace-flecha {
   display: inline-flex; align-items: center; gap: 6px;
-  font-weight: 800; color: var(--verde-boton); text-decoration: none;
+  font-weight: 800; color: var(--verde-oscuro); text-decoration: none;
 }
-.enlace-flecha .icono { width: 18px; height: 18px; transition: transform .2s; }
-.enlace-flecha:hover { color: var(--verde-boton-hover); text-decoration: underline; }
-.enlace-flecha:hover .icono { transform: translateX(4px); }
+.enlace-flecha .icono { width: 18px; height: 18px; transition: transform var(--interaccion-tiempo) ease-out; }
 
 /* --- Marcadores de foto ---
    Mientras no haya fotos reales usamos un bloque con degradado y la leyenda "FOTO: ...".
@@ -257,7 +266,7 @@ a:hover { color: var(--verde-boton-hover); }
   display: inline-flex; align-items: center; justify-content: center;
   width: 48px; height: 48px;
   border: 1px solid var(--borde); border-radius: 12px;
-  background: var(--blanco); color: var(--verde-boton);
+  background: var(--blanco); color: var(--verde-oscuro);
   cursor: pointer;
 }
 .barra__boton-menu .icono--cerrar { display: none; }
@@ -281,7 +290,6 @@ a:hover { color: var(--verde-boton-hover); }
   color: var(--texto); font-weight: 700; text-decoration: none;
   border-bottom: 1px solid var(--borde);
 }
-.menu__lista a:hover { color: var(--verde-boton); }
 .menu__whatsapp { width: 100%; }
 
 /* En pantallas de 1100px o más el menú se muestra en línea y la hamburguesa desaparece */
@@ -295,9 +303,8 @@ a:hover { color: var(--verde-boton-hover); }
   .menu__lista a {
     padding: 10px 12px; border: 0; border-radius: 8px;
     box-shadow: inset 0 -3px 0 transparent;       /* línea inferior invisible… */
-    transition: box-shadow .2s, color .2s;
   }
-  .menu__lista a:hover { box-shadow: inset 0 -3px 0 var(--verde-claro); } /* …que se pinta al pasar el mouse */
+  .menu__lista a:hover, .menu__lista a:focus-visible { box-shadow: inset 0 -3px 0 var(--verde-claro); } /* …que se pinta al pasar el mouse */
   .menu__whatsapp { width: auto; }
 }
 
@@ -350,7 +357,6 @@ a:hover { color: var(--verde-boton-hover); }
 
 /* Botón con borde blanco, para fondos oscuros */
 .boton--borde-claro { border-color: var(--blanco); color: var(--blanco); background: transparent; }
-.boton--borde-claro:hover { background: var(--blanco); color: var(--verde-oscuro); }
 
 /* Leyenda a la izquierda para que el botón flotante de WhatsApp no la tape */
 .portada__leyenda { position: absolute; left: 0; bottom: 0; }
@@ -588,9 +594,7 @@ a:hover { color: var(--verde-boton-hover); }
   background: rgba(18, 48, 31, .45); color: var(--blanco);
   border: 1.5px solid rgba(255, 255, 255, .75); border-radius: 50%;
   cursor: pointer;
-  transition: background-color .2s, border-color .2s;
 }
-.carrusel__flecha:hover { background: rgba(255, 255, 255, .16); border-color: var(--blanco); }
 .carrusel__flecha .icono { width: 22px; height: 22px; }
 .carrusel__flecha--anterior { left: 12px; }
 .carrusel__flecha--siguiente { right: 12px; }
@@ -787,8 +791,8 @@ a:hover { color: var(--verde-boton-hover); }
 @media (min-width: 768px)  { .pie__columnas { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1100px) { .pie__columnas { grid-template-columns: 1.5fr 1fr 1.1fr 1.3fr; } }
 
-.pie a { color: var(--blanco); text-decoration: none; }
-.pie a:hover { color: var(--verde-claro); text-decoration: underline; }
+/* inline-block: los enlaces "en línea" no se pueden agrandar con scale; así sí */
+.pie a { display: inline-block; color: var(--blanco); text-decoration: none; }
 .pie ul { list-style: none; margin: 0; padding: 0; }
 .pie li { margin-bottom: 10px; }
 .pie address { font-style: normal; }
@@ -824,9 +828,7 @@ a:hover { color: var(--verde-boton-hover); }
   background: var(--verde-boton); color: var(--blanco);
   border-radius: 50%;
   box-shadow: 0 8px 24px rgba(18, 48, 31, .35);
-  transition: transform .2s, background-color .2s;
 }
-.whatsapp-flotante:hover { background: var(--verde-boton-hover); color: var(--blanco); transform: scale(1.06); }
 .whatsapp-flotante .icono { width: 30px; height: 30px; }
 @media (min-width: 768px) { .whatsapp-flotante { right: 24px; bottom: 24px; } }
 
@@ -840,12 +842,104 @@ a:hover { color: var(--verde-boton-hover); }
 
 
 /* =====================================================================
+   5. INTERACCIONES — efecto común de botones y enlaces
+   ---------------------------------------------------------------------
+   Todos los elementos clicables se comportan igual:
+     • Mouse encima (hover) o foco con teclado: se agrandan un poco, suben
+       2 px y su texto cambia a un tono más claro.
+     • Al presionar (active): se encogen un instante, como un botón real.
+   Para cambiar el efecto en TODO el sitio, edita las variables
+   --interaccion-* y --hover-* en :root (sección 1).
+
+   Truco: usamos las propiedades "scale" y "translate" (no "transform").
+   Así no chocan con elementos que ya usan transform para posicionarse,
+   como las flechas del carrusel.
+
+   ¿Quieres que otro elemento tenga el efecto? Agrégale la clase
+   "enlace-accion" (o la de su tipo) y listo.
+   ===================================================================== */
+
+/* 5.1 ¿Qué color "más claro" usa cada elemento? (según su fondo) */
+.boton--claro, .boton--borde, .enlace-flecha, .enlace-accion,
+.barra__boton-menu, .menu__lista a                 { --color-hover: var(--hover-sobre-claro); }
+.boton--principal, .boton--borde-claro, .whatsapp-flotante,
+.carrusel__flecha, .pie a                          { --color-hover: var(--hover-sobre-oscuro); }
+
+/* 5.2 Transición suave (solo movimiento y colores) */
+:is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
+    .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace) {
+  transition:
+    scale var(--interaccion-tiempo) ease-out,
+    translate var(--interaccion-tiempo) ease-out,
+    color var(--interaccion-tiempo) ease-out,
+    background-color var(--interaccion-tiempo) ease-out,
+    border-color var(--interaccion-tiempo) ease-out,
+    box-shadow var(--interaccion-tiempo) ease-out;
+}
+
+/* 5.3 Mouse encima — solo en dispositivos con mouse (hover: hover).
+   En celulares no existe "pasar el mouse": ahí solo se ve el efecto al tocar. */
+@media (hover: hover) {
+  :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
+      .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace):hover {
+    scale: var(--interaccion-escala);
+    translate: 0 var(--interaccion-subir);
+    color: var(--color-hover);
+  }
+  /* Los botones verdes oscurecen su fondo para que el texto verde claro se lea */
+  :is(.boton--principal, .whatsapp-flotante):hover { background-color: var(--hover-fondo-boton); }
+  /* Los botones con borde sobre fondo oscuro pintan también el borde */
+  :is(.boton--borde-claro, .carrusel__flecha):hover { border-color: var(--hover-sobre-oscuro); }
+  /* La flecha de "Conocer más →" se adelanta 4 px */
+  :is(.enlace-flecha, .enlace-accion):hover .icono { transform: translateX(4px); }
+  /* Tarjetas que son enlace: cambia de color solo el título */
+  .tarjeta-enlace:hover .tarjeta-enlace__titulo { color: var(--hover-sobre-claro); }
+}
+
+/* 5.4 Foco con teclado: el mismo efecto + el contorno de la sección 2 */
+:is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
+    .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace):focus-visible {
+  scale: var(--interaccion-escala);
+  translate: 0 var(--interaccion-subir);
+  color: var(--color-hover);
+}
+:is(.boton--principal, .whatsapp-flotante):focus-visible { background-color: var(--hover-fondo-boton); }
+:is(.boton--borde-claro, .carrusel__flecha):focus-visible { border-color: var(--hover-sobre-oscuro); }
+:is(.enlace-flecha, .enlace-accion):focus-visible .icono { transform: translateX(4px); }
+.tarjeta-enlace:focus-visible .tarjeta-enlace__titulo { color: var(--hover-sobre-claro); }
+
+/* El contorno de foco en fondos oscuros va en blanco para que se vea bien */
+.portada :focus-visible,
+.calculadora__resultado :focus-visible,
+.pie :focus-visible { outline-color: var(--blanco); }
+
+/* 5.5 Al presionar: se "hunde" un instante (va al final para ganarle a hover) */
+:is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
+    .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace):active {
+  scale: var(--interaccion-presion);
+  translate: 0 0;
+  transition-duration: 80ms;   /* más rápido, para que se sienta como un clic */
+}
+
+/* 5.6 Tarjeta completa que es enlace (para usarla en el futuro).
+   Ejemplo: <a class="tarjeta-enlace" href="…"><h3 class="tarjeta-enlace__titulo">…</h3>…</a> */
+.tarjeta-enlace { display: block; color: inherit; text-decoration: none; }
+.tarjeta-enlace__titulo { transition: color var(--interaccion-tiempo) ease-out; }
+
+
+/* =====================================================================
    MOVIMIENTO REDUCIDO
    Si la persona pidió a su sistema "reducir movimiento", quitamos animaciones.
    ===================================================================== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   html { scroll-behavior: auto; }
+  /* Botones y enlaces: sin agrandar ni mover, solo cambia el color */
+  :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
+      .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace):is(:hover, :focus-visible, :active) {
+    scale: none; translate: none;
+  }
+  :is(.enlace-flecha, .enlace-accion) .icono { transform: none !important; }
   /* El carrusel cambia casi al instante (80 ms) en lugar de deslizarse */
   .carrusel__tarjeta, .carrusel__tarjeta::after { transition: transform 80ms linear, opacity 80ms linear !important; }
 }
