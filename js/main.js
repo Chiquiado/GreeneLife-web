@@ -288,16 +288,20 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
   });
 
   // --- Arrastrar con el mouse o deslizar con el dedo ---
-  // pointer = mouse, dedo o lápiz. Mientras se arrastra, toda la pista sigue
+  // pointer = mouse, dedo o lápiz. Mientras se arrastra, todo el anillo gira siguiendo
   // al cursor. Al soltar, calculamos cuántas tarjetas se recorrió y avanzamos.
   const pista = carrusel.querySelector('.carrusel__pista');
   let inicioX = null;
   let recorrido = 0;
 
-  // Distancia entre la tarjeta central y la de al lado (la leemos del CSS: --x de data-pos="1")
-  function anchoPaso() {
-    const lateral = carrusel.querySelector('.carrusel__tarjeta[data-pos="1"]');
-    return Math.abs(parseFloat(getComputedStyle(lateral).getPropertyValue('--x'))) || 200;
+  // Leemos del CSS el tamaño del anillo (--radio) y el ángulo entre tarjetas (--angulo)
+  function medidasAnillo() {
+    const estilos = getComputedStyle(carrusel);
+    const angulo = parseFloat(estilos.getPropertyValue('--angulo')) || 30;
+    const radio = parseFloat(estilos.getPropertyValue('--radio')) || 400;
+    // Cuántos píxeles hay que arrastrar para pasar a la siguiente tarjeta
+    const pasoPx = radio * Math.sin(angulo * Math.PI / 180);
+    return { angulo: angulo, pasoPx: pasoPx };
   }
 
   escenario.addEventListener('pointerdown', function (evento) {
@@ -319,7 +323,9 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
       // "Captura" el puntero: seguimos recibiendo el movimiento aunque salga del carrusel
       escenario.setPointerCapture(evento.pointerId);
     }
-    pista.style.transform = 'translateX(' + recorrido + 'px)';
+    // Giramos todo el anillo según lo que se ha arrastrado
+    const medidas = medidasAnillo();
+    pista.style.transform = 'rotateY(' + (recorrido / medidas.pasoPx * medidas.angulo) + 'deg)';
   });
 
   function soltar() {
@@ -327,7 +333,7 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
     inicioX = null;
     escenario.classList.remove('arrastrando');
     // ¿Cuántas tarjetas recorrió? (al menos 1 si pasó de 40 px)
-    let pasos = Math.round(-recorrido / anchoPaso());
+    let pasos = Math.round(-recorrido / medidasAnillo().pasoPx);
     if (pasos === 0 && Math.abs(recorrido) > 40) pasos = recorrido < 0 ? 1 : -1;
     // La pista regresa a su lugar con animación mientras las tarjetas cambian de posición
     pista.style.transition = 'transform var(--duracion) ease-in-out';
