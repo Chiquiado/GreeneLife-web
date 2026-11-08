@@ -208,28 +208,29 @@ Netlify o Cloudflare publicarán la nueva versión solos en uno o dos minutos.
 
 ## 7. Pendientes
 
-### Cifras de ejemplo (aviso interno, no aparece en el sitio)
-Las cifras de la franja bajo la portada son **valores de ejemplo y no deben publicarse sin confirmarlas**:
-- **+100 clientes**: viene del sitio de la empresa hermana SolarStrom, que tiene copyright de 2020. No está confirmada y puede estar desactualizada.
-- **+12 años de experiencia** y **+7 estados con cobertura**: ✓ confirmados por el cliente.
-- **$0 cotización**: confirmar que la cotización siempre es gratuita.
+### Páginas del sitio
+- `index.html`: portada (introducción, cifras, sectores, carrusel de empresas, certificaciones, cómo funciona, preguntas y contacto).
+- `historia.html`: Nuestra historia (historia, misión y visión, clientes y marcas).
+- `solarstrom.html`: SolarStrom con la calculadora de ahorro.
+- `aviso-privacidad.html`: pendiente (ver abajo).
 
-En `index.html` cada una está marcada con el comentario `REEMPLAZAR con datos reales`.
+Las tres primeras repiten la misma barra superior y el mismo pie. Si cambias el menú o el pie, cámbialo en las tres.
+
+Los logos de empresas, certificaciones, clientes y marcas se tomaron de la presentación "Greenlife Systems.pptx" y están en `assets/empresas/`, `assets/certificaciones/`, `assets/clientes/` y `assets/marcas/`.
 
 ### Lista de pendientes
 - [ ] **Fotos reales**: las de la tabla de la sección 3.
-- [ ] **Aires acondicionados**: detalles del dueño. La tarjeta tiene texto genérico (`REEMPLAZAR`) y una lista `fichas` oculta lista para añadir una ficha por tipo de equipo. No se inventaron marcas, modelos, capacidades ni precios.
-- [ ] **Cifras reales**: ver el aviso de arriba.
+- [ ] **Logo de la línea de insumos médicos y veterinarios**: la presentación no trae uno; por ahora la tarjeta del carrusel usa el logo de GreatLife.
+- [ ] **Páginas de las demás empresas** (SolarHeat, Ownlight, SolarWatch, The Best Force, Geodrill): por ahora solo SolarStrom tiene página propia. En el pie, las demás llevan al carrusel.
 - [ ] **Confirmar con el dueño** los datos de referencia de SolarStrom que se usan en Preguntas frecuentes:
   - vida útil de los sistemas de 20 a 25 años;
   - garantía de inversores de 60 meses, ampliable a 120.
 - [ ] **Aviso de privacidad**: `aviso-privacidad.html` solo dice "en preparación". Es obligatorio en México (Ley Federal de Protección de Datos Personales en Posesión de los Particulares) porque el formulario recibe datos personales. Cuando esté listo, quita `<meta name="robots" content="noindex">` de esa página y agrégala a `sitemap.xml`.
 - [ ] **Razón social**: por ahora no aparece en ningún texto visible del sitio (el pie dice "© 2026 GreatLife" y el JSON-LD no incluye `legalName`). Decidir con el dueño y con asesoría legal cómo y dónde mostrarla, por ejemplo en el aviso de privacidad, donde normalmente debe identificarse al responsable de los datos.
 - [ ] **Endpoint del formulario**: configurar Formspree o Web3Forms (sección 3). Mientras tanto, el formulario abre WhatsApp.
-- [ ] **Marcas con las que trabajan**: el carrusel de la sección "Marcas" tiene 8 tarjetas de ejemplo ("LOGO", "Marca 1…8"). Reemplázalas con las marcas confirmadas (instrucciones en el comentario `REEMPLAZAR` de `index.html`). Se necesitan al menos 7.
 - [ ] **Tipografía de títulos (Myriad Pro en negritas)**: Myriad Pro es una fuente de pago de Adobe y no está en Google Fonts. Por ahora los títulos usan `"Myriad Pro"` si la persona la tiene instalada y, si no, **Source Sans 3 Bold** (gratuita, también de Adobe y muy parecida), que se carga desde Google Fonts. Para que todos vean Myriad Pro de verdad:
   1. Con una cuenta de Adobe Creative Cloud, entra a fonts.adobe.com, agrega "Myriad Pro" (peso Bold 700) a un "proyecto web" y pon `greenlife.mx` como dominio.
-  2. Adobe te da una línea `<link rel="stylesheet" href="https://use.typekit.net/XXXX.css">`. Pégala en el `<head>` de `index.html` y `aviso-privacidad.html`.
+  2. Adobe te da una línea `<link rel="stylesheet" href="https://use.typekit.net/XXXX.css">`. Pégala en el `<head>` de `index.html`, `historia.html`, `solarstrom.html` y `aviso-privacidad.html`.
   3. En `css/styles.css` cambia `"Myriad Pro"` por `"myriad-pro"` (el nombre que usa Adobe Fonts) en la variable `--fuente-titulos`.
   No copies archivos de la fuente al repositorio: su licencia no lo permite.
 - [ ] **Logo en mayor resolución o vectorial (SVG)**: el PDF recibido parece contener el logo como imagen (se notan bordes suaves y un fondo no totalmente blanco), no en vectores. Con un SVG el logo y los favicon se verían perfectamente nítidos en cualquier tamaño.
