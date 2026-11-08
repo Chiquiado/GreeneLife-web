@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SolarStrom | GreatLife</title>
+  <meta name="description" content="SolarStrom, división de GreatLife: electricidad a partir del sol, autónoma o interconectada con CFE, y soluciones con baterías. Calcula tu ahorro.">
+  <link rel="canonical" href="https://greenlife.mx/solarstrom.html">
+
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#1b4a33">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="GreatLife">
+  <meta property="og:url" content="https://greenlife.mx/solarstrom.html">
+  <meta property="og:title" content="SolarStrom | GreatLife">
+  <meta property="og:description" content="SolarStrom, división de GreatLife: electricidad a partir del sol, autónoma o interconectada con CFE, y soluciones con baterías. Calcula tu ahorro.">
+  <meta property="og:image" content="https://greenlife.mx/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Source+Sans+3:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <!-- =====================================================================
+       ÍCONOS
+       Todos los íconos del sitio están definidos aquí una sola vez (como "symbol").
+       Para usar uno se escribe: <svg><use href="#i-nombre"/></svg>
+       Así no repetimos el dibujo en cada lugar y la página pesa menos.
+       ===================================================================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Todos usan trazo con "currentColor": toman el color del texto que los rodea -->
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.8 7.5L3 20.4l1.3-4.5a8.6 8.6 0 1 1 16.2-4.3z"/><path d="M9 8.3c0 3.3 2.6 6.2 5.8 6.9l1.3-1.5-2-1.1-.9.8c-1.1-.5-2.1-1.6-2.6-2.6l.8-.9-1.1-2L9 8.3z"/></symbol>
+      <symbol id="i-panel" viewBox="0 0 24 24"><path d="M4 14l2-8h12l2 8H4z"/><path d="M5 10h14M10 6l-1 8M14 6l1 8M12 14v4M8 20h8"/></symbol>
+      <symbol id="i-inversor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 12c1.2-2 2.8-2 4 0s2.8 2 4 0M7 8h3M14 16h3"/></symbol>
+      <symbol id="i-aire" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/></symbol>
+      <symbol id="i-auditoria" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 13l2 2 4-4"/></symbol>
+      <symbol id="i-hogar" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+      <symbol id="i-negocio" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5H3zM5 9v11h14V9M10 20v-5h4v5"/></symbol>
+      <symbol id="i-industria" viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V5h4v16H3zM7 17h2M13 17h2"/></symbol>
+      <symbol id="i-agro" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4 3-7 7-7 0 4-3 7-7 7zM12 15c0-3-2.5-5-6-5 0 3 2.5 5 6 5zM7 21h10"/></symbol>
+      <symbol id="i-mineria" viewBox="0 0 24 24"><path d="M2 20h20M4 20l6-11 4 7 2-3 4 7"/></symbol>
+      <symbol id="i-gobierno" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5H3zM5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/></symbol>
+      <symbol id="i-telefono" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+      <symbol id="i-correo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+      <symbol id="i-ubicacion" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-cotizar" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h4"/></symbol>
+      <symbol id="i-instalar" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></symbol>
+      <symbol id="i-ahorro" viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/></symbol>
+      <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+      <symbol id="i-ganado" viewBox="0 0 24 24"><path d="M3 21V10l9-6 9 6v11H3zM9 21v-6h6v6M3 10h18M9 15l6 6M15 15l-6 6"/></symbol>
+      <symbol id="i-izquierda" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+      <symbol id="i-derecha" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- =====================================================================
+       1. BARRA SUPERIOR
+       <header> es la etiqueta semántica para el encabezado del sitio.
+       Se queda fija arriba al hacer scroll (position: sticky en el CSS).
+       ===================================================================== -->
+  <header class="barra">
+    <div class="contenedor barra__interior">
+
+      <!-- LOGO (assets/logo.png, fondo transparente)
+           width y height indican la proporción real de la imagen (691 × 600) para que
+           el navegador reserve el espacio y la página no "brinque" al cargar.
+           Si la imagen faltara, main.js muestra el texto "GreatLife" como respaldo. -->
+      <a class="logo" href="index.html" aria-label="GreatLife, ir al inicio">
+        <img class="logo__imagen" src="assets/logo.png" alt="GreatLife" width="64" height="56">
+        <span class="logo__texto" aria-hidden="true">Great<span>Life</span></span>
+      </a>
+
+      <!-- Botón hamburguesa (solo se ve en celular y tableta).
+           aria-expanded dice a los lectores de pantalla si el menú está abierto (true) o cerrado (false). -->
+      <button class="barra__boton-menu" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <svg class="icono icono--abrir" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icono icono--cerrar" aria-hidden="true"><use href="#i-cerrar"/></svg>
+        <span class="solo-lector">Menú</span>
+      </button>
+
+      <!-- MENÚ: <nav> indica que es navegación. aria-label le pone nombre. -->
+      <nav class="menu" id="menu-principal" aria-label="Menú principal">
+        <ul class="menu__lista">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="historia.html">Nuestra historia</a></li>
+          <li><a href="index.html#empresas">Empresas</a></li>
+          <li><a href="index.html#certificaciones">Certificaciones</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+        <!-- data-whatsapp: main.js usa este atributo para armar el enlace con el número y el mensaje.
+             El href ya funciona aunque el JavaScript no cargue. -->
+        <a class="boton boton--principal menu__whatsapp"
+           href="https://wa.me/524491835772?text=Hola%20GreatLife%2C%20me%20gustar%C3%ADa%20recibir%20una%20cotizaci%C3%B3n."
+           data-whatsapp target="_blank" rel="noopener">
+          <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          Cotizar por WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- Cabecera de la página con el logo de SolarStrom -->
+    <section class="cabecera-pagina" aria-labelledby="solarstrom-titulo">
+      <div class="contenedor cabecera-pagina__con-logo">
+        <div class="cabecera-pagina__logo"><img src="assets/empresas/solarstrom.png" alt="" width="420" height="360"></div>
+        <div>
+          <span class="etiqueta etiqueta--clara">Una empresa GreatLife</span>
+          <h1 id="solarstrom-titulo">SolarStrom</h1>
+          <p class="cabecera-pagina__texto">Generamos electricidad a partir del sol, de forma autónoma o interconectada con CFE, y ofrecemos soluciones con baterías.</p>
+          <div class="portada__botones">
+            <a class="boton boton--claro" href="#ahorro">
+              Calcula tu ahorro
+              <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         CALCULADORA DE AHORRO (se movió aquí desde la portada; funciona igual)
+         El cálculo lo hace main.js cada vez que cambias un valor.
+         ================================================================= -->
+    <section class="seccion" id="ahorro" aria-labelledby="ahorro-titulo">
+      <div class="contenedor calculadora">
+        <div class="calculadora__formulario">
+          <span class="etiqueta">Calculadora de ahorro</span>
+          <h2 id="ahorro-titulo">¿Cuánto podrías <span class="acento">ahorrar</span>?</h2>
+          <p class="calculadora__intro">Escribe cuánto pagas de luz y elige qué parte de tu consumo quieres cubrir con energía solar.</p>
+
+          <!-- Cada <label> está unido a su campo con for="..." = id="...":
+               al tocar el texto se activa el campo y los lectores de pantalla lo leen en voz alta. -->
+          <form id="form-calculadora" novalidate>
+            <div class="campo">
+              <label for="calc-pago">¿Cuánto pagas de luz al mes? (MXN)</label>
+              <div class="campo__con-prefijo">
+                <span aria-hidden="true">$</span>
+                <!-- inputmode="numeric" abre el teclado de números en el celular.
+                     step="1000": las flechitas (y las teclas ↑ ↓) suben o bajan de 1000 en 1000.
+                     Aun así se puede escribir cualquier cantidad, como 2500. -->
+                <input id="calc-pago" name="pago" type="number" inputmode="numeric" min="0" step="1000" placeholder="Ej. 2500" aria-describedby="calc-pago-ayuda">
+              </div>
+              <p class="campo__ayuda" id="calc-pago-ayuda">Si tu recibo de CFE llega cada dos meses (bimestral), divide el total entre 2.</p>
+            </div>
+
+            <div class="campo">
+              <label for="calc-porcentaje">Porcentaje de tu consumo a cubrir:
+                <!-- <output> muestra el valor elegido en la barra deslizable -->
+                <output id="calc-porcentaje-valor" for="calc-porcentaje">80 %</output>
+              </label>
+              <input id="calc-porcentaje" name="porcentaje" type="range" min="10" max="100" step="5" value="80">
+              <div class="campo__extremos" aria-hidden="true"><span>10 %</span><span>100 %</span></div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Resultados. aria-live="polite" hace que el lector de pantalla anuncie los cambios -->
+        <div class="calculadora__resultado" aria-live="polite">
+          <div class="resultado">
+            <span class="resultado__etiqueta">Ahorro mensual aproximado</span>
+            <span class="resultado__valor" id="calc-mensual">$0</span>
+          </div>
+          <div class="resultado">
+            <span class="resultado__etiqueta">Ahorro anual aproximado</span>
+            <span class="resultado__valor resultado__valor--grande" id="calc-anual">$0</span>
+          </div>
+          <a class="boton boton--claro" id="calc-whatsapp" href="https://wa.me/524491835772" data-whatsapp target="_blank" rel="noopener">
+            <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            Quiero una cotización exacta
+          </a>
+          <p class="calculadora__aviso">
+            <strong>Importante:</strong> este cálculo es solo un estimado con fines informativos.
+            El ahorro real depende de tu tarifa y consumo, la ubicación, la orientación del techo
+            y el equipo que se instale. Para conocer un número exacto, pide tu cotización gratis.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <!-- =====================================================================
+       9. PIE DE PÁGINA
+       <footer> es la etiqueta semántica para el pie del sitio.
+       ===================================================================== -->
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__columnas">
+
+        <div class="pie__marca">
+          <!-- En el pie oscuro usamos la versión con fondo blanco, dentro de una tarjeta clara -->
+          <a class="logo logo--pie" href="index.html" aria-label="GreatLife, ir al inicio">
+            <img class="logo__imagen" src="assets/logo-fondo-blanco.png" alt="GreatLife" width="110" height="96">
+            <span class="logo__texto" aria-hidden="true">Great<span>Life</span></span>
+          </a>
+          <p>Paneles solares, inversores y soluciones de energía para hogares y empresas.</p>
+          <p class="pie__sede">Sede en Aguascalientes · Atendemos en todo México</p>
+        </div>
+
+        <nav class="pie__columna" aria-labelledby="pie-nav">
+          <h2 class="pie__titulo" id="pie-nav">Navegación</h2>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="historia.html">Nuestra historia</a></li>
+            <li><a href="index.html#certificaciones">Certificaciones</a></li>
+            <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+            <li><a href="index.html#preguntas">Preguntas frecuentes</a></li>
+            <li><a href="index.html#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <div class="pie__columna">
+          <h2 class="pie__titulo">Empresas</h2>
+          <ul>
+            <li><a href="solarstrom.html">SolarStrom</a></li>
+            <li><a href="index.html#empresas">SolarHeat</a></li>
+            <li><a href="index.html#empresas">Ownlight</a></li>
+            <li><a href="index.html#empresas">SolarWatch</a></li>
+            <li><a href="index.html#empresas">The Best Force</a></li>
+            <li><a href="index.html#empresas">Geodrill</a></li>
+          </ul>
+        </div>
+
+        <div class="pie__columna">
+          <h2 class="pie__titulo">Contacto</h2>
+          <address>
+            <ul>
+              <li><a href="tel:+524491835772">(449) 183 57 72</a></li>
+              <li><a href="https://wa.me/524491835772" data-whatsapp target="_blank" rel="noopener">WhatsApp</a></li>
+              <li><a href="mailto:ing.vidal@gmail.com">ing.vidal@gmail.com</a></li>
+              <li>Av. Independencia #124 Int 1, Loc. Miravalle, Jesús María, Aguascalientes, México</li>
+            </ul>
+          </address>
+        </div>
+      </div>
+
+      <div class="pie__inferior">
+        <!-- Nombre comercial. La razón social NO se muestra aquí (pendiente: ver README) -->
+        <p>© 2026 GreatLife</p>
+        <ul>
+          <!-- PENDIENTE: el aviso de privacidad todavía no está redactado (ver README) -->
+          <li><a href="aviso-privacidad.html">Aviso de privacidad</a></li>
+          <!-- Enlace opcional a la empresa hermana. Puedes borrar este <li> si no lo quieres. -->
+          <li><a href="https://solarstrom.mx" target="_blank" rel="noopener">SolarStrom</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp: visible siempre en la esquina inferior derecha -->
+  <a class="whatsapp-flotante" href="https://wa.me/524491835772" data-whatsapp target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+  </a>
+</body>
+</html>
