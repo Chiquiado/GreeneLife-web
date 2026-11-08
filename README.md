@@ -211,7 +211,7 @@ Netlify o Cloudflare publicarán la nueva versión solos en uno o dos minutos.
 ### Cifras de ejemplo (aviso interno, no aparece en el sitio)
 Las cifras de la franja bajo la portada son **valores de ejemplo y no deben publicarse sin confirmarlas**:
 - **+100 clientes**: viene del sitio de la empresa hermana SolarStrom, que tiene copyright de 2020. No está confirmada y puede estar desactualizada.
-- **+12 años de experiencia** y **7 estados con cobertura**: ✓ confirmados por el cliente.
+- **+12 años de experiencia** y **+7 estados con cobertura**: ✓ confirmados por el cliente.
 - **$0 cotización**: confirmar que la cotización siempre es gratuita.
 
 En `index.html` cada una está marcada con el comentario `REEMPLAZAR con datos reales`.
