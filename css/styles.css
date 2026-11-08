@@ -469,6 +469,156 @@ a:hover { color: var(--verde-boton-hover); }
 .para-quien__lista li:hover { border-color: var(--verde-logo); background: var(--blanco); }
 .para-quien__lista .icono { width: 32px; height: 32px; color: var(--azul-enlace); }
 
+/* ---------- 4.4-B Marcas: carrusel en abanico ----------
+   Idea principal: todas las tarjetas están en el MISMO punto (el centro del
+   escenario). Cada tarjeta recibe de JavaScript un data-pos (-3 a 3) y aquí
+   decimos, para cada lugar, cuánto se mueve (--x, --y), cuánto gira (--r, --ry),
+   su tamaño (--s) y su transparencia (--o).
+   Al cambiar data-pos, "transition" anima el cambio. Solo usamos transform y
+   opacity porque son las propiedades que el navegador anima más fluido. */
+
+/* Sección de fondo oscuro (verde noche) */
+.seccion--oscura {
+  background: linear-gradient(160deg, var(--verde-noche) 0%, var(--verde-oscuro) 100%);
+  color: var(--blanco);
+}
+.seccion--oscura .etiqueta { color: var(--verde-claro); }
+.seccion--oscura .encabezado h2 { color: var(--blanco); }
+.seccion--oscura .encabezado h2 .acento { color: var(--verde-claro); }
+.seccion--oscura .encabezado p { color: #d5e3da; }
+.seccion--oscura :focus-visible { outline-color: var(--blanco); }
+
+.carrusel {
+  --tarjeta-ancho: 180px;    /* ancho de la tarjeta central */
+  --duracion: 600ms;         /* duración de cada movimiento */
+  position: relative;
+}
+.carrusel__escenario {
+  position: relative;
+  height: 290px;
+  max-width: 1280px;
+  margin-inline: auto;
+  overflow: hidden;          /* lo que sale de los bordes no se ve */
+  perspective: 1200px;       /* da profundidad al giro en 3D (rotateY) */
+  touch-action: pan-y;       /* en celular: el deslizar vertical sigue haciendo scroll */
+}
+.carrusel__pista { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+
+.carrusel__tarjeta {
+  /* Valores por defecto = tarjeta escondida */
+  --x: 0px; --y: 60px; --s: .5; --r: 0deg; --ry: 0deg; --o: 0;
+  position: absolute; top: 50%; left: 50%;
+  width: var(--tarjeta-ancho);
+  transform:
+    translate(-50%, -50%)               /* centramos la tarjeta en el escenario */
+    translateX(var(--x)) translateY(var(--y))
+    rotateY(var(--ry)) rotate(var(--r))
+    scale(var(--s));
+  opacity: var(--o);
+  transition: transform var(--duracion) ease-in-out, opacity var(--duracion) ease-in-out;
+}
+
+/* Lugares en CELULAR: 3 visibles (centro + 2 laterales cortadas por el borde) */
+.carrusel__tarjeta[data-pos="0"]  { --x: 0px;    --y: -10px; --s: 1;   --r: 0deg;  --o: 1;   z-index: 5; }
+.carrusel__tarjeta[data-pos="-1"] { --x: -165px; --y: 18px;  --s: .8;  --r: -5deg; --ry: 18deg;  --o: .75; z-index: 4; }
+.carrusel__tarjeta[data-pos="1"]  { --x: 165px;  --y: 18px;  --s: .8;  --r: 5deg;  --ry: -18deg; --o: .75; z-index: 4; }
+.carrusel__tarjeta[data-pos="-2"] { --x: -300px; --y: 46px;  --s: .64; --r: -10deg; --o: 0; z-index: 3; }
+.carrusel__tarjeta[data-pos="2"]  { --x: 300px;  --y: 46px;  --s: .64; --r: 10deg;  --o: 0; z-index: 3; }
+.carrusel__tarjeta[data-pos="-3"] { --x: -420px; --r: -14deg; z-index: 1; }
+.carrusel__tarjeta[data-pos="3"]  { --x: 420px;  --r: 14deg;  z-index: 1; }
+
+/* Lugares en ESCRITORIO: 5 visibles (abanico completo) */
+@media (min-width: 768px) {
+  .carrusel { --tarjeta-ancho: 220px; }
+  .carrusel__escenario { height: 340px; }
+  .carrusel__tarjeta[data-pos="-1"] { --x: -235px; --y: 22px; --s: .84; --o: .85; }
+  .carrusel__tarjeta[data-pos="1"]  { --x: 235px;  --y: 22px; --s: .84; --o: .85; }
+  .carrusel__tarjeta[data-pos="-2"] { --x: -430px; --y: 58px; --s: .68; --ry: 24deg;  --o: .55; }
+  .carrusel__tarjeta[data-pos="2"]  { --x: 430px;  --y: 58px; --s: .68; --ry: -24deg; --o: .55; }
+  .carrusel__tarjeta[data-pos="-3"] { --x: -600px; }
+  .carrusel__tarjeta[data-pos="3"]  { --x: 600px; }
+}
+
+/* Sombra más marcada SOLO en la central. En lugar de animar box-shadow (lento),
+   ponemos la sombra en una capa ::after y animamos su opacidad. */
+.carrusel__tarjeta::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: 0 26px 50px rgba(0, 0, 0, .45);
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--duracion) ease-in-out;
+}
+.carrusel__tarjeta[data-pos="0"]::after { opacity: 1; }
+
+/* Diseño de la tarjeta de marca */
+.marca {
+  padding: 18px; text-align: center;
+  background: var(--blanco); color: var(--texto);
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
+  cursor: pointer;
+  user-select: none;
+}
+.marca__logo {
+  display: grid; place-items: center;
+  aspect-ratio: 4 / 3;
+  border: 2px dashed var(--borde-campo); border-radius: 12px;
+  color: var(--texto-suave); font-size: .85rem; font-weight: 800; letter-spacing: .12em;
+}
+.marca__logo-imagen { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.marca__nombre { margin: 14px 0 0; font-weight: 800; }
+
+/* Flechas circulares de borde delgado */
+.carrusel__flecha {
+  position: absolute; top: 50%; z-index: 10;
+  display: grid; place-items: center;
+  width: 48px; height: 48px; padding: 0;
+  transform: translateY(-50%);
+  background: rgba(18, 48, 31, .45); color: var(--blanco);
+  border: 1.5px solid rgba(255, 255, 255, .75); border-radius: 50%;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s;
+}
+.carrusel__flecha:hover { background: rgba(255, 255, 255, .16); border-color: var(--blanco); }
+.carrusel__flecha .icono { width: 22px; height: 22px; }
+.carrusel__flecha--anterior { left: 12px; }
+.carrusel__flecha--siguiente { right: 12px; }
+@media (min-width: 768px) {
+  .carrusel__flecha--anterior { left: 24px; }
+  .carrusel__flecha--siguiente { right: 24px; }
+}
+
+/* Puntos y botón de pausa */
+.carrusel__controles { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 20px; padding-inline: 16px; }
+.carrusel__puntos { display: flex; flex-wrap: wrap; justify-content: center; }
+.carrusel__punto {
+  display: grid; place-items: center;
+  width: 24px; height: 24px; padding: 0;   /* área cómoda para el dedo aunque el punto sea chico */
+  background: transparent; border: 0; cursor: pointer;
+}
+.carrusel__punto::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(255, 255, 255, .45);
+  transition: transform .3s, background-color .3s;
+}
+.carrusel__punto[aria-current="true"]::before { background: var(--verde-claro); transform: scale(1.4); }
+.carrusel__pausa {
+  display: grid; place-items: center;
+  width: 36px; height: 36px; padding: 0;
+  background: transparent; color: var(--blanco);
+  border: 1.5px solid rgba(255, 255, 255, .6); border-radius: 50%;
+  cursor: pointer;
+}
+.carrusel__pausa .icono { width: 16px; height: 16px; }
+
+/* SIN JavaScript: las tarjetas se muestran en una fila que se puede deslizar */
+.carrusel:not(.carrusel--listo) .carrusel__escenario { height: auto; perspective: none; }
+.carrusel:not(.carrusel--listo) .carrusel__pista {
+  position: static; display: flex; gap: 16px; overflow-x: auto; padding: 16px;
+}
+.carrusel:not(.carrusel--listo) .carrusel__tarjeta { position: static; flex: 0 0 var(--tarjeta-ancho); transform: none; opacity: 1; }
+.carrusel:not(.carrusel--listo) .carrusel__flecha,
+.carrusel:not(.carrusel--listo) .carrusel__controles { display: none; }
+
 /* ---------- 4.5 Cómo funciona ---------- */
 .pasos {
   list-style: none; margin: 0; padding: 0;
@@ -704,4 +854,6 @@ a:hover { color: var(--verde-boton-hover); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   html { scroll-behavior: auto; }
+  /* El carrusel cambia casi al instante (80 ms) en lugar de deslizarse */
+  .carrusel__tarjeta, .carrusel__tarjeta::after { transition: transform 80ms linear, opacity 80ms linear !important; }
 }

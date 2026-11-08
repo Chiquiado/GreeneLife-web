@@ -189,6 +189,180 @@ document.querySelectorAll('.acordeon__boton').forEach(function (boton) {
 
 
 /* =====================================================================
+   CARRUSEL DE MARCAS (abanico)
+   La idea: guardamos qué tarjeta está al centro (variable "actual") y a
+   cada tarjeta le escribimos data-pos con su distancia al centro:
+     0 = centro, -1/1 = laterales, -2/2 = extremos, -3/3 = escondidas.
+   El CSS se encarga de cómo se ve cada lugar y de animar el cambio.
+   ===================================================================== */
+const CARRUSEL_INTERVALO = 2800;   // milisegundos entre cada avance automático
+const CARRUSEL_PAUSA_FLECHAS = 6000; // tras usar flechas o deslizar, espera esto antes de seguir solo
+
+document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
+  const tarjetas = Array.from(carrusel.querySelectorAll('.carrusel__tarjeta'));
+  const total = tarjetas.length;
+  const escenario = carrusel.querySelector('.carrusel__escenario');
+  const contenedorPuntos = carrusel.querySelector('.carrusel__puntos');
+  const botonPausa = carrusel.querySelector('.carrusel__pausa');
+  const anuncio = carrusel.querySelector('[data-carrusel-anuncio]');
+  const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  let actual = 0;            // índice de la tarjeta del centro
+  let temporizador = null;   // el "reloj" del avance automático
+  let esperaFlechas = null;
+  // Motivos por los que el carrusel está en pausa. Mientras haya al menos uno, no avanza.
+  // Usamos un Set (una lista sin repetidos): 'mouse', 'foco', 'pestana', 'flechas', 'usuario'
+  const pausas = new Set();
+
+  function nombreDe(i) {
+    return tarjetas[i].querySelector('.marca__nombre').textContent.trim();
+  }
+
+  // Distancia de la tarjeta i al centro, dando la vuelta (por eso es infinito).
+  // Ejemplo con 8 tarjetas y actual = 0: la tarjeta 7 queda en -1 (a la izquierda).
+  function posicion(i) {
+    let distancia = (i - actual) % total;
+    if (distancia < 0) distancia += total;          // ahora va de 0 a total-1
+    if (distancia > total / 2) distancia -= total;  // la mitad de atrás pasa a negativo
+    return Math.max(-3, Math.min(3, distancia));    // más allá de 3 = escondida
+  }
+
+  // Crea un punto (botón) por cada tarjeta
+  const puntos = tarjetas.map(function (tarjeta, i) {
+    const punto = document.createElement('button');
+    punto.type = 'button';
+    punto.className = 'carrusel__punto';
+    punto.setAttribute('aria-label', 'Mostrar ' + nombreDe(i));
+    punto.addEventListener('click', function () { irA(i, true); });
+    contenedorPuntos.appendChild(punto);
+    return punto;
+  });
+
+  // Pinta el estado actual: lugar de cada tarjeta y punto activo
+  function mostrar() {
+    tarjetas.forEach(function (tarjeta, i) {
+      const pos = posicion(i);
+      tarjeta.dataset.pos = pos;
+      // El lector de pantalla solo "ve" la tarjeta del centro
+      if (pos === 0) tarjeta.removeAttribute('aria-hidden');
+      else tarjeta.setAttribute('aria-hidden', 'true');
+    });
+    puntos.forEach(function (punto, i) {
+      punto.setAttribute('aria-current', i === actual ? 'true' : 'false');
+    });
+  }
+
+  // Mueve el carrusel a la tarjeta "indice". anunciar = avisar al lector de pantalla.
+  function irA(indice, anunciar) {
+    actual = ((indice % total) + total) % total; // da la vuelta: -1 → 7, 8 → 0
+    mostrar();
+    if (anunciar) anuncio.textContent = nombreDe(actual) + ', ' + (actual + 1) + ' de ' + total;
+    reiniciarReloj();
+  }
+
+  // Arranca (o detiene) el avance automático según las pausas activas
+  function reiniciarReloj() {
+    clearInterval(temporizador);
+    temporizador = null;
+    if (pausas.size === 0 && !reducirMovimiento.matches) {
+      temporizador = setInterval(function () { irA(actual + 1, false); }, CARRUSEL_INTERVALO);
+    }
+  }
+  function pausar(motivo) { pausas.add(motivo); reiniciarReloj(); }
+  function reanudar(motivo) { pausas.delete(motivo); reiniciarReloj(); }
+
+  // Tras usar flechas o deslizar, pausamos un rato y luego sigue solo
+  function pausaPorInteraccion() {
+    pausar('flechas');
+    clearTimeout(esperaFlechas);
+    esperaFlechas = setTimeout(function () { reanudar('flechas'); }, CARRUSEL_PAUSA_FLECHAS);
+  }
+
+  // --- Flechas ---
+  carrusel.querySelector('.carrusel__flecha--anterior').addEventListener('click', function () {
+    pausaPorInteraccion();
+    irA(actual - 1, true);
+  });
+  carrusel.querySelector('.carrusel__flecha--siguiente').addEventListener('click', function () {
+    pausaPorInteraccion();
+    irA(actual + 1, true);
+  });
+
+  // --- Teclado: flechas izquierda/derecha cuando el foco está dentro del carrusel ---
+  carrusel.addEventListener('keydown', function (evento) {
+    if (evento.key === 'ArrowLeft') { evento.preventDefault(); irA(actual - 1, true); }
+    if (evento.key === 'ArrowRight') { evento.preventDefault(); irA(actual + 1, true); }
+  });
+
+  // --- Clic en una tarjeta lateral: la trae al centro ---
+  let seDeslizo = false;
+  tarjetas.forEach(function (tarjeta, i) {
+    tarjeta.addEventListener('click', function () {
+      if (seDeslizo) return; // fue un swipe, no un clic
+      if (i !== actual) { pausaPorInteraccion(); irA(i, true); }
+    });
+  });
+
+  // --- Deslizar con el dedo (o arrastrar con el mouse) ---
+  // pointer = mouse, dedo o lápiz. Guardamos dónde empezó y comparamos al soltar.
+  let inicioX = null;
+  escenario.addEventListener('pointerdown', function (evento) {
+    if (evento.target.closest('button')) return; // las flechas tienen su propio clic
+    inicioX = evento.clientX;
+    seDeslizo = false;
+  });
+  escenario.addEventListener('pointerup', function (evento) {
+    if (inicioX === null) return;
+    const recorrido = evento.clientX - inicioX;
+    inicioX = null;
+    if (Math.abs(recorrido) > 40) {        // más de 40 px cuenta como deslizar
+      seDeslizo = true;
+      pausaPorInteraccion();
+      irA(recorrido < 0 ? actual + 1 : actual - 1, true); // hacia la izquierda = siguiente
+    }
+  });
+  escenario.addEventListener('pointercancel', function () { inicioX = null; });
+
+  // --- Pausas automáticas ---
+  carrusel.addEventListener('mouseenter', function () { pausar('mouse'); });
+  carrusel.addEventListener('mouseleave', function () { reanudar('mouse'); });
+  carrusel.addEventListener('focusin', function () { pausar('foco'); });
+  carrusel.addEventListener('focusout', function (evento) {
+    // Solo reanudamos si el foco salió del carrusel (no si pasó a otro botón dentro)
+    if (!carrusel.contains(evento.relatedTarget)) reanudar('foco');
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) pausar('pestana'); else reanudar('pestana');
+  });
+  // Si la persona cambia la preferencia de "reducir movimiento" con la página abierta
+  reducirMovimiento.addEventListener('change', reiniciarReloj);
+
+  // --- Botón de pausa / reproducir ---
+  botonPausa.addEventListener('click', function () {
+    const pausadoAhora = !pausas.has('usuario');
+    if (pausadoAhora) pausar('usuario'); else reanudar('usuario');
+    botonPausa.setAttribute('aria-label', pausadoAhora ? 'Reanudar carrusel' : 'Pausar carrusel');
+    botonPausa.querySelector('use').setAttribute('href', pausadoAhora ? '#i-play' : '#i-pausa');
+  });
+  // Con movimiento reducido no hay avance automático, así que el botón no hace falta
+  function ajustarBotonPausa() { botonPausa.hidden = reducirMovimiento.matches; }
+  reducirMovimiento.addEventListener('change', ajustarBotonPausa);
+  ajustarBotonPausa();
+
+  // --- Arranque ---
+  // Ponemos la duración en 0 para que las tarjetas aparezcan en su lugar sin animarse
+  // al cargar; dos cuadros después regresamos la duración normal.
+  carrusel.style.setProperty('--duracion', '0ms');
+  carrusel.classList.add('carrusel--listo');
+  mostrar();
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () { carrusel.style.removeProperty('--duracion'); });
+  });
+  reiniciarReloj();
+});
+
+
+/* =====================================================================
    ENLACES "COTIZAR ESTE SERVICIO"
    Los enlaces con data-interes (en las tarjetas de servicios) eligen
    automáticamente la opción correspondiente en el formulario.
