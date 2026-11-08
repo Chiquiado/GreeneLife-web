@@ -255,10 +255,9 @@
            -3 / 3 = escondidas. El CSS decide cómo se ve cada lugar y anima el giro.
          - Para que el giro sea infinito y sin saltos se necesitan
            AL MENOS 7 tarjetas (5 visibles + 2 escondidas).
-         - Al pasar el mouse, la tarjeta crece y aparece el resumen abajo.
-           En celular (sin mouse) el resumen se ve siempre en la tarjeta del centro.
-         - Si una empresa tiene página propia, la tarjeta es un enlace <a>
-           (como SolarStrom). Si no, es un <div>.
+         - Al pasar el mouse, una capa verde cubre la tarjeta con el resumen
+           y el botón "Ver más" (en celular aparece al tocar la tarjeta).
+         - Cada empresa tiene su propia página; el botón "Ver más" lleva a ella.
          Los logos están en assets/empresas/ (tomados de la presentación).
          ================================================================= -->
     <section class="seccion seccion--oscura" id="empresas" aria-labelledby="empresas-titulo">
@@ -275,45 +274,63 @@
         <div class="carrusel__escenario">
           <ul class="carrusel__pista">
             <li class="carrusel__tarjeta">
-              <a class="empresa" href="solarstrom.html">
+              <div class="empresa">
                 <img class="empresa__logo" src="assets/empresas/solarstrom.png" alt="" width="420" height="360">
                 <h3 class="empresa__nombre">SolarStrom</h3>
-                <p class="empresa__resumen">Electricidad a partir del sol, autónoma o interconectada con CFE, y soluciones con baterías.</p>
-              </a>
+                <div class="empresa__capa">
+                  <p class="empresa__resumen">Electricidad solar autónoma o interconectada con CFE, y soluciones con baterías.</p>
+                  <a class="boton boton--claro empresa__ver-mas" href="solarstrom.html">Ver más<span class="solo-lector"> sobre SolarStrom</span> <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                </div>
+              </div>
             </li>
             <li class="carrusel__tarjeta">
               <div class="empresa">
                 <img class="empresa__logo" src="assets/empresas/solarheat.png" alt="" width="377" height="420">
                 <h3 class="empresa__nombre">SolarHeat</h3>
-                <p class="empresa__resumen">Calentadores solares, vapor y agua caliente con radiación solar, y minisplits ahorradores de energía.</p>
+                <div class="empresa__capa">
+                  <p class="empresa__resumen">Agua caliente y vapor con energía solar, y minisplits ahorradores de energía.</p>
+                  <a class="boton boton--claro empresa__ver-mas" href="solarheat.html">Ver más<span class="solo-lector"> sobre SolarHeat</span> <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                </div>
               </div>
             </li>
             <li class="carrusel__tarjeta">
               <div class="empresa">
                 <img class="empresa__logo" src="assets/empresas/ownlight.png" alt="" width="253" height="420">
                 <h3 class="empresa__nombre">Ownlight</h3>
-                <p class="empresa__resumen">Iluminación LED, lámparas y tubos solares para hogares, industria y comercio.</p>
+                <div class="empresa__capa">
+                  <p class="empresa__resumen">Iluminación LED, lámparas solares y tubos solares amigables con la naturaleza.</p>
+                  <a class="boton boton--claro empresa__ver-mas" href="ownlight.html">Ver más<span class="solo-lector"> sobre Ownlight</span> <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                </div>
               </div>
             </li>
             <li class="carrusel__tarjeta">
               <div class="empresa">
                 <img class="empresa__logo" src="assets/empresas/solarwatch.png" alt="" width="420" height="265">
                 <h3 class="empresa__nombre">SolarWatch</h3>
-                <p class="empresa__resumen">Torres de vigilancia con energía solar y comunicación satelital para ranchos, granjas, industrias y minas.</p>
+                <div class="empresa__capa">
+                  <p class="empresa__resumen">Torres de vigilancia solares con comunicación satelital para campo, industria y minas.</p>
+                  <a class="boton boton--claro empresa__ver-mas" href="solarwatch.html">Ver más<span class="solo-lector"> sobre SolarWatch</span> <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                </div>
               </div>
             </li>
             <li class="carrusel__tarjeta">
               <div class="empresa">
                 <img class="empresa__logo" src="assets/empresas/the-best-force.png" alt="" width="420" height="302">
                 <h3 class="empresa__nombre">The Best Force</h3>
-                <p class="empresa__resumen">Empresa hermana de eficiencia energética: monitorea y reduce el consumo con IoT, Eniscope y Cooledge.</p>
+                <div class="empresa__capa">
+                  <p class="empresa__resumen">Eficiencia energética: monitorea y reduce tu consumo con IoT, Eniscope y Cooledge.</p>
+                  <a class="boton boton--claro empresa__ver-mas" href="the-best-force.html">Ver más<span class="solo-lector"> sobre The Best Force</span> <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                </div>
               </div>
             </li>
             <li class="carrusel__tarjeta">
               <div class="empresa">
                 <img class="empresa__logo" src="assets/empresas/geodrill.png" alt="" width="420" height="192">
                 <h3 class="empresa__nombre">Geodrill</h3>
-                <p class="empresa__resumen">Proveeduría para minería: brocas, desgaste, trituración, bandas, seguridad industrial y más.</p>
+                <div class="empresa__capa">
+                  <p class="empresa__resumen">Proveeduría para minería: brocas, refacciones, seguridad industrial y más.</p>
+                  <a class="boton boton--claro empresa__ver-mas" href="geodrill.html">Ver más<span class="solo-lector"> sobre Geodrill</span> <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                </div>
               </div>
             </li>
             <!-- La presentación no trae un logo para esta línea: se usa el de GreatLife -->
@@ -321,7 +338,10 @@
               <div class="empresa">
                 <img class="empresa__logo" src="assets/logo.png" alt="" width="691" height="600">
                 <h3 class="empresa__nombre">Insumos médicos y veterinarios</h3>
-                <p class="empresa__resumen">Línea de distribución de productos e insumos para la industria médica y veterinaria.</p>
+                <div class="empresa__capa">
+                  <p class="empresa__resumen">Distribución de productos e insumos para la industria médica y veterinaria.</p>
+                  <a class="boton boton--claro empresa__ver-mas" href="insumos-medicos.html">Ver más<span class="solo-lector"> sobre Insumos médicos y veterinarios</span> <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                </div>
               </div>
             </li>
           </ul>
@@ -416,114 +436,9 @@
     </section>
 
     <!-- =================================================================
-         7. PREGUNTAS FRECUENTES (acordeón accesible)
-         Cada pregunta es un <button> dentro de un título.
-         - aria-expanded indica si la respuesta está abierta.
-         - aria-controls apunta al id del panel con la respuesta.
-         Sin JavaScript todas las respuestas se ven abiertas; main.js las cierra al cargar.
-         ================================================================= -->
-    <section class="seccion" id="preguntas" aria-labelledby="preguntas-titulo">
-      <div class="contenedor preguntas">
-        <div class="encabezado">
-          <span class="etiqueta">Preguntas frecuentes</span>
-          <h2 id="preguntas-titulo">Resolvemos <span class="acento">tus dudas</span></h2>
-          <p>¿No encuentras tu pregunta? Escríbenos por WhatsApp y con gusto te respondemos.</p>
-        </div>
-
-        <div class="acordeon">
-          <div class="acordeon__item">
-            <h3 class="acordeon__titulo">
-              <button class="acordeon__boton" type="button" id="faq-1" aria-expanded="true" aria-controls="faq-1-panel">
-                ¿Cuánto cuesta un sistema de paneles solares?
-                <svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>
-              </button>
-            </h3>
-            <div class="acordeon__panel" id="faq-1-panel" role="region" aria-labelledby="faq-1">
-              <p>Depende de tu consumo de energía, del espacio disponible y del equipo que elijas. Por eso cada proyecto se cotiza a la medida. La cotización es gratis y sin compromiso.</p>
-            </div>
-          </div>
-
-          <div class="acordeon__item">
-            <h3 class="acordeon__titulo">
-              <button class="acordeon__boton" type="button" id="faq-2" aria-expanded="true" aria-controls="faq-2-panel">
-                ¿Cuánto puedo ahorrar en mi recibo de luz?
-                <svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>
-              </button>
-            </h3>
-            <div class="acordeon__panel" id="faq-2-panel" role="region" aria-labelledby="faq-2">
-              <p>Depende de tu tarifa, tu consumo y el tamaño del sistema. Puedes hacer un cálculo rápido con la <a href="solarstrom.html#ahorro">calculadora de ahorro de SolarStrom</a> y después pedir una cotización para conocer el número exacto.</p>
-            </div>
-          </div>
-
-          <div class="acordeon__item">
-            <h3 class="acordeon__titulo">
-              <button class="acordeon__boton" type="button" id="faq-3" aria-expanded="true" aria-controls="faq-3-panel">
-                ¿Cuánto tiempo duran los paneles solares?
-                <svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>
-              </button>
-            </h3>
-            <div class="acordeon__panel" id="faq-3-panel" role="region" aria-labelledby="faq-3">
-              <!-- CONFIRMAR CON EL DUEÑO: dato de referencia tomado de SolarStrom (20 a 25 años) -->
-              <p>Un sistema fotovoltaico bien instalado y con mantenimiento tiene una vida útil estimada de 20 a 25 años.</p>
-            </div>
-          </div>
-
-          <div class="acordeon__item">
-            <h3 class="acordeon__titulo">
-              <button class="acordeon__boton" type="button" id="faq-4" aria-expanded="true" aria-controls="faq-4-panel">
-                ¿Qué garantía tienen los inversores?
-                <svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>
-              </button>
-            </h3>
-            <div class="acordeon__panel" id="faq-4-panel" role="region" aria-labelledby="faq-4">
-              <!-- CONFIRMAR CON EL DUEÑO: dato de referencia tomado de SolarStrom (60 meses, ampliable a 120) -->
-              <p>Los inversores cuentan con garantía de 60 meses, ampliable hasta 120 meses. Te confirmamos las condiciones exactas de cada equipo en tu cotización.</p>
-            </div>
-          </div>
-
-          <div class="acordeon__item">
-            <h3 class="acordeon__titulo">
-              <button class="acordeon__boton" type="button" id="faq-5" aria-expanded="true" aria-controls="faq-5-panel">
-                ¿Los paneles funcionan en días nublados o de noche?
-                <svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>
-              </button>
-            </h3>
-            <div class="acordeon__panel" id="faq-5-panel" role="region" aria-labelledby="faq-5">
-              <p>En días nublados generan menos energía y de noche no generan. En un sistema conectado a la red, cuando tus paneles no producen, tomas la energía de CFE como siempre.</p>
-            </div>
-          </div>
-
-          <div class="acordeon__item">
-            <h3 class="acordeon__titulo">
-              <button class="acordeon__boton" type="button" id="faq-6" aria-expanded="true" aria-controls="faq-6-panel">
-                ¿Atienden fuera de Aguascalientes?
-                <svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>
-              </button>
-            </h3>
-            <div class="acordeon__panel" id="faq-6-panel" role="region" aria-labelledby="faq-6">
-              <p>Sí. Nuestra sede está en Aguascalientes y atendemos proyectos en todo México.</p>
-            </div>
-          </div>
-
-          <div class="acordeon__item">
-            <h3 class="acordeon__titulo">
-              <button class="acordeon__boton" type="button" id="faq-7" aria-expanded="true" aria-controls="faq-7-panel">
-                ¿Qué mantenimiento necesita un sistema solar?
-                <svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>
-              </button>
-            </h3>
-            <div class="acordeon__panel" id="faq-7-panel" role="region" aria-labelledby="faq-7">
-              <p>Principalmente limpieza periódica de los paneles y revisión de conexiones e inversor. Ofrecemos servicio de mantenimiento para que tu sistema siga rindiendo.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================
          8. CONTACTO
          ================================================================= -->
-    <section class="seccion seccion--suave" id="contacto" aria-labelledby="contacto-titulo">
+    <section class="seccion" id="contacto" aria-labelledby="contacto-titulo">
       <div class="contenedor contacto">
 
         <!-- Columna de datos de contacto -->
@@ -640,7 +555,6 @@
             <li><a href="historia.html">Nuestra historia</a></li>
             <li><a href="#certificaciones">Certificaciones</a></li>
             <li><a href="#como-funciona">Cómo funciona</a></li>
-            <li><a href="#preguntas">Preguntas frecuentes</a></li>
             <li><a href="#contacto">Contacto</a></li>
           </ul>
         </nav>
@@ -649,11 +563,12 @@
           <h2 class="pie__titulo">Empresas</h2>
           <ul>
             <li><a href="solarstrom.html">SolarStrom</a></li>
-            <li><a href="#empresas">SolarHeat</a></li>
-            <li><a href="#empresas">Ownlight</a></li>
-            <li><a href="#empresas">SolarWatch</a></li>
-            <li><a href="#empresas">The Best Force</a></li>
-            <li><a href="#empresas">Geodrill</a></li>
+            <li><a href="solarheat.html">SolarHeat</a></li>
+            <li><a href="ownlight.html">Ownlight</a></li>
+            <li><a href="solarwatch.html">SolarWatch</a></li>
+            <li><a href="the-best-force.html">The Best Force</a></li>
+            <li><a href="geodrill.html">Geodrill</a></li>
+            <li><a href="insumos-medicos.html">Insumos médicos y veterinarios</a></li>
           </ul>
         </div>
 

@@ -16,7 +16,7 @@ Sitio web de **GreatLife**, empresa con sede en Aguascalientes que instala panel
 index.html              Página principal (todas las secciones)
 aviso-privacidad.html   Página del aviso de privacidad (PENDIENTE)
 css/styles.css          Estilos: colores, tipografía y diseño de cada sección
-js/main.js              Comportamiento: menú, calculadora, preguntas, formulario
+js/main.js              Comportamiento: menú, calculadora, carrusel, formulario
 site.webmanifest        Íconos grandes para Android
 assets/
   logo.png              Logo con fondo transparente (barra superior)
@@ -209,28 +209,27 @@ Netlify o Cloudflare publicarán la nueva versión solos en uno o dos minutos.
 ## 7. Pendientes
 
 ### Páginas del sitio
-- `index.html`: portada (introducción, cifras, sectores, carrusel de empresas, certificaciones, cómo funciona, preguntas y contacto).
+- `index.html`: portada (introducción, cifras, sectores, carrusel de empresas, certificaciones, cómo funciona y contacto).
 - `historia.html`: Nuestra historia (historia, misión y visión, clientes y marcas).
 - `solarstrom.html`: SolarStrom con la calculadora de ahorro.
+- `solarheat.html`, `ownlight.html`, `solarwatch.html`, `the-best-force.html`, `geodrill.html` e `insumos-medicos.html`: una página por división, con la misma estructura que SolarStrom (portada con logo, secciones, contacto final y botón para regresar). El botón "Ver más" de cada tarjeta del carrusel lleva a su página.
 - `aviso-privacidad.html`: pendiente (ver abajo).
 
-Las tres primeras repiten la misma barra superior y el mismo pie. Si cambias el menú o el pie, cámbialo en las tres.
+Todas (menos el aviso de privacidad) repiten la misma barra superior y el mismo pie. Si cambias el menú o el pie, cámbialo en todas.
 
 Los logos de empresas, certificaciones, clientes y marcas se tomaron de la presentación "Greenlife Systems.pptx" y están en `assets/empresas/`, `assets/certificaciones/`, `assets/clientes/` y `assets/marcas/`.
 
 ### Lista de pendientes
 - [ ] **Fotos reales**: las de la tabla de la sección 3.
 - [ ] **Logo de la línea de insumos médicos y veterinarios**: la presentación no trae uno; por ahora la tarjeta del carrusel usa el logo de GreatLife.
-- [ ] **Páginas de las demás empresas** (SolarHeat, Ownlight, SolarWatch, The Best Force, Geodrill): por ahora solo SolarStrom tiene página propia. En el pie, las demás llevan al carrusel.
-- [ ] **Confirmar con el dueño** los datos de referencia de SolarStrom que se usan en Preguntas frecuentes:
-  - vida útil de los sistemas de 20 a 25 años;
-  - garantía de inversores de 60 meses, ampliable a 120.
+- [ ] **Dirección**: el bloque de contacto de las páginas de cada división usa la dirección "Calle Independencia S/N Casa 1, Jesús María, Aguascalientes". La portada, el pie y el JSON-LD todavía dicen "Av. Independencia #124 Int 1, Loc. Miravalle". Confirmar cuál es la correcta y dejar una sola.
+- [ ] **Imágenes de las divisiones**: por ahora cada página solo tiene el logo de la división. Agregar fotos reales de los productos cuando las haya.
 - [ ] **Aviso de privacidad**: `aviso-privacidad.html` solo dice "en preparación". Es obligatorio en México (Ley Federal de Protección de Datos Personales en Posesión de los Particulares) porque el formulario recibe datos personales. Cuando esté listo, quita `<meta name="robots" content="noindex">` de esa página y agrégala a `sitemap.xml`.
 - [ ] **Razón social**: por ahora no aparece en ningún texto visible del sitio (el pie dice "© 2026 GreatLife" y el JSON-LD no incluye `legalName`). Decidir con el dueño y con asesoría legal cómo y dónde mostrarla, por ejemplo en el aviso de privacidad, donde normalmente debe identificarse al responsable de los datos.
 - [ ] **Endpoint del formulario**: configurar Formspree o Web3Forms (sección 3). Mientras tanto, el formulario abre WhatsApp.
 - [ ] **Tipografía de títulos (Myriad Pro en negritas)**: Myriad Pro es una fuente de pago de Adobe y no está en Google Fonts. Por ahora los títulos usan `"Myriad Pro"` si la persona la tiene instalada y, si no, **Source Sans 3 Bold** (gratuita, también de Adobe y muy parecida), que se carga desde Google Fonts. Para que todos vean Myriad Pro de verdad:
   1. Con una cuenta de Adobe Creative Cloud, entra a fonts.adobe.com, agrega "Myriad Pro" (peso Bold 700) a un "proyecto web" y pon `greenlife.mx` como dominio.
-  2. Adobe te da una línea `<link rel="stylesheet" href="https://use.typekit.net/XXXX.css">`. Pégala en el `<head>` de `index.html`, `historia.html`, `solarstrom.html` y `aviso-privacidad.html`.
+  2. Adobe te da una línea `<link rel="stylesheet" href="https://use.typekit.net/XXXX.css">`. Pégala en el `<head>` de todas las páginas `.html`.
   3. En `css/styles.css` cambia `"Myriad Pro"` por `"myriad-pro"` (el nombre que usa Adobe Fonts) en la variable `--fuente-titulos`.
   No copies archivos de la fuente al repositorio: su licencia no lo permite.
 - [ ] **Logo en mayor resolución o vectorial (SVG)**: el PDF recibido parece contener el logo como imagen (se notan bordes suaves y un fondo no totalmente blanco), no en vectores. Con un SVG el logo y los favicon se verían perfectamente nítidos en cualquier tamaño.

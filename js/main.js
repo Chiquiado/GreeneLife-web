@@ -175,26 +175,6 @@ calcularAhorro(); // primer cálculo al cargar la página
 
 
 /* =====================================================================
-   PREGUNTAS FRECUENTES (acordeón)
-   Al cargar cerramos todas las respuestas. Al tocar una pregunta,
-   se abre o se cierra su respuesta y se actualiza aria-expanded.
-   ===================================================================== */
-document.querySelectorAll('.acordeon__boton').forEach(function (boton) {
-  const panel = document.getElementById(boton.getAttribute('aria-controls'));
-
-  // Estado inicial: cerrado
-  boton.setAttribute('aria-expanded', 'false');
-  panel.hidden = true;
-
-  boton.addEventListener('click', function () {
-    const estabaAbierto = boton.getAttribute('aria-expanded') === 'true';
-    boton.setAttribute('aria-expanded', estabaAbierto ? 'false' : 'true');
-    panel.hidden = estabaAbierto; // hidden = true lo oculta
-  });
-});
-
-
-/* =====================================================================
    CARRUSEL DE MARCAS (abanico)
    La idea: guardamos qué tarjeta está al centro (variable "actual") y a
    cada tarjeta le escribimos data-pos con su distancia al centro:
@@ -239,13 +219,20 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
       // El lector de pantalla solo "ve" la tarjeta del centro
       if (pos === 0) tarjeta.removeAttribute('aria-hidden');
       else tarjeta.setAttribute('aria-hidden', 'true');
+      // Con Tab solo se llega al botón "Ver más" de la tarjeta del centro
+      const boton = tarjeta.querySelector('.empresa__ver-mas');
+      if (boton) boton.tabIndex = pos === 0 ? 0 : -1;
     });
   }
 
   // Mueve el carrusel a la tarjeta "indice". anunciar = avisar al lector de pantalla.
   function irA(indice, anunciar) {
+    // ¿El foco estaba en un botón "Ver más"? Lo pasamos al de la nueva tarjeta del centro
+    const teniaFoco = document.activeElement && document.activeElement.classList.contains('empresa__ver-mas');
     actual = ((indice % total) + total) % total; // da la vuelta: -1 → 7, 8 → 0
+    cerrarCapas();   // al girar, se cierra la capa verde abierta con el dedo
     mostrar();
+    if (teniaFoco) tarjetas[actual].querySelector('.empresa__ver-mas').focus({ preventScroll: true });
     if (anunciar) anuncio.textContent = nombreDe(actual) + ', ' + (actual + 1) + ' de ' + total;
     reiniciarReloj();
   }
@@ -284,16 +271,42 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
     if (evento.key === 'ArrowRight') { evento.preventDefault(); irA(actual + 1, true); }
   });
 
-  // --- Clic en una tarjeta lateral: la trae al centro ---
-  // Si la tarjeta es un enlace (como SolarStrom), solo se abre cuando ya está al centro.
+  // --- Capa verde al TOCAR (celular) ---
+  // En pantallas táctiles no existe "pasar el mouse", así que la capa se abre
+  // al tocar la tarjeta: le ponemos la clase "abierta" y el CSS la muestra.
+  const sinMouse = window.matchMedia('(hover: none)');
+  function cerrarCapas() {
+    tarjetas.forEach(function (t) { t.classList.remove('abierta'); });
+    reanudar('toque');
+  }
+  function abrirCapa(tarjeta) {
+    cerrarCapas();
+    tarjeta.classList.add('abierta');
+    pausar('toque');   // mientras la capa está abierta, el carrusel no gira solo
+  }
+  // Tocar fuera del carrusel cierra la capa
+  document.addEventListener('click', function (evento) {
+    if (!carrusel.contains(evento.target)) cerrarCapas();
+  });
+
+  // --- Clic o toque en una tarjeta ---
   let seDeslizo = false;
   tarjetas.forEach(function (tarjeta, i) {
     tarjeta.addEventListener('click', function (evento) {
       if (seDeslizo) { evento.preventDefault(); return; } // fue un arrastre, no un clic
+      const enBoton = evento.target.closest('.empresa__ver-mas');
       if (i !== actual) {
-        evento.preventDefault();   // no abrir el enlace todavía
+        // Con mouse la capa ya se ve: el botón "Ver más" abre la página directamente
+        if (enBoton && !sinMouse.matches) return;
+        evento.preventDefault();   // una tarjeta lateral primero viene al centro
         pausaPorInteraccion();
         irA(i, true);
+        if (sinMouse.matches) abrirCapa(tarjeta);
+        return;
+      }
+      // Tarjeta del centro en celular: tocarla abre o cierra la capa
+      if (sinMouse.matches && !enBoton) {
+        if (tarjeta.classList.contains('abierta')) cerrarCapas(); else abrirCapa(tarjeta);
       }
     });
   });
