@@ -486,7 +486,7 @@ a:hover { color: var(--verde-boton-hover); }
   border: 1px solid transparent; border-radius: var(--radio);
 }
 .para-quien__lista li:hover { border-color: var(--verde-logo); background: var(--blanco); }
-.para-quien__lista .icono { width: 32px; height: 32px; color: var(--azul-enlace); }
+.para-quien__lista .icono { width: 32px; height: 32px; color: var(--verde-boton); } /* mismo verde que los demás íconos */
 
 /* ---------- 4.4-B Marcas: carrusel giratorio ----------
    Idea principal: cada tarjeta recibe de JavaScript un data-pos (-3 a 3) y aquí
