@@ -455,8 +455,10 @@
               <label for="calc-pago">¿Cuánto pagas de luz al mes? (MXN)</label>
               <div class="campo__con-prefijo">
                 <span aria-hidden="true">$</span>
-                <!-- inputmode="numeric" abre el teclado de números en el celular -->
-                <input id="calc-pago" name="pago" type="number" inputmode="numeric" min="0" step="1" placeholder="Ej. 2500" aria-describedby="calc-pago-ayuda">
+                <!-- inputmode="numeric" abre el teclado de números en el celular.
+                     step="1000": las flechitas (y las teclas ↑ ↓) suben o bajan de 1000 en 1000.
+                     Aun así se puede escribir cualquier cantidad, como 2500. -->
+                <input id="calc-pago" name="pago" type="number" inputmode="numeric" min="0" step="1000" placeholder="Ej. 2500" aria-describedby="calc-pago-ayuda">
               </div>
               <p class="campo__ayuda" id="calc-pago-ayuda">Si tu recibo de CFE llega cada dos meses (bimestral), divide el total entre 2.</p>
             </div>
