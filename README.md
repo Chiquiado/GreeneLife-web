@@ -226,6 +226,11 @@ En `index.html` cada una está marcada con el comentario `REEMPLAZAR con datos r
 - [ ] **Aviso de privacidad**: `aviso-privacidad.html` solo dice "en preparación". Es obligatorio en México (Ley Federal de Protección de Datos Personales en Posesión de los Particulares) porque el formulario recibe datos personales. Cuando esté listo, quita `<meta name="robots" content="noindex">` de esa página y agrégala a `sitemap.xml`.
 - [ ] **Razón social**: por ahora no aparece en ningún texto visible del sitio (el pie dice "© 2026 GreatLife" y el JSON-LD no incluye `legalName`). Decidir con el dueño y con asesoría legal cómo y dónde mostrarla, por ejemplo en el aviso de privacidad, donde normalmente debe identificarse al responsable de los datos.
 - [ ] **Endpoint del formulario**: configurar Formspree o Web3Forms (sección 3). Mientras tanto, el formulario abre WhatsApp.
-- [ ] **Marcas con las que trabajan**: paneles, inversores y aires acondicionados. Se pueden agregar como una franja de logos cuando estén confirmadas.
+- [ ] **Marcas con las que trabajan**: el carrusel de la sección "Marcas" tiene 8 tarjetas de ejemplo ("LOGO", "Marca 1…8"). Reemplázalas con las marcas confirmadas (instrucciones en el comentario `REEMPLAZAR` de `index.html`). Se necesitan al menos 7.
+- [ ] **Tipografía de títulos (Myriad Pro Light)**: Myriad Pro es una fuente de pago de Adobe y no está en Google Fonts. Por ahora los títulos usan `"Myriad Pro"` si la persona la tiene instalada y, si no, **Source Sans 3 Light** (gratuita, también de Adobe y muy parecida), que se carga desde Google Fonts. Para que todos vean Myriad Pro de verdad:
+  1. Con una cuenta de Adobe Creative Cloud, entra a fonts.adobe.com, agrega "Myriad Pro" (peso Light 300) a un "proyecto web" y pon `greenlife.mx` como dominio.
+  2. Adobe te da una línea `<link rel="stylesheet" href="https://use.typekit.net/XXXX.css">`. Pégala en el `<head>` de `index.html` y `aviso-privacidad.html`.
+  3. En `css/styles.css` cambia `"Myriad Pro"` por `"myriad-pro"` (el nombre que usa Adobe Fonts) en la variable `--fuente-titulos`.
+  No copies archivos de la fuente al repositorio: su licencia no lo permite.
 - [ ] **Logo en mayor resolución o vectorial (SVG)**: el PDF recibido parece contener el logo como imagen (se notan bordes suaves y un fondo no totalmente blanco), no en vectores. Con un SVG el logo y los favicon se verían perfectamente nítidos en cualquier tamaño.
 - [ ] (Sugerencia) **Correo con dominio propio**, por ejemplo `contacto@greenlife.mx`, que se ve más profesional que una cuenta de Gmail.

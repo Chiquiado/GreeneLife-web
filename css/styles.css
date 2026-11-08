@@ -76,6 +76,12 @@
   --sombra: 0 10px 30px rgba(18, 48, 31, 0.08);
   --alto-barra: 72px;        /* alto de la barra superior */
   --fuente: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* Títulos: Myriad Pro Light. Myriad Pro es una fuente de pago de Adobe, así que
+     solo se ve si está instalada en la computadora de quien visita (o si la cargas
+     con Adobe Fonts, ver README). Si no, se usa Source Sans 3 Light: gratuita,
+     también de Adobe y muy parecida. Se carga desde Google Fonts en el <head>. */
+  --fuente-titulos: "Myriad Pro", "Source Sans 3", var(--fuente);
+  --peso-titulos: 300;       /* 300 = Light (delgada) */
 }
 
 
@@ -112,7 +118,11 @@ svg use { stroke: currentColor; }
   stroke-linecap: round; stroke-linejoin: round;
 }
 
-h1, h2, h3, h4 { margin: 0 0 .5em; line-height: 1.15; font-weight: 800; }
+h1, h2, h3, h4 {
+  margin: 0 0 .5em; line-height: 1.15;
+  font-family: var(--fuente-titulos);
+  font-weight: var(--peso-titulos);
+}
 h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); letter-spacing: -.01em; }
 h3 { font-size: 1.25rem; }
 p { margin: 0 0 1em; }
@@ -713,7 +723,7 @@ a:hover { color: var(--verde-boton-hover); }
 .acordeon__boton {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   width: 100%; min-height: 64px; padding: 16px 20px;
-  font: inherit; font-weight: 800; text-align: left; color: var(--texto);
+  font: inherit; text-align: left; color: var(--texto);   /* hereda la fuente de títulos del <h3> */
   background: none; border: 0; border-radius: var(--radio);
   cursor: pointer;
 }
