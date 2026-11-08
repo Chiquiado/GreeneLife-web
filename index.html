@@ -111,6 +111,7 @@
       <symbol id="i-ahorro" viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/></symbol>
       <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+      <symbol id="i-ganado" viewBox="0 0 24 24"><path d="M3 21V10l9-6 9 6v11H3zM9 21v-6h6v6M3 10h18M9 15l6 6M15 15l-6 6"/></symbol>
       <symbol id="i-izquierda" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
       <symbol id="i-derecha" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
     </defs>
@@ -145,9 +146,9 @@
       <nav class="menu" id="menu-principal" aria-label="Menú principal">
         <ul class="menu__lista">
           <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#como-funciona">Cómo funciona</a></li>
-          <li><a href="#ahorro">Ahorro</a></li>
+          <li><a href="historia.html">Nuestra historia</a></li>
+          <li><a href="#empresas">Empresas</a></li>
+          <li><a href="#certificaciones">Certificaciones</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
         <!-- data-whatsapp: main.js usa este atributo para armar el enlace con el número y el mensaje.
@@ -181,18 +182,19 @@
       <div class="portada__fondo portada__fondo--marcador" aria-hidden="true"></div>
 
       <div class="contenedor portada__contenido">
-        <span class="etiqueta etiqueta--clara">Energía solar · Hogares y empresas</span>
-        <h1 id="portada-titulo">Genera tu propia energía y paga menos luz</h1>
+        <span class="etiqueta etiqueta--clara">Empresa 100% mexicana · Empresa ecológica</span>
+        <h1 id="portada-titulo">Tecnología y energía limpia para cuidar el medio ambiente</h1>
         <p class="portada__texto">
-          Diseñamos, instalamos y damos mantenimiento a sistemas de paneles solares e inversores.
-          Tenemos sede en Aguascalientes y atendemos en todo México.
+          Somos GreatLife: más de 12 años en desarrollo tecnológico, asesoría e implementación de
+          proyectos de generación eléctrica y aprovechamiento de recursos naturales.
+          Atendemos a los sectores industrial, comercial, ganadero, minero, agrícola y de vivienda.
         </p>
         <div class="portada__botones">
-          <a class="boton boton--claro" href="#contacto">Cotizar gratis</a>
-          <a class="boton boton--borde-claro" href="#ahorro">
-            Calcula tu ahorro
+          <a class="boton boton--claro" href="historia.html">
+            Nuestra historia
             <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
           </a>
+          <a class="boton boton--borde-claro" href="#contacto">Cotizar gratis</a>
         </div>
       </div>
 
@@ -206,193 +208,169 @@
     <section class="cifras" aria-label="GreatLife en números">
       <div class="contenedor">
         <ul class="cifras__lista">
-          <!-- REEMPLAZAR con datos reales (valor de ejemplo, sin confirmar) -->
-          <li class="cifra">
-            <span class="cifra__numero">+100</span>
-            <span class="cifra__texto">clientes atendidos</span>
-          </li>
-          <!-- Dato confirmado por el cliente -->
+          <!-- Datos confirmados por el cliente -->
           <li class="cifra">
             <span class="cifra__numero">+12</span>
             <span class="cifra__texto">años de experiencia</span>
           </li>
-          <!-- Dato confirmado por el cliente -->
           <li class="cifra">
-            <span class="cifra__numero">+7</span>
-            <span class="cifra__texto">estados con cobertura</span>
+            <span class="cifra__numero">+300</span>
+            <span class="cifra__texto">sistemas instalados</span>
           </li>
-          <!-- REEMPLAZAR con datos reales (confirmar que la cotización siempre es gratuita) -->
           <li class="cifra">
-            <span class="cifra__numero">$0</span>
-            <span class="cifra__texto">costo de tu cotización</span>
+            <span class="cifra__numero">+20,000</span>
+            <span class="cifra__texto">paneles solares suministrados</span>
           </li>
         </ul>
       </div>
     </section>
 
     <!-- =================================================================
-         4. SERVICIOS — "Qué ofrecemos"
-         Cada servicio es un <article> (contenido que tiene sentido por sí solo).
+         4. SECTORES — a quién atiende GreatLife
+         (Reutiliza el diseño de cuadros de "para-quien" del CSS)
          ================================================================= -->
-    <section class="seccion" id="servicios" aria-labelledby="servicios-titulo">
+    <section class="seccion" id="sectores" aria-labelledby="sectores-titulo">
       <div class="contenedor">
         <div class="encabezado">
-          <span class="etiqueta">Qué ofrecemos</span>
-          <h2 id="servicios-titulo">Soluciones de energía <span class="acento">de principio a fin</span></h2>
-          <p>Desde el análisis de tu consumo hasta la instalación y el mantenimiento: un solo equipo se encarga de todo.</p>
+          <span class="etiqueta">Quiénes somos</span>
+          <h2 id="sectores-titulo">Proyectos integrales para <span class="acento">cada sector</span></h2>
+          <p>Desarrollamos tecnología y proyectos de energía limpia para los sectores industrial, comercial, ganadero, minero, agrícola y de vivienda.</p>
         </div>
-
-        <div class="servicios">
-          <!-- a. Sistemas fotovoltaicos -->
-          <article class="servicio">
-            <!-- FOTO — REEMPLAZAR por: <img class="foto-real" src="assets/fotos/paneles.jpg" alt="Describe la foto" loading="lazy" width="800" height="600"> -->
-            <div class="foto" role="img" aria-label="Marcador de foto: paneles solares">
-              <span class="foto__leyenda">FOTO: paneles solares en techo o terreno</span>
-            </div>
-            <div class="servicio__cuerpo">
-              <span class="servicio__icono"><svg class="icono" aria-hidden="true"><use href="#i-panel"/></svg></span>
-              <h3>Sistemas fotovoltaicos</h3>
-              <p>Paneles solares dimensionados a partir de tu consumo real, para que generes tu propia electricidad y reduzcas tu pago a CFE. Proyectos para casa, comercio e industria.</p>
-              <a class="enlace-flecha" href="#contacto" data-interes="paneles">
-                Cotizar paneles solares <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- b. Inversores de energía -->
-          <article class="servicio">
-            <!-- FOTO — REEMPLAZAR por una <img class="foto-real" ... loading="lazy"> -->
-            <div class="foto" role="img" aria-label="Marcador de foto: inversor de energía">
-              <span class="foto__leyenda">FOTO: inversor instalado en muro</span>
-            </div>
-            <div class="servicio__cuerpo">
-              <span class="servicio__icono"><svg class="icono" aria-hidden="true"><use href="#i-inversor"/></svg></span>
-              <h3>Inversores de energía</h3>
-              <!-- Garantía de referencia (SolarStrom): 60 meses ampliable a 120. CONFIRMAR CON EL DUEÑO antes de publicarla aquí. -->
-              <p>El inversor convierte la energía de los paneles en electricidad lista para usar. Te ayudamos a elegir el equipo adecuado, lo instalamos y lo reemplazamos cuando hace falta.</p>
-              <a class="enlace-flecha" href="#contacto" data-interes="inversores">
-                Cotizar inversores <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- c. Aires acondicionados — PENDIENTE: el dueño dará los detalles -->
-          <article class="servicio">
-            <!-- FOTO — REEMPLAZAR por una <img class="foto-real" ... loading="lazy"> -->
-            <div class="foto" role="img" aria-label="Marcador de foto: aire acondicionado">
-              <span class="foto__leyenda">FOTO: equipo de aire acondicionado</span>
-            </div>
-            <div class="servicio__cuerpo">
-              <span class="servicio__icono"><svg class="icono" aria-hidden="true"><use href="#i-aire"/></svg></span>
-              <h3>Aires acondicionados</h3>
-              <!-- REEMPLAZAR: texto genérico provisional. No agregar marcas, modelos, capacidades ni precios hasta que el dueño los confirme. -->
-              <p>Equipos de aire acondicionado para tu casa o negocio. Escríbenos y te contamos qué opción conviene para tu espacio.</p>
-
-              <!-- ESPACIO PARA FICHAS POR TIPO DE EQUIPO
-                   Cuando tengas los datos, quita el atributo "hidden" de la lista y agrega una ficha por tipo así:
-                   <li class="ficha">
-                     <h4 class="ficha__titulo">Nombre del tipo de equipo</h4>
-                     <p>Descripción breve.</p>
-                   </li>
-              -->
-              <ul class="fichas" hidden></ul>
-
-              <a class="enlace-flecha" href="#contacto" data-interes="aire">
-                Preguntar por aire acondicionado <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- d. Ingeniería y auditoría eléctrica -->
-          <article class="servicio">
-            <!-- FOTO — REEMPLAZAR por una <img class="foto-real" ... loading="lazy"> -->
-            <div class="foto" role="img" aria-label="Marcador de foto: ingeniero revisando un tablero eléctrico">
-              <span class="foto__leyenda">FOTO: revisión de tablero eléctrico</span>
-            </div>
-            <div class="servicio__cuerpo">
-              <span class="servicio__icono"><svg class="icono" aria-hidden="true"><use href="#i-auditoria"/></svg></span>
-              <h3>Ingeniería y auditoría eléctrica</h3>
-              <p>Revisamos tus instalaciones y diseñamos la solución que tu proyecto necesita.</p>
-              <ul class="lista-check">
-                <li>Auditoría de instalaciones eléctricas</li>
-                <li>Auditoría de sistemas de energía renovable</li>
-                <li>Diseño de sistemas a la medida</li>
-                <li>Mantenimiento de sistemas fotovoltaicos</li>
-              </ul>
-              <a class="enlace-flecha" href="#contacto" data-interes="ingenieria">
-                Solicitar una auditoría <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <!-- ----- Subsección: Para quién ----- -->
-        <div class="para-quien">
-          <h3 class="para-quien__titulo">¿Para quién?</h3>
-          <ul class="para-quien__lista">
-            <li><svg class="icono" aria-hidden="true"><use href="#i-hogar"/></svg>Hogares</li>
-            <li><svg class="icono" aria-hidden="true"><use href="#i-negocio"/></svg>Pequeños negocios</li>
-            <li><svg class="icono" aria-hidden="true"><use href="#i-industria"/></svg>Industria</li>
-            <li><svg class="icono" aria-hidden="true"><use href="#i-agro"/></svg>Sector agropecuario</li>
-            <li><svg class="icono" aria-hidden="true"><use href="#i-mineria"/></svg>Minería</li>
-            <li><svg class="icono" aria-hidden="true"><use href="#i-gobierno"/></svg>Gobierno</li>
-          </ul>
-        </div>
+        <ul class="para-quien__lista">
+          <li><svg class="icono" aria-hidden="true"><use href="#i-industria"/></svg>Industrial</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-negocio"/></svg>Comercial</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-ganado"/></svg>Ganadero</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-mineria"/></svg>Minero</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-agro"/></svg>Agrícola</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-hogar"/></svg>Vivienda</li>
+        </ul>
       </div>
     </section>
 
     <!-- =================================================================
-         4-B. MARCAS — carrusel en abanico
+         5. NUESTRAS EMPRESAS — carrusel giratorio
          Cómo funciona (resumen):
-         - Todas las tarjetas están encimadas en el mismo lugar (position: absolute).
-         - JavaScript le pone a cada una un atributo data-pos con su lugar
+         - JavaScript le pone a cada tarjeta un atributo data-pos con su lugar
            respecto al centro: 0 = centro, -1 / 1 = a los lados, -2 / 2 = extremos,
-           "fuera" = escondida. El CSS decide cómo se ve cada lugar
-           (tamaño, inclinación, transparencia) y anima el cambio.
+           -3 / 3 = escondidas. El CSS decide cómo se ve cada lugar y anima el giro.
          - Para que el giro sea infinito y sin saltos se necesitan
            AL MENOS 7 tarjetas (5 visibles + 2 escondidas).
-
-         REEMPLAZAR: cada tarjeta es una marca real con la que trabaja GreatLife.
-         Cambia el <div class="marca__logo">…</div> por
-           <img class="marca__logo-imagen" src="assets/marcas/nombre.png" alt="Nombre de la marca">
-         y escribe el nombre real en <p class="marca__nombre">. No pongas marcas
-         que no estén confirmadas por el dueño.
+         - Al pasar el mouse, la tarjeta crece y aparece el resumen abajo.
+           En celular (sin mouse) el resumen se ve siempre en la tarjeta del centro.
+         - Si una empresa tiene página propia, la tarjeta es un enlace <a>
+           (como SolarStrom). Si no, es un <div>.
+         Los logos están en assets/empresas/ (tomados de la presentación).
          ================================================================= -->
-    <section class="seccion seccion--oscura" id="marcas" aria-labelledby="marcas-titulo">
+    <section class="seccion seccion--oscura" id="empresas" aria-labelledby="empresas-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro">
-          <span class="etiqueta">Marcas</span>
-          <h2 id="marcas-titulo">Equipos de marcas <span class="acento">reconocidas</span></h2>
-          <!-- REEMPLAZAR con texto confirmado por el dueño -->
-          <p>Trabajamos con fabricantes de paneles, inversores y equipos de climatización con respaldo y garantía.</p>
+          <span class="etiqueta">Nuestras empresas</span>
+          <h2 id="empresas-titulo">Una solución para <span class="acento">cada necesidad</span></h2>
+          <p>GreatLife agrupa empresas especializadas en energía, iluminación, seguridad, eficiencia y proveeduría.</p>
         </div>
       </div>
 
       <!-- aria-roledescription le dice al lector de pantalla que esto es un "carrusel" -->
-      <div class="carrusel" data-carrusel role="region" aria-roledescription="carrusel" aria-label="Marcas con las que trabajamos">
+      <div class="carrusel" data-carrusel role="region" aria-roledescription="carrusel" aria-label="Nuestras empresas">
         <div class="carrusel__escenario">
           <ul class="carrusel__pista">
-            <li class="carrusel__tarjeta marca"><div class="marca__logo">LOGO</div><p class="marca__nombre">Marca 1</p></li>
-            <li class="carrusel__tarjeta marca"><div class="marca__logo">LOGO</div><p class="marca__nombre">Marca 2</p></li>
-            <li class="carrusel__tarjeta marca"><div class="marca__logo">LOGO</div><p class="marca__nombre">Marca 3</p></li>
-            <li class="carrusel__tarjeta marca"><div class="marca__logo">LOGO</div><p class="marca__nombre">Marca 4</p></li>
-            <li class="carrusel__tarjeta marca"><div class="marca__logo">LOGO</div><p class="marca__nombre">Marca 5</p></li>
-            <li class="carrusel__tarjeta marca"><div class="marca__logo">LOGO</div><p class="marca__nombre">Marca 6</p></li>
-            <li class="carrusel__tarjeta marca"><div class="marca__logo">LOGO</div><p class="marca__nombre">Marca 7</p></li>
-            <li class="carrusel__tarjeta marca"><div class="marca__logo">LOGO</div><p class="marca__nombre">Marca 8</p></li>
+            <li class="carrusel__tarjeta">
+              <a class="empresa" href="solarstrom.html">
+                <img class="empresa__logo" src="assets/empresas/solarstrom.png" alt="" width="420" height="360">
+                <h3 class="empresa__nombre">SolarStrom</h3>
+                <p class="empresa__resumen">Electricidad a partir del sol, autónoma o interconectada con CFE, y soluciones con baterías.</p>
+              </a>
+            </li>
+            <li class="carrusel__tarjeta">
+              <div class="empresa">
+                <img class="empresa__logo" src="assets/empresas/solarheat.png" alt="" width="377" height="420">
+                <h3 class="empresa__nombre">SolarHeat</h3>
+                <p class="empresa__resumen">Calentadores solares, vapor y agua caliente con radiación solar, y minisplits ahorradores de energía.</p>
+              </div>
+            </li>
+            <li class="carrusel__tarjeta">
+              <div class="empresa">
+                <img class="empresa__logo" src="assets/empresas/ownlight.png" alt="" width="253" height="420">
+                <h3 class="empresa__nombre">Ownlight</h3>
+                <p class="empresa__resumen">Iluminación LED, lámparas y tubos solares para hogares, industria y comercio.</p>
+              </div>
+            </li>
+            <li class="carrusel__tarjeta">
+              <div class="empresa">
+                <img class="empresa__logo" src="assets/empresas/solarwatch.png" alt="" width="420" height="265">
+                <h3 class="empresa__nombre">SolarWatch</h3>
+                <p class="empresa__resumen">Torres de vigilancia con energía solar y comunicación satelital para ranchos, granjas, industrias y minas.</p>
+              </div>
+            </li>
+            <li class="carrusel__tarjeta">
+              <div class="empresa">
+                <img class="empresa__logo" src="assets/empresas/the-best-force.png" alt="" width="420" height="302">
+                <h3 class="empresa__nombre">The Best Force</h3>
+                <p class="empresa__resumen">Empresa hermana de eficiencia energética: monitorea y reduce el consumo con IoT, Eniscope y Cooledge.</p>
+              </div>
+            </li>
+            <li class="carrusel__tarjeta">
+              <div class="empresa">
+                <img class="empresa__logo" src="assets/empresas/geodrill.png" alt="" width="420" height="192">
+                <h3 class="empresa__nombre">Geodrill</h3>
+                <p class="empresa__resumen">Proveeduría para minería: brocas, desgaste, trituración, bandas, seguridad industrial y más.</p>
+              </div>
+            </li>
+            <!-- La presentación no trae un logo para esta línea: se usa el de GreatLife -->
+            <li class="carrusel__tarjeta">
+              <div class="empresa">
+                <img class="empresa__logo" src="assets/logo.png" alt="" width="691" height="600">
+                <h3 class="empresa__nombre">Insumos médicos y veterinarios</h3>
+                <p class="empresa__resumen">Línea de distribución de productos e insumos para la industria médica y veterinaria.</p>
+              </div>
+            </li>
           </ul>
 
           <!-- Flechas: son <button> para que funcionen con teclado y lector de pantalla -->
-          <button class="carrusel__flecha carrusel__flecha--anterior" type="button" aria-label="Marca anterior">
+          <button class="carrusel__flecha carrusel__flecha--anterior" type="button" aria-label="Empresa anterior">
             <svg class="icono" aria-hidden="true"><use href="#i-izquierda"/></svg>
           </button>
-          <button class="carrusel__flecha carrusel__flecha--siguiente" type="button" aria-label="Marca siguiente">
+          <button class="carrusel__flecha carrusel__flecha--siguiente" type="button" aria-label="Empresa siguiente">
             <svg class="icono" aria-hidden="true"><use href="#i-derecha"/></svg>
           </button>
         </div>
 
-        <!-- Texto solo para lectores de pantalla: anuncia la marca al cambiar con flechas -->
+        <!-- Texto solo para lectores de pantalla: anuncia la empresa al cambiar con flechas -->
         <p class="solo-lector" aria-live="polite" data-carrusel-anuncio></p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. CERTIFICACIONES
+         Logos en assets/certificaciones/ (tomados de la presentación).
+         alt="" porque el nombre ya está escrito debajo de cada logo.
+         ================================================================= -->
+    <section class="seccion" id="certificaciones" aria-labelledby="certificaciones-titulo">
+      <div class="contenedor">
+        <div class="encabezado encabezado--centro">
+          <span class="etiqueta">Calidad respaldada</span>
+          <h2 id="certificaciones-titulo">Certificaciones</h2>
+        </div>
+
+        <div class="certificaciones">
+          <div class="certificaciones__grupo">
+            <h3 class="certificaciones__titulo">De la empresa</h3>
+            <ul class="logos">
+              <li class="logo-tarjeta"><img src="assets/certificaciones/reniecyt.png" alt="" width="301" height="167" loading="lazy"><span>RENIECYT</span></li>
+              <li class="logo-tarjeta"><img src="assets/certificaciones/ageca.png" alt="" width="320" height="107" loading="lazy"><span>AGECA</span></li>
+              <li class="logo-tarjeta"><img src="assets/certificaciones/ance.png" alt="" width="224" height="200" loading="lazy"><span>ANCE</span></li>
+              <li class="logo-tarjeta"><img src="assets/certificaciones/fide.png" alt="" width="198" height="200" loading="lazy"><span>FIDE</span></li>
+            </ul>
+          </div>
+          <div class="certificaciones__grupo">
+            <h3 class="certificaciones__titulo">De nuestros equipos</h3>
+            <ul class="logos">
+              <li class="logo-tarjeta"><img src="assets/certificaciones/etl-intertek.png" alt="" width="190" height="200" loading="lazy"><span>ETL (Intertek)</span></li>
+              <li class="logo-tarjeta"><img src="assets/certificaciones/tuv-sud-iso-9001.png" alt="" width="234" height="200" loading="lazy"><span>TÜV SÜD ISO 9001</span></li>
+              <li class="logo-tarjeta"><img src="assets/certificaciones/ul.png" alt="" width="200" height="199" loading="lazy"><span>UL</span></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -438,73 +416,13 @@
     </section>
 
     <!-- =================================================================
-         6. CALCULADORA DE AHORRO
-         El cálculo lo hace main.js cada vez que cambias un valor.
-         ================================================================= -->
-    <section class="seccion" id="ahorro" aria-labelledby="ahorro-titulo">
-      <div class="contenedor calculadora">
-        <div class="calculadora__formulario">
-          <span class="etiqueta">Calculadora de ahorro</span>
-          <h2 id="ahorro-titulo">¿Cuánto podrías <span class="acento">ahorrar</span>?</h2>
-          <p class="calculadora__intro">Escribe cuánto pagas de luz y elige qué parte de tu consumo quieres cubrir con energía solar.</p>
-
-          <!-- Cada <label> está unido a su campo con for="..." = id="...":
-               al tocar el texto se activa el campo y los lectores de pantalla lo leen en voz alta. -->
-          <form id="form-calculadora" novalidate>
-            <div class="campo">
-              <label for="calc-pago">¿Cuánto pagas de luz al mes? (MXN)</label>
-              <div class="campo__con-prefijo">
-                <span aria-hidden="true">$</span>
-                <!-- inputmode="numeric" abre el teclado de números en el celular.
-                     step="1000": las flechitas (y las teclas ↑ ↓) suben o bajan de 1000 en 1000.
-                     Aun así se puede escribir cualquier cantidad, como 2500. -->
-                <input id="calc-pago" name="pago" type="number" inputmode="numeric" min="0" step="1000" placeholder="Ej. 2500" aria-describedby="calc-pago-ayuda">
-              </div>
-              <p class="campo__ayuda" id="calc-pago-ayuda">Si tu recibo de CFE llega cada dos meses (bimestral), divide el total entre 2.</p>
-            </div>
-
-            <div class="campo">
-              <label for="calc-porcentaje">Porcentaje de tu consumo a cubrir:
-                <!-- <output> muestra el valor elegido en la barra deslizable -->
-                <output id="calc-porcentaje-valor" for="calc-porcentaje">80 %</output>
-              </label>
-              <input id="calc-porcentaje" name="porcentaje" type="range" min="10" max="100" step="5" value="80">
-              <div class="campo__extremos" aria-hidden="true"><span>10 %</span><span>100 %</span></div>
-            </div>
-          </form>
-        </div>
-
-        <!-- Resultados. aria-live="polite" hace que el lector de pantalla anuncie los cambios -->
-        <div class="calculadora__resultado" aria-live="polite">
-          <div class="resultado">
-            <span class="resultado__etiqueta">Ahorro mensual aproximado</span>
-            <span class="resultado__valor" id="calc-mensual">$0</span>
-          </div>
-          <div class="resultado">
-            <span class="resultado__etiqueta">Ahorro anual aproximado</span>
-            <span class="resultado__valor resultado__valor--grande" id="calc-anual">$0</span>
-          </div>
-          <a class="boton boton--claro" id="calc-whatsapp" href="https://wa.me/524491835772" data-whatsapp target="_blank" rel="noopener">
-            <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-            Quiero una cotización exacta
-          </a>
-          <p class="calculadora__aviso">
-            <strong>Importante:</strong> este cálculo es solo un estimado con fines informativos.
-            El ahorro real depende de tu tarifa y consumo, la ubicación, la orientación del techo
-            y el equipo que se instale. Para conocer un número exacto, pide tu cotización gratis.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================
          7. PREGUNTAS FRECUENTES (acordeón accesible)
          Cada pregunta es un <button> dentro de un título.
          - aria-expanded indica si la respuesta está abierta.
          - aria-controls apunta al id del panel con la respuesta.
          Sin JavaScript todas las respuestas se ven abiertas; main.js las cierra al cargar.
          ================================================================= -->
-    <section class="seccion seccion--suave" id="preguntas" aria-labelledby="preguntas-titulo">
+    <section class="seccion" id="preguntas" aria-labelledby="preguntas-titulo">
       <div class="contenedor preguntas">
         <div class="encabezado">
           <span class="etiqueta">Preguntas frecuentes</span>
@@ -533,7 +451,7 @@
               </button>
             </h3>
             <div class="acordeon__panel" id="faq-2-panel" role="region" aria-labelledby="faq-2">
-              <p>Depende de tu tarifa, tu consumo y el tamaño del sistema. Puedes hacer un cálculo rápido con nuestra <a href="#ahorro">calculadora de ahorro</a> y después pedir una cotización para conocer el número exacto.</p>
+              <p>Depende de tu tarifa, tu consumo y el tamaño del sistema. Puedes hacer un cálculo rápido con la <a href="solarstrom.html#ahorro">calculadora de ahorro de SolarStrom</a> y después pedir una cotización para conocer el número exacto.</p>
             </div>
           </div>
 
@@ -605,7 +523,7 @@
     <!-- =================================================================
          8. CONTACTO
          ================================================================= -->
-    <section class="seccion" id="contacto" aria-labelledby="contacto-titulo">
+    <section class="seccion seccion--suave" id="contacto" aria-labelledby="contacto-titulo">
       <div class="contenedor contacto">
 
         <!-- Columna de datos de contacto -->
@@ -719,21 +637,23 @@
           <h2 class="pie__titulo" id="pie-nav">Navegación</h2>
           <ul>
             <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="historia.html">Nuestra historia</a></li>
+            <li><a href="#certificaciones">Certificaciones</a></li>
             <li><a href="#como-funciona">Cómo funciona</a></li>
-            <li><a href="#ahorro">Calculadora de ahorro</a></li>
             <li><a href="#preguntas">Preguntas frecuentes</a></li>
             <li><a href="#contacto">Contacto</a></li>
           </ul>
         </nav>
 
         <div class="pie__columna">
-          <h2 class="pie__titulo">Servicios</h2>
+          <h2 class="pie__titulo">Empresas</h2>
           <ul>
-            <li><a href="#servicios">Sistemas fotovoltaicos</a></li>
-            <li><a href="#servicios">Inversores de energía</a></li>
-            <li><a href="#servicios">Aires acondicionados</a></li>
-            <li><a href="#servicios">Ingeniería y auditoría eléctrica</a></li>
+            <li><a href="solarstrom.html">SolarStrom</a></li>
+            <li><a href="#empresas">SolarHeat</a></li>
+            <li><a href="#empresas">Ownlight</a></li>
+            <li><a href="#empresas">SolarWatch</a></li>
+            <li><a href="#empresas">The Best Force</a></li>
+            <li><a href="#empresas">Geodrill</a></li>
           </ul>
         </div>
 

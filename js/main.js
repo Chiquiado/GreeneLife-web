@@ -133,6 +133,10 @@ const textoMensual = document.getElementById('calc-mensual');
 const textoAnual = document.getElementById('calc-anual');
 const botonCalcWhatsApp = document.getElementById('calc-whatsapp');
 
+// La calculadora solo existe en solarstrom.html. "if (formCalculadora)" evita
+// errores en las páginas que no la tienen (si no existe, vale null).
+if (formCalculadora) {
+
 function calcularAhorro() {
   // Number() convierte el texto del campo en número. Si está vacío o es inválido, usamos 0.
   let pago = Number(campoPago.value);
@@ -166,6 +170,8 @@ formCalculadora.addEventListener('submit', function (evento) {
 });
 
 calcularAhorro(); // primer cálculo al cargar la página
+
+} // fin de "if (formCalculadora)"
 
 
 /* =====================================================================
@@ -213,7 +219,7 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
   const pausas = new Set();
 
   function nombreDe(i) {
-    return tarjetas[i].querySelector('.marca__nombre').textContent.trim();
+    return tarjetas[i].querySelector('.empresa__nombre').textContent.trim();
   }
 
   // Distancia de la tarjeta i al centro, dando la vuelta (por eso es infinito).
@@ -279,11 +285,16 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
   });
 
   // --- Clic en una tarjeta lateral: la trae al centro ---
+  // Si la tarjeta es un enlace (como SolarStrom), solo se abre cuando ya está al centro.
   let seDeslizo = false;
   tarjetas.forEach(function (tarjeta, i) {
-    tarjeta.addEventListener('click', function () {
-      if (seDeslizo) return; // fue un swipe, no un clic
-      if (i !== actual) { pausaPorInteraccion(); irA(i, true); }
+    tarjeta.addEventListener('click', function (evento) {
+      if (seDeslizo) { evento.preventDefault(); return; } // fue un arrastre, no un clic
+      if (i !== actual) {
+        evento.preventDefault();   // no abrir el enlace todavía
+        pausaPorInteraccion();
+        irA(i, true);
+      }
     });
   });
 
@@ -321,7 +332,8 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
     if (!seDeslizo && Math.abs(recorrido) > 5) {
       seDeslizo = true;  // ya no cuenta como clic
       // "Captura" el puntero: seguimos recibiendo el movimiento aunque salga del carrusel
-      escenario.setPointerCapture(evento.pointerId);
+      // (try: si el navegador no puede capturarlo, el arrastre sigue funcionando igual)
+      try { escenario.setPointerCapture(evento.pointerId); } catch (e) {}
     }
     // Giramos todo el anillo según lo que se ha arrastrado
     const medidas = medidasAnillo();
@@ -454,7 +466,8 @@ function mostrarEstado(mensaje, tipo) {
   estadoFormulario.className = 'formulario__estado ' + tipo;
 }
 
-formContacto.addEventListener('submit', async function (evento) {
+// El formulario solo existe en la portada; en las demás páginas formContacto es null
+if (formContacto) formContacto.addEventListener('submit', async function (evento) {
   evento.preventDefault(); // evitamos que la página se recargue
 
   // Si el campo trampa viene lleno, probablemente es un robot: no hacemos nada

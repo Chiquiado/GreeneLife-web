@@ -383,7 +383,7 @@ a:hover { color: var(--verde-boton-hover); }
 .cifras__lista {
   list-style: none; margin: 0; padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);   /* 2 columnas en celular */
+  grid-template-columns: 1fr;              /* 1 columna en celular */
   background: var(--blanco);
   border: 1px solid var(--borde);
   border-radius: var(--radio);
@@ -397,9 +397,13 @@ a:hover { color: var(--verde-boton-hover); }
   border-radius: var(--radio);
 }
 .cifra:hover { z-index: 1; }
-/* Líneas divisorias entre cifras (en celular: cuadrícula de 2 × 2) */
-.cifra:nth-child(odd) { border-right: 1px solid var(--borde); }
-.cifra:nth-child(-n+2) { border-bottom: 1px solid var(--borde); }
+/* Líneas divisorias entre cifras (en celular: una debajo de otra) */
+.cifra:not(:last-child) { border-bottom: 1px solid var(--borde); }
+@media (min-width: 640px) {
+  /* 3 columnas lado a lado */
+  .cifras__lista { grid-template-columns: repeat(3, 1fr); }
+  .cifra:not(:last-child) { border-bottom: 0; border-right: 1px solid var(--borde); }
+}
 
 .cifra__numero {
   font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1;
@@ -410,10 +414,7 @@ a:hover { color: var(--verde-boton-hover); }
 @media (min-width: 900px) {
   /* En escritorio la franja "sube" un poco sobre la portada, como una tarjeta flotante */
   .cifras { margin-top: -56px; padding-top: 0; }
-  .cifras__lista { grid-template-columns: repeat(4, 1fr); }
   .cifra { padding: 32px; }
-  .cifra:nth-child(-n+2) { border-bottom: 0; }
-  .cifra:not(:last-child) { border-right: 1px solid var(--borde); }
 }
 
 /* ---------- 4.4 Servicios ---------- */
@@ -517,7 +518,8 @@ a:hover { color: var(--verde-boton-hover); }
    Al cambiar de lugar solo cambia el ángulo, así que el navegador anima un
    GIRO por el borde del anillo, no un desplazamiento en línea recta. */
 .carrusel {
-  --tarjeta-ancho: 180px;    /* ancho de las tarjetas */
+  --tarjeta-ancho: 200px;    /* ancho de las tarjetas */
+  --tarjeta-alto: 260px;     /* alto de las tarjetas */
   --duracion: 600ms;         /* duración de cada giro */
   --radio: 250px;            /* qué tan grande es el anillo */
   --angulo: 40deg;           /* separación entre una tarjeta y la siguiente */
@@ -525,7 +527,7 @@ a:hover { color: var(--verde-boton-hover); }
 }
 .carrusel__escenario {
   position: relative;
-  height: 290px;
+  height: 340px;
   max-width: 1280px;
   margin-inline: auto;
   overflow: hidden;          /* lo que sale de los bordes no se ve */
@@ -544,6 +546,7 @@ a:hover { color: var(--verde-boton-hover); }
   --n: 0; --y: 40px; --s: .9; --r: 0deg; --o: 0;
   position: absolute; top: 50%; left: 50%;
   width: var(--tarjeta-ancho);
+  border-radius: 18px;
   transform:
     translate(-50%, -50%)                       /* centramos la tarjeta */
     translateY(var(--y))                        /* laterales un poco más abajo */
@@ -567,8 +570,8 @@ a:hover { color: var(--verde-boton-hover); }
 
 /* ESCRITORIO: anillo más grande y 5 tarjetas visibles */
 @media (min-width: 768px) {
-  .carrusel { --tarjeta-ancho: 220px; --radio: 560px; --angulo: 25deg; }
-  .carrusel__escenario { height: 340px; }
+  .carrusel { --tarjeta-ancho: 250px; --tarjeta-alto: 300px; --radio: 620px; --angulo: 25deg; }
+  .carrusel__escenario { height: 400px; }
   .carrusel__tarjeta[data-pos="-1"] { --y: 20px; --o: .85; }
   .carrusel__tarjeta[data-pos="1"]  { --y: 20px; --o: .85; }
   .carrusel__tarjeta[data-pos="-2"] { --y: 50px; --s: .85; --o: .55; }
@@ -585,23 +588,42 @@ a:hover { color: var(--verde-boton-hover); }
 }
 .carrusel__tarjeta[data-pos="0"]::after { opacity: 1; }
 
-/* Diseño de la tarjeta de marca */
-.marca {
-  padding: 18px; text-align: center;
-  background: var(--blanco); color: var(--texto);
+/* Tarjeta de empresa: logo + nombre + resumen que aparece desde abajo */
+.empresa {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  height: var(--tarjeta-alto);
+  padding: 20px 18px 16px; text-align: center;
+  background: var(--blanco); color: var(--texto); text-decoration: none;
   border-radius: 18px;
   box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
+  overflow: hidden;            /* el resumen se esconde debajo del borde inferior */
   cursor: pointer;
   user-select: none;
 }
-.marca__logo {
-  display: grid; place-items: center;
-  aspect-ratio: 4 / 3;
-  border: 2px dashed var(--borde-campo); border-radius: 12px;
-  color: var(--texto-suave); font-size: .85rem; font-weight: 800; letter-spacing: .12em;
+.empresa__logo {
+  flex: 1 1 auto; min-height: 0;    /* el logo ocupa el espacio que sobra */
+  width: 100%; object-fit: contain;
+  -webkit-user-drag: none;          /* que no se "arrastre" la imagen al mover el carrusel */
 }
-.marca__logo-imagen { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
-.marca__nombre { margin: 14px 0 0; font-weight: 800; }
+.empresa__nombre { margin: 12px 0 0; font-size: 1.05rem; color: var(--texto); }
+.empresa__resumen {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  margin: 0; padding: 14px 16px 16px;
+  background: var(--verde-oscuro); color: var(--blanco);   /* 10.1:1 de contraste */
+  font-size: .85rem; line-height: 1.45;
+  translate: 0 101%;                /* escondido justo debajo de la tarjeta */
+  transition: translate var(--interaccion-tiempo) ease-out;
+}
+/* Mouse encima (o foco con teclado en la de SolarStrom): sube el resumen */
+@media (hover: hover) {
+  .empresa:hover .empresa__resumen { translate: 0 0; }
+}
+.empresa:focus-visible .empresa__resumen { translate: 0 0; }
+/* En pantallas táctiles no hay "mouse encima": el resumen se ve siempre en la del centro */
+@media (hover: none) {
+  .carrusel__tarjeta[data-pos="0"] .empresa__resumen { translate: 0 0; }
+}
 
 /* Flechas circulares de borde delgado */
 .carrusel__flecha {
@@ -632,6 +654,70 @@ a:hover { color: var(--verde-boton-hover); }
 }
 .carrusel:not(.carrusel--listo) .carrusel__tarjeta { position: static; flex: 0 0 var(--tarjeta-ancho); transform: none; opacity: 1; }
 .carrusel:not(.carrusel--listo) .carrusel__flecha { display: none; }
+
+/* ---------- 4.4-C Certificaciones y cuadrículas de logos ---------- */
+.certificaciones { display: grid; gap: 40px; }
+@media (min-width: 900px) { .certificaciones { grid-template-columns: 4fr 3fr; gap: 32px; } }
+.certificaciones__titulo { margin-bottom: 16px; font-size: 1.15rem; text-align: center; color: var(--texto); }
+
+/* Cuadrícula de logos: flex-wrap acomoda los que quepan por fila y
+   justify-content: center centra la última fila si queda incompleta */
+.logos {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+}
+.logos > li { flex: 0 1 150px; }   /* cada tarjeta mide 150px (se encoge un poco si no cabe) */
+.logos--muchos > li { flex-basis: 140px; }
+.logo-tarjeta {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  min-height: 130px; padding: 18px 14px;
+  background: var(--blanco);
+  border: 1px solid var(--borde); border-radius: var(--radio);
+  font-size: .9rem; font-weight: 700; text-align: center; color: var(--texto);
+}
+/* height fijo + object-fit: contain = todos los logos del mismo alto, sin deformarse */
+.logo-tarjeta img { width: 100%; height: 72px; object-fit: contain; }
+.logos--muchos .logo-tarjeta { min-height: 110px; }
+.logos--muchos .logo-tarjeta img { height: 64px; }
+.logos__subtitulo { margin: 56px 0 20px; font-size: 1.4rem; text-align: center; }
+
+/* ---------- 4.4-D Subpáginas: cabecera, objetivos y cierre ---------- */
+.cabecera-pagina {
+  padding-block: 64px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(139, 200, 80, .25), transparent 45%),
+    linear-gradient(160deg, var(--verde-noche) 0%, var(--verde-oscuro) 100%);
+  color: var(--blanco);
+}
+@media (min-width: 1024px) { .cabecera-pagina { padding-block: 88px; } }
+.cabecera-pagina h1 { max-width: 20ch; font-size: clamp(2.2rem, 6vw, 3.5rem); letter-spacing: -.01em; }
+.cabecera-pagina__texto { max-width: 60ch; font-size: 1.15rem; color: #e6efe9; }
+.cabecera-pagina :focus-visible { outline-color: var(--blanco); }
+.cabecera-pagina__con-logo { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 768px) { .cabecera-pagina__con-logo { grid-template-columns: auto 1fr; gap: 48px; } }
+.cabecera-pagina__logo { width: 180px; padding: 16px; background: var(--blanco); border-radius: 20px; }
+@media (min-width: 768px) { .cabecera-pagina__logo { width: 240px; } }
+.cabecera-pagina__logo img { width: 100%; height: auto; }
+
+.objetivos { display: grid; gap: 24px; }
+@media (min-width: 768px) { .objetivos { grid-template-columns: 1fr 1fr; } }
+.objetivo {
+  padding: 32px 28px;
+  background: var(--blanco); border-radius: var(--radio);
+  border-top: 4px solid var(--verde);
+}
+.objetivo:nth-child(2) { border-top-color: var(--azul); }
+.objetivo__icono { width: 40px; height: 40px; margin-bottom: 16px; color: var(--verde-boton); }
+.objetivo p { margin: 0; color: var(--texto-suave); font-size: 1.075rem; }
+
+.cierre__interior { text-align: center; }
+.cierre .portada__botones { justify-content: center; margin-top: 24px; }
+
+/* Página actual en el menú */
+.menu__lista a[aria-current="page"] { color: var(--verde-boton); }
+@media (min-width: 1100px) {
+  .menu__lista a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--verde-claro); }
+}
 
 /* ---------- 4.5 Cómo funciona ---------- */
 .pasos {
@@ -882,7 +968,7 @@ a:hover { color: var(--verde-boton-hover); }
 .barra__boton-menu, .menu__lista a                 { --color-hover: var(--hover-sobre-claro); }
 .boton--principal, .boton--borde-claro, .whatsapp-flotante,
 .carrusel__flecha, .pie a                          { --color-hover: var(--hover-sobre-oscuro); }
-.para-quien__lista li                              { --color-hover: var(--hover-sobre-claro); }
+.para-quien__lista li, .empresa, .logo-tarjeta    { --color-hover: var(--hover-sobre-claro); }
 
 /* Elementos que NO son botones pero también reaccionan al mouse
    ("¿Para quién?" y las cifras destacadas). Como no son clicables,
@@ -891,7 +977,7 @@ a:hover { color: var(--verde-boton-hover); }
 /* 5.2 Transición suave (solo movimiento y colores) */
 :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
     .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace,
-    .para-quien__lista li, .cifra, .cifra__numero, .cifra__texto) {
+    .para-quien__lista li, .cifra, .cifra__numero, .cifra__texto, .empresa, .empresa__nombre, .logo-tarjeta) {
   transition:
     scale var(--interaccion-tiempo) ease-out,
     translate var(--interaccion-tiempo) ease-out,
@@ -906,7 +992,7 @@ a:hover { color: var(--verde-boton-hover); }
 @media (hover: hover) {
   :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
       .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace,
-      .para-quien__lista li):hover {
+      .para-quien__lista li, .empresa, .logo-tarjeta):hover {
     scale: var(--interaccion-escala);
     translate: 0 var(--interaccion-subir);
     color: var(--color-hover);
@@ -924,15 +1010,18 @@ a:hover { color: var(--verde-boton-hover); }
   :is(.enlace-flecha, .enlace-accion):hover .icono { transform: translateX(4px); }
   /* Tarjetas que son enlace: cambia de color solo el título */
   .tarjeta-enlace:hover .tarjeta-enlace__titulo { color: var(--hover-sobre-claro); }
+  /* Tarjetas de empresa: el nombre pasa a verde (el resumen sube, ver sección 4.4-B) */
+  .empresa:hover .empresa__nombre { color: var(--hover-sobre-claro); }
 }
 
 /* 5.4 Foco con teclado: el mismo efecto + el contorno de la sección 2 */
 :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
-    .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace):focus-visible {
+    .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace, .empresa):focus-visible {
   scale: var(--interaccion-escala);
   translate: 0 var(--interaccion-subir);
   color: var(--color-hover);
 }
+.empresa:focus-visible .empresa__nombre { color: var(--hover-sobre-claro); }
 :is(.boton--principal, .whatsapp-flotante):focus-visible { background-color: var(--hover-fondo-boton); }
 :is(.boton--borde-claro, .carrusel__flecha):focus-visible { border-color: var(--hover-sobre-oscuro); }
 :is(.enlace-flecha, .enlace-accion):focus-visible .icono { transform: translateX(4px); }
@@ -941,12 +1030,13 @@ a:hover { color: var(--verde-boton-hover); }
 /* El contorno de foco en fondos oscuros va en blanco para que se vea bien */
 .portada :focus-visible,
 .calculadora__resultado :focus-visible,
-.pie :focus-visible { outline-color: var(--blanco); }
+.pie :focus-visible,
+.seccion--oscura .empresa:focus-visible { outline-color: var(--blanco); }
 
 /* 5.5 Al presionar: se "hunde" un instante (va al final para ganarle a hover) */
 :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
     .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace,
-    .para-quien__lista li, .cifra):active {
+    .para-quien__lista li, .cifra, .empresa, .logo-tarjeta):active {
   scale: var(--interaccion-presion);
   translate: 0 0;
   transition-duration: 80ms;   /* más rápido, para que se sienta como un clic */
@@ -968,7 +1058,7 @@ a:hover { color: var(--verde-boton-hover); }
   /* Botones y enlaces: sin agrandar ni mover, solo cambia el color */
   :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
       .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace,
-      .para-quien__lista li, .cifra):is(:hover, :focus-visible, :active) {
+      .para-quien__lista li, .cifra, .empresa, .logo-tarjeta):is(:hover, :focus-visible, :active) {
     scale: none; translate: none;
   }
   :is(.enlace-flecha, .enlace-accion) .icono { transform: none !important; }
