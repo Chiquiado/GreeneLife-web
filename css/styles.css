@@ -375,9 +375,13 @@ a:hover { color: var(--verde-boton-hover); }
   box-shadow: var(--sombra);
 }
 .cifra {
+  position: relative;          /* para quedar encima de sus vecinas al agrandarse */
   display: flex; flex-direction: column; gap: 4px;
   padding: 24px 20px;
+  background: var(--blanco);
+  border-radius: var(--radio);
 }
+.cifra:hover { z-index: 1; }
 /* Líneas divisorias entre cifras (en celular: cuadrícula de 2 × 2) */
 .cifra:nth-child(odd) { border-right: 1px solid var(--borde); }
 .cifra:nth-child(-n+2) { border-bottom: 1px solid var(--borde); }
@@ -470,7 +474,6 @@ a:hover { color: var(--verde-boton-hover); }
   padding: 20px 12px; text-align: center; font-weight: 700;
   background: var(--fondo-suave);
   border: 1px solid transparent; border-radius: var(--radio);
-  transition: border-color .2s, background-color .2s;
 }
 .para-quien__lista li:hover { border-color: var(--verde-logo); background: var(--blanco); }
 .para-quien__lista .icono { width: 32px; height: 32px; color: var(--azul-enlace); }
@@ -864,10 +867,16 @@ a:hover { color: var(--verde-boton-hover); }
 .barra__boton-menu, .menu__lista a                 { --color-hover: var(--hover-sobre-claro); }
 .boton--principal, .boton--borde-claro, .whatsapp-flotante,
 .carrusel__flecha, .pie a                          { --color-hover: var(--hover-sobre-oscuro); }
+.para-quien__lista li                              { --color-hover: var(--hover-sobre-claro); }
+
+/* Elementos que NO son botones pero también reaccionan al mouse
+   ("¿Para quién?" y las cifras destacadas). Como no son clicables,
+   no reciben foco con teclado: solo tienen el efecto de mouse encima. */
 
 /* 5.2 Transición suave (solo movimiento y colores) */
 :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
-    .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace) {
+    .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace,
+    .para-quien__lista li, .cifra, .cifra__numero, .cifra__texto) {
   transition:
     scale var(--interaccion-tiempo) ease-out,
     translate var(--interaccion-tiempo) ease-out,
@@ -881,11 +890,17 @@ a:hover { color: var(--verde-boton-hover); }
    En celulares no existe "pasar el mouse": ahí solo se ve el efecto al tocar. */
 @media (hover: hover) {
   :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
-      .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace):hover {
+      .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace,
+      .para-quien__lista li):hover {
     scale: var(--interaccion-escala);
     translate: 0 var(--interaccion-subir);
     color: var(--color-hover);
   }
+  /* Cifras: se agranda la celda; el número pasa al verde de marca (texto grande:
+     3.16:1, cumple el 3:1 que pide AA) y la descripción gris pasa a verde (5.20:1) */
+  .cifra:hover { scale: var(--interaccion-escala); translate: 0 var(--interaccion-subir); box-shadow: var(--sombra); }
+  .cifra:hover .cifra__numero { color: var(--verde); }
+  .cifra:hover .cifra__texto { color: var(--hover-sobre-claro); }
   /* Los botones verdes oscurecen su fondo para que el texto verde claro se lea */
   :is(.boton--principal, .whatsapp-flotante):hover { background-color: var(--hover-fondo-boton); }
   /* Los botones con borde sobre fondo oscuro pintan también el borde */
@@ -915,7 +930,8 @@ a:hover { color: var(--verde-boton-hover); }
 
 /* 5.5 Al presionar: se "hunde" un instante (va al final para ganarle a hover) */
 :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
-    .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace):active {
+    .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace,
+    .para-quien__lista li, .cifra):active {
   scale: var(--interaccion-presion);
   translate: 0 0;
   transition-duration: 80ms;   /* más rápido, para que se sienta como un clic */
@@ -936,7 +952,8 @@ a:hover { color: var(--verde-boton-hover); }
   html { scroll-behavior: auto; }
   /* Botones y enlaces: sin agrandar ni mover, solo cambia el color */
   :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
-      .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace):is(:hover, :focus-visible, :active) {
+      .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace,
+      .para-quien__lista li, .cifra):is(:hover, :focus-visible, :active) {
     scale: none; translate: none;
   }
   :is(.enlace-flecha, .enlace-accion) .icono { transform: none !important; }
