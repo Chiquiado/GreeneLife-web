@@ -182,7 +182,7 @@ calcularAhorro(); // primer cálculo al cargar la página
    El CSS se encarga de cómo se ve cada lugar y de animar el cambio.
    ===================================================================== */
 const CARRUSEL_INTERVALO = 2800;   // milisegundos entre cada avance automático
-const CARRUSEL_PAUSA_FLECHAS = 6000; // tras usar flechas o deslizar, espera esto antes de seguir solo
+const CARRUSEL_PAUSA_FLECHAS = 6000; // tras deslizar o usar el teclado, espera esto antes de seguir solo
 
 document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
   const tarjetas = Array.from(carrusel.querySelectorAll('.carrusel__tarjeta'));
@@ -248,22 +248,36 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
   function pausar(motivo) { pausas.add(motivo); reiniciarReloj(); }
   function reanudar(motivo) { pausas.delete(motivo); reiniciarReloj(); }
 
-  // Tras usar flechas o deslizar, pausamos un rato y luego sigue solo
+  // Tras deslizar o usar el teclado, pausamos un rato y luego sigue solo
   function pausaPorInteraccion() {
     pausar('flechas');
     clearTimeout(esperaFlechas);
     esperaFlechas = setTimeout(function () { reanudar('flechas'); }, CARRUSEL_PAUSA_FLECHAS);
   }
 
-  // --- Flechas ---
-  carrusel.querySelector('.carrusel__flecha--anterior').addEventListener('click', function () {
-    pausaPorInteraccion();
-    irA(actual - 1, true);
-  });
-  carrusel.querySelector('.carrusel__flecha--siguiente').addEventListener('click', function () {
-    pausaPorInteraccion();
-    irA(actual + 1, true);
-  });
+  // --- Deslizar con DOS DEDOS en el touchpad (mousepad) ---
+  // Al deslizar dos dedos de lado, el navegador manda eventos "wheel" con deltaX
+  // (movimiento horizontal). Vamos sumando ese movimiento y, cuando pasa de
+  // UMBRAL píxeles, avanzamos UNA tarjeta. Luego esperamos a que el gesto termine
+  // (que dejen de llegar eventos) para que un solo deslizamiento no salte varias.
+  const UMBRAL_DESLIZAR = 40;
+  let sumaRueda = 0;
+  let gestoUsado = false;
+  let finGesto = null;
+  escenario.addEventListener('wheel', function (evento) {
+    // Si el movimiento es más vertical que horizontal, es scroll normal de la página
+    if (Math.abs(evento.deltaX) <= Math.abs(evento.deltaY)) return;
+    evento.preventDefault();   // evita que el navegador regrese de página con el gesto
+    clearTimeout(finGesto);
+    finGesto = setTimeout(function () { sumaRueda = 0; gestoUsado = false; }, 200);
+    if (gestoUsado) return;
+    sumaRueda += evento.deltaX;
+    if (Math.abs(sumaRueda) >= UMBRAL_DESLIZAR) {
+      gestoUsado = true;
+      pausaPorInteraccion();
+      irA(actual + (sumaRueda > 0 ? 1 : -1), true);  // dedos a la izquierda = siguiente
+    }
+  }, { passive: false });   // passive: false permite usar preventDefault()
 
   // --- Teclado: flechas izquierda/derecha cuando el foco está dentro del carrusel ---
   carrusel.addEventListener('keydown', function (evento) {
@@ -329,7 +343,6 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
   }
 
   escenario.addEventListener('pointerdown', function (evento) {
-    if (evento.target.closest('button')) return; // las flechas tienen su propio clic
     if (evento.pointerType === 'mouse' && evento.button !== 0) return; // solo botón izquierdo
     inicioX = evento.clientX;
     recorrido = 0;

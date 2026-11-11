@@ -667,24 +667,6 @@ a:hover { color: var(--verde-boton-hover); }
 .carrusel__tarjeta.abierta .empresa__nombre { color: var(--blanco); }
 .empresa__capa :focus-visible { outline-color: var(--blanco); }
 
-/* Flechas circulares de borde delgado */
-.carrusel__flecha {
-  position: absolute; top: 50%; z-index: 10;
-  display: grid; place-items: center;
-  width: 48px; height: 48px; padding: 0;
-  transform: translateY(-50%);
-  background: rgba(18, 48, 31, .45); color: var(--blanco);
-  border: 1.5px solid rgba(255, 255, 255, .75); border-radius: 50%;
-  cursor: pointer;
-}
-.carrusel__flecha .icono { width: 22px; height: 22px; }
-.carrusel__flecha--anterior { left: 12px; }
-.carrusel__flecha--siguiente { right: 12px; }
-@media (min-width: 768px) {
-  .carrusel__flecha--anterior { left: 24px; }
-  .carrusel__flecha--siguiente { right: 24px; }
-}
-
 /* Arrastrar con el mouse: la "manita" indica que se puede agarrar */
 .carrusel--listo .carrusel__escenario { cursor: grab; }
 .carrusel__escenario.arrastrando { cursor: grabbing; }
@@ -695,7 +677,6 @@ a:hover { color: var(--verde-boton-hover); }
   position: static; display: flex; gap: 16px; overflow-x: auto; padding: 16px;
 }
 .carrusel:not(.carrusel--listo) .carrusel__tarjeta { position: static; flex: 0 0 var(--tarjeta-ancho); transform: none; opacity: 1; }
-.carrusel:not(.carrusel--listo) .carrusel__flecha { display: none; }
 
 /* ---------- 4.4-C Certificaciones y cuadrículas de logos ---------- */
 .certificaciones { display: grid; gap: 40px; }
@@ -1009,7 +990,7 @@ a:hover { color: var(--verde-boton-hover); }
 
    Truco: usamos las propiedades "scale" y "translate" (no "transform").
    Así no chocan con elementos que ya usan transform para posicionarse,
-   como las flechas del carrusel.
+   como las tarjetas del carrusel.
 
    ¿Quieres que otro elemento tenga el efecto? Agrégale la clase
    "enlace-accion" (o la de su tipo) y listo.
@@ -1019,7 +1000,7 @@ a:hover { color: var(--verde-boton-hover); }
 .boton--claro, .boton--borde, .enlace-flecha, .enlace-accion,
 .barra__boton-menu, .menu__lista a                 { --color-hover: var(--hover-sobre-claro); }
 .boton--principal, .boton--borde-claro, .whatsapp-flotante,
-.carrusel__flecha, .pie a                          { --color-hover: var(--hover-sobre-oscuro); }
+.pie a                          { --color-hover: var(--hover-sobre-oscuro); }
 .para-quien__lista li, .logo-tarjeta             { --color-hover: var(--hover-sobre-claro); }
 
 /* Elementos que NO son botones pero también reaccionan al mouse
@@ -1028,7 +1009,7 @@ a:hover { color: var(--verde-boton-hover); }
 
 /* 5.2 Transición suave (solo movimiento y colores) */
 :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
-    .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace,
+    .whatsapp-flotante, .pie a, .tarjeta-enlace,
     .para-quien__lista li, .cifra, .cifra__numero, .cifra__texto, .logo-tarjeta) {
   transition:
     scale var(--interaccion-tiempo) ease-out,
@@ -1043,7 +1024,7 @@ a:hover { color: var(--verde-boton-hover); }
    En celulares no existe "pasar el mouse": ahí solo se ve el efecto al tocar. */
 @media (hover: hover) {
   :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
-      .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace,
+      .whatsapp-flotante, .pie a, .tarjeta-enlace,
       .para-quien__lista li, .logo-tarjeta):hover {
     scale: var(--interaccion-escala);
     translate: 0 var(--interaccion-subir);
@@ -1057,7 +1038,7 @@ a:hover { color: var(--verde-boton-hover); }
   /* Los botones verdes oscurecen su fondo para que el texto verde claro se lea */
   :is(.boton--principal, .whatsapp-flotante):hover { background-color: var(--hover-fondo-boton); }
   /* Los botones con borde sobre fondo oscuro pintan también el borde */
-  :is(.boton--borde-claro, .carrusel__flecha):hover { border-color: var(--hover-sobre-oscuro); }
+  .boton--borde-claro:hover { border-color: var(--hover-sobre-oscuro); }
   /* La flecha de "Conocer más →" se adelanta 4 px */
   :is(.enlace-flecha, .enlace-accion):hover .icono { transform: translateX(4px); }
   /* Tarjetas que son enlace: cambia de color solo el título */
@@ -1066,13 +1047,13 @@ a:hover { color: var(--verde-boton-hover); }
 
 /* 5.4 Foco con teclado: el mismo efecto + el contorno de la sección 2 */
 :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
-    .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace):focus-visible {
+    .whatsapp-flotante, .pie a, .tarjeta-enlace):focus-visible {
   scale: var(--interaccion-escala);
   translate: 0 var(--interaccion-subir);
   color: var(--color-hover);
 }
 :is(.boton--principal, .whatsapp-flotante):focus-visible { background-color: var(--hover-fondo-boton); }
-:is(.boton--borde-claro, .carrusel__flecha):focus-visible { border-color: var(--hover-sobre-oscuro); }
+.boton--borde-claro:focus-visible { border-color: var(--hover-sobre-oscuro); }
 :is(.enlace-flecha, .enlace-accion):focus-visible .icono { transform: translateX(4px); }
 .tarjeta-enlace:focus-visible .tarjeta-enlace__titulo { color: var(--hover-sobre-claro); }
 
@@ -1083,7 +1064,7 @@ a:hover { color: var(--verde-boton-hover); }
 
 /* 5.5 Al presionar: se "hunde" un instante (va al final para ganarle a hover) */
 :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
-    .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace,
+    .whatsapp-flotante, .pie a, .tarjeta-enlace,
     .para-quien__lista li, .cifra, .logo-tarjeta):active {
   scale: var(--interaccion-presion);
   translate: 0 0;
@@ -1105,7 +1086,7 @@ a:hover { color: var(--verde-boton-hover); }
   html { scroll-behavior: auto; }
   /* Botones y enlaces: sin agrandar ni mover, solo cambia el color */
   :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
-      .carrusel__flecha, .whatsapp-flotante, .pie a, .tarjeta-enlace,
+      .whatsapp-flotante, .pie a, .tarjeta-enlace,
       .para-quien__lista li, .cifra, .logo-tarjeta):is(:hover, :focus-visible, :active) {
     scale: none; translate: none;
   }
