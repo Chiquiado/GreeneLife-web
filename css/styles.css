@@ -602,14 +602,21 @@ a:hover { color: var(--verde-boton-hover); }
 }
 
 /* Sombra más marcada SOLO en la central. En lugar de animar box-shadow (lento),
-   ponemos la sombra en una capa ::after y animamos su opacidad. */
+   ponemos la sombra en una capa ::after y cambiamos su opacidad con --sombra
+   (main.js la va subiendo conforme la tarjeta se acerca al centro). */
 .carrusel__tarjeta::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit;
   box-shadow: 0 26px 50px rgba(0, 0, 0, .45);
-  opacity: 0; pointer-events: none;
-  transition: opacity var(--duracion) ease-in-out;
+  opacity: var(--sombra, 0); pointer-events: none;
 }
-.carrusel__tarjeta[data-pos="0"]::after { opacity: 1; }
+
+/* MODO CONTINUO (con JavaScript): main.js calcula en cada cuadro --n, --y, --s,
+   --r y --o de cada tarjeta, interpolando los "lugares" de arriba (data-pos).
+   Por eso aquí NO hay transiciones: el movimiento lo hace JavaScript. */
+.carrusel--listo .carrusel__tarjeta { transition: none; will-change: transform, opacity; }
+/* Mientras el carrusel se mueve, ninguna tarjeta muestra la capa verde */
+.carrusel--moviendo .empresa__capa { opacity: 0 !important; visibility: hidden !important; transition: none !important; }
+.carrusel--moviendo .empresa__nombre { color: var(--texto) !important; transition: none !important; }
 
 /* Tarjeta de empresa: logo + nombre + una CAPA VERDE que la cubre completa.
    La capa (.empresa__capa) trae el resumen y el botón "Ver más".
@@ -1099,6 +1106,5 @@ a:hover { color: var(--verde-boton-hover); }
     scale: none; translate: none;
   }
   :is(.enlace-flecha, .enlace-accion) .icono { transform: none !important; }
-  /* El carrusel cambia casi al instante (80 ms) en lugar de deslizarse */
-  .carrusel__tarjeta, .carrusel__tarjeta::after { transition: transform 80ms linear, opacity 80ms linear !important; }
+  /* El carrusel: main.js no gira solo y se acomoda casi al instante (80 ms) */
 }

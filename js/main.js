@@ -175,205 +175,326 @@ calcularAhorro(); // primer cálculo al cargar la página
 
 
 /* =====================================================================
-   CARRUSEL DE MARCAS (abanico)
-   La idea: guardamos qué tarjeta está al centro (variable "actual") y a
-   cada tarjeta le escribimos data-pos con su distancia al centro:
-     0 = centro, -1/1 = laterales, -2/2 = extremos, -3/3 = escondidas.
-   El CSS se encarga de cómo se ve cada lugar y de animar el cambio.
+   CARRUSEL DE EMPRESAS (anillo 3D que se desplaza libremente)
+   La idea: guardamos la posición del carrusel en "pos", un número con
+   decimales medido en TARJETAS (pos = 2.5 → a medio camino entre la 3.ª y la 4.ª).
+   En cada cuadro calculamos, para cada tarjeta, su distancia al centro (d) y
+   con ella su lugar en el anillo. Los "lugares" (0, ±1, ±2, ±3) están en el CSS
+   (reglas data-pos); aquí los leemos e INTERPOLAMOS para que, a medio camino,
+   la tarjeta quede justo entre dos lugares. Así se ve igual que antes, pero
+   puede detenerse en cualquier punto y seguir al dedo o al touchpad.
    ===================================================================== */
-const CARRUSEL_INTERVALO = 2800;   // milisegundos entre cada avance automático
-const CARRUSEL_PAUSA_INTERACCION = 6000; // tras deslizar o usar el teclado, espera esto antes de seguir solo
+
+// ---- Constantes fáciles de ajustar ----
+const PIXELES_POR_TARJETA = 220;   // px de touchpad o de arrastre para pasar UNA tarjeta (más grande = más lento)
+const PAUSA_SNAP_MS = 120;         // ms sin eventos del touchpad para considerar que soltaste los dedos
+const DURACION_SNAP_MS = 300;      // ms que tarda en acomodarse en la tarjeta más cercana
+const DURACION_GIRO_AUTO_MS = 600; // ms de cada avance automático
+const DURACION_REDUCIDA_MS = 80;   // con "reducir movimiento": se acomoda casi al instante
+const FRICCION = 0.94;             // inercia tras arrastrar: cuánto conserva la velocidad en cada cuadro (más alto = desliza más)
+const VELOCIDAD_MINIMA = 0.0006;   // tarjetas por ms: por debajo de esto la inercia se detiene
+const VELOCIDAD_MAXIMA = 0.02;     // tarjetas por ms: límite para que un arrastre muy rápido no salga disparado
+const CARRUSEL_INTERVALO = 2800;   // ms entre cada avance automático
+const CARRUSEL_PAUSA_INTERACCION = 6000; // tras arrastrar, tocar o usar el teclado, espera esto antes de seguir solo
+const PAUSA_TRAS_RUEDA = 2500;     // tras usar el touchpad, espera esto antes de seguir solo
 
 document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
   const tarjetas = Array.from(carrusel.querySelectorAll('.carrusel__tarjeta'));
   const total = tarjetas.length;
   const escenario = carrusel.querySelector('.carrusel__escenario');
+  const pista = carrusel.querySelector('.carrusel__pista');
   const anuncio = carrusel.querySelector('[data-carrusel-anuncio]');
   const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const sinMouse = window.matchMedia('(hover: none)');
+  const escritorio = window.matchMedia('(min-width: 768px)');
 
-  let actual = 0;            // índice de la tarjeta del centro
-  let temporizador = null;   // el "reloj" del avance automático
-  let esperaInteraccion = null;
-  // Motivos por los que el carrusel está en pausa. Mientras haya al menos uno, no avanza.
-  // Usamos un Set (una lista sin repetidos): 'mouse', 'foco', 'pestana', 'interaccion', 'arrastre', 'rueda', 'toque'
-  const pausas = new Set();
+  // ---- Estado ----
+  let pos = 0;               // posición continua (en tarjetas)
+  let animacion = null;      // { desde, hasta, inicio, duracion, curva } mientras hay una animación
+  let velocidad = 0;         // tarjetas por ms (inercia después de arrastrar)
+  let arrastre = null;       // datos del arrastre con mouse o dedo en curso
+  let seDeslizo = false;     // el último arrastre se movió más de 5 px (no cuenta como clic)
+  let esperaSnap = null;     // temporizador: "ya soltaste el touchpad, acomódate"
+  let rafId = null;          // número del cuadro pedido a requestAnimationFrame (null = bucle detenido)
+  let ultimoCuadro = 0;
+  let lugares = [];          // valores CSS de los lugares -3 … 3
+  let centroAnunciado = 0;   // última tarjeta anunciada al lector de pantalla
+  let anunciarAlAsentar = false;
+  let abrirAlAsentar = null; // en celular: tarjeta cuya capa se abre cuando llegue al centro
+  let focoEnVerMas = false;  // el foco estaba en "Ver más" cuando empezó a moverse
 
-  function nombreDe(i) {
-    return tarjetas[i].querySelector('.empresa__nombre').textContent.trim();
-  }
+  // Curvas de animación (p va de 0 a 1)
+  function curvaSalida(p) { return 1 - Math.pow(1 - p, 3); }                         // rápida al inicio, suave al final
+  function curvaSuave(p) { return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; } // suave al inicio y al final
 
+  // Residuo que siempre es positivo: modulo(-1, 7) = 6
+  function modulo(a, n) { return ((a % n) + n) % n; }
   // Distancia de la tarjeta i al centro, dando la vuelta (por eso es infinito).
-  // Ejemplo con 8 tarjetas y actual = 0: la tarjeta 7 queda en -1 (a la izquierda).
-  function posicion(i) {
-    let distancia = (i - actual) % total;
-    if (distancia < 0) distancia += total;          // ahora va de 0 a total-1
-    if (distancia > total / 2) distancia -= total;  // la mitad de atrás pasa a negativo
-    return Math.max(-3, Math.min(3, distancia));    // más allá de 3 = escondida
+  // Queda entre -total/2 y total/2. Ejemplo con 7 tarjetas y pos = 0: la tarjeta 6 está en -1.
+  function distancia(i) { return modulo(i - pos + total / 2, total) - total / 2; }
+  // Índice de la tarjeta más cercana al centro
+  function indiceCentro() { return modulo(Math.round(pos), total); }
+  function duracionSnap() { return reducirMovimiento.matches ? DURACION_REDUCIDA_MS : DURACION_SNAP_MS; }
+  function nombreDe(i) { return tarjetas[i].querySelector('.empresa__nombre').textContent.trim(); }
+
+  // ---- Leer del CSS los lugares -3 … 3 ----
+  // Usamos una tarjeta "sonda" invisible: le ponemos cada data-pos y leemos sus variables.
+  // Se vuelve a leer al cruzar los 768 px, porque en escritorio los lugares cambian.
+  function leerLugares() {
+    const sonda = document.createElement('li');
+    sonda.className = 'carrusel__tarjeta';
+    sonda.setAttribute('aria-hidden', 'true');
+    sonda.style.visibility = 'hidden';
+    pista.appendChild(sonda);
+    lugares = [];
+    for (let p = -3; p <= 3; p++) {
+      sonda.dataset.pos = p;
+      const e = getComputedStyle(sonda);
+      lugares.push({
+        y: parseFloat(e.getPropertyValue('--y')) || 0,   // px
+        s: parseFloat(e.getPropertyValue('--s')) || 1,   // escala
+        r: parseFloat(e.getPropertyValue('--r')) || 0,   // grados
+        o: parseFloat(e.getPropertyValue('--o')) || 0    // opacidad
+      });
+    }
+    sonda.remove();
   }
 
-  // Pinta el estado actual: el lugar de cada tarjeta
-  function mostrar() {
+  // Valores a una distancia d con decimales: mezcla los dos lugares vecinos.
+  // Ejemplo: d = 0.25 → 75 % del lugar 0 y 25 % del lugar 1.
+  function valoresEn(d) {
+    const signo = d < 0 ? -1 : 1;
+    const a = Math.min(3, Math.abs(d));
+    const k = Math.floor(a);
+    const f = a - k;
+    const uno = lugares[3 + signo * k];
+    const otro = lugares[3 + signo * Math.min(3, k + 1)];
+    function mezcla(x, y) { return x + (y - x) * f; }
+    return { y: mezcla(uno.y, otro.y), s: mezcla(uno.s, otro.s), r: mezcla(uno.r, otro.r), o: mezcla(uno.o, otro.o) };
+  }
+
+  // ---- Dibujar: pone a cada tarjeta en su lugar según "pos" ----
+  // Escribimos las mismas variables que usa el transform del CSS (--n, --y, --s, --r, --o):
+  // la fórmula del anillo no cambia, solo los números.
+  function dibujar() {
     tarjetas.forEach(function (tarjeta, i) {
-      const pos = posicion(i);
-      tarjeta.dataset.pos = pos;
-      // El lector de pantalla solo "ve" la tarjeta del centro
-      if (pos === 0) tarjeta.removeAttribute('aria-hidden');
-      else tarjeta.setAttribute('aria-hidden', 'true');
-      // Con Tab solo se llega al botón "Ver más" de la tarjeta del centro
-      const boton = tarjeta.querySelector('.empresa__ver-mas');
-      if (boton) boton.tabIndex = pos === 0 ? 0 : -1;
+      const d = distancia(i);
+      const ad = Math.abs(d);
+      const estilo = tarjeta.style;
+      if (ad > 3) {               // detrás del anillo: escondida y sin recibir clics
+        estilo.setProperty('--o', '0');
+        estilo.visibility = 'hidden';
+        estilo.pointerEvents = 'none';
+        return;
+      }
+      const v = valoresEn(d);
+      estilo.setProperty('--n', d.toFixed(4));
+      estilo.setProperty('--y', v.y.toFixed(2) + 'px');
+      estilo.setProperty('--s', v.s.toFixed(4));
+      estilo.setProperty('--r', v.r.toFixed(3) + 'deg');
+      estilo.setProperty('--o', v.o.toFixed(3));
+      estilo.setProperty('--sombra', Math.max(0, 1 - ad).toFixed(3));  // sombra solo cerca del centro
+      estilo.zIndex = String(100 - Math.round(ad * 10));               // la más cercana al centro, encima
+      estilo.visibility = '';
+      estilo.pointerEvents = v.o < 0.05 ? 'none' : '';                  // las transparentes no reciben clics
     });
   }
 
-  // Mueve el carrusel a la tarjeta "indice". anunciar = avisar al lector de pantalla.
-  function irA(indice, anunciar) {
-    // ¿El foco estaba en un botón "Ver más"? Lo pasamos al de la nueva tarjeta del centro
-    const teniaFoco = document.activeElement && document.activeElement.classList.contains('empresa__ver-mas');
-    actual = ((indice % total) + total) % total; // da la vuelta: -1 → 7, 8 → 0
-    cerrarCapas();   // al girar, se cierra la capa verde abierta con el dedo
-    quitarCapaMouse(true);      // la capa del mouse desaparece al instante...
-    capaAlTerminarGiro();       // ...y vuelve cuando termina el giro, en la tarjeta bajo el cursor
-    mostrar();
-    if (teniaFoco) tarjetas[actual].querySelector('.empresa__ver-mas').focus({ preventScroll: true });
-    if (anunciar) anuncio.textContent = nombreDe(actual) + ', ' + (actual + 1) + ' de ' + total;
-    reiniciarReloj();
+  // ---- Bucle de animación: solo corre mientras algo se mueve ----
+  function pedirCuadro() { if (rafId === null) rafId = requestAnimationFrame(cuadro); }
+
+  function cuadro(t) {
+    rafId = null;
+    const dt = ultimoCuadro ? Math.min(64, t - ultimoCuadro) : 16;  // ms desde el cuadro anterior
+    ultimoCuadro = t;
+    let sigue = false;
+
+    if (animacion) {
+      const p = Math.max(0, Math.min(1, (t - animacion.inicio) / animacion.duracion));
+      pos = animacion.desde + (animacion.hasta - animacion.desde) * animacion.curva(p);
+      if (p >= 1) { pos = animacion.hasta; animacion = null; } else sigue = true;
+    } else if (velocidad !== 0) {
+      // Inercia: avanza según la velocidad y la va frenando con la fricción
+      pos += velocidad * dt;
+      velocidad *= Math.pow(FRICCION, dt / 16.67);
+      if (Math.abs(velocidad) < VELOCIDAD_MINIMA) { velocidad = 0; acomodar(); }
+      sigue = true;
+    }
+
+    dibujar();
+    if (sigue || animacion) pedirCuadro();
+    else { ultimoCuadro = 0; revisarSiSeAsento(); }
   }
 
-  // Arranca (o detiene) el avance automático según las pausas activas
+  // Anima pos hasta "destino" (un número de tarjeta)
+  function animarA(destino, duracion, curva) {
+    velocidad = 0;
+    clearTimeout(esperaSnap); esperaSnap = null;
+    empezarMovimiento();
+    animacion = { desde: pos, hasta: destino, inicio: performance.now(), duracion: duracion, curva: curva || curvaSalida };
+    pedirCuadro();
+  }
+
+  // Snap: se acomoda en la tarjeta más cercana al centro
+  function acomodar() {
+    const destino = Math.round(pos);
+    if (Math.abs(destino - pos) < 0.001) { pos = destino; pedirCuadro(); return; }
+    animarA(destino, duracionSnap(), curvaSalida);
+  }
+
+  // ---- Movimiento y asentado ----
+  function empezarMovimiento() {
+    if (!carrusel.classList.contains('carrusel--moviendo')) {
+      const activo = document.activeElement;
+      focoEnVerMas = !!(activo && carrusel.contains(activo) && activo.classList.contains('empresa__ver-mas'));
+      carrusel.classList.add('carrusel--moviendo');   // CSS: ninguna capa verde mientras se mueve
+    }
+    quitarCapaMouse();
+    if (tarjetas.some(function (t) { return t.classList.contains('abierta'); })) cerrarCapas();
+  }
+
+  function quieto() {
+    return !animacion && velocidad === 0 && esperaSnap === null &&
+      !(arrastre && seDeslizo) && Math.abs(pos - Math.round(pos)) < 0.02;
+  }
+
+  // Si ya no hay gesto, inercia ni animación: se acomoda (si quedó a medias) o se asienta
+  function revisarSiSeAsento() {
+    if (arrastre || esperaSnap !== null || animacion || velocidad !== 0) return;
+    if (Math.abs(pos - Math.round(pos)) > 0.001) { acomodar(); return; }
+    pos = modulo(Math.round(pos), total);   // dejamos pos entre 0 y total-1 (se ve igual)
+    dibujar();
+    asentar();
+  }
+
+  // El carrusel quedó quieto con una tarjeta al centro
+  function asentar() {
+    const centro = indiceCentro();
+    carrusel.classList.remove('carrusel--moviendo');
+    tarjetas.forEach(function (tarjeta, i) {
+      const d = Math.round(distancia(i));
+      tarjeta.dataset.pos = Math.max(-3, Math.min(3, d));
+      // El lector de pantalla y la tecla Tab solo "ven" la tarjeta del centro
+      if (i === centro) tarjeta.removeAttribute('aria-hidden');
+      else tarjeta.setAttribute('aria-hidden', 'true');
+      const boton = tarjeta.querySelector('.empresa__ver-mas');
+      if (boton) boton.tabIndex = i === centro ? 0 : -1;
+    });
+    if (focoEnVerMas) {
+      tarjetas[centro].querySelector('.empresa__ver-mas').focus({ preventScroll: true });
+      focoEnVerMas = false;
+    }
+    // Anuncio para lector de pantalla: solo al asentarse y si cambió de tarjeta
+    if (anunciarAlAsentar && centro !== centroAnunciado) {
+      anuncio.textContent = nombreDe(centro) + ', ' + (centro + 1) + ' de ' + total;
+    }
+    anunciarAlAsentar = false;
+    centroAnunciado = centro;
+    if (abrirAlAsentar) {
+      if (abrirAlAsentar === tarjetas[centro]) abrirCapa(abrirAlAsentar);
+      abrirAlAsentar = null;
+    }
+    actualizarCapaBajoCursor();
+  }
+
+  // ---- Giro automático y pausas ----
+  let temporizador = null;
+  let esperaInteraccion = null;
+  // Motivos de pausa. Mientras haya al menos uno, no gira solo.
+  // 'mouse', 'foco', 'pestana', 'interaccion', 'arrastre', 'toque'
+  const pausas = new Set();
+
   function reiniciarReloj() {
     clearInterval(temporizador);
     temporizador = null;
     if (pausas.size === 0 && !reducirMovimiento.matches) {
-      temporizador = setInterval(function () { irA(actual + 1, false); }, CARRUSEL_INTERVALO);
+      temporizador = setInterval(function () {
+        if (!quieto() || arrastre) return;   // si algo se está moviendo, este turno se salta
+        animarA(Math.round(pos) + 1, DURACION_GIRO_AUTO_MS, curvaSuave);
+      }, CARRUSEL_INTERVALO);
     }
   }
   function pausar(motivo) { pausas.add(motivo); reiniciarReloj(); }
   function reanudar(motivo) { pausas.delete(motivo); reiniciarReloj(); }
-
-  // Tras deslizar o usar el teclado, pausamos un rato y luego sigue solo
-  function pausaPorInteraccion() {
-    pausar('interaccion');
+  // Tras una interacción, pausamos un rato y luego sigue solo
+  function pausaPorInteraccion(ms) {
+    if (!pausas.has('interaccion')) pausar('interaccion');
     clearTimeout(esperaInteraccion);
-    esperaInteraccion = setTimeout(function () { reanudar('interaccion'); }, CARRUSEL_PAUSA_INTERACCION);
+    esperaInteraccion = setTimeout(function () { reanudar('interaccion'); }, ms || CARRUSEL_PAUSA_INTERACCION);
   }
 
-  // --- Deslizar con DOS DEDOS en el touchpad (mousepad) o con Shift + rueda ---
-  // Al deslizar dos dedos de lado, el navegador manda eventos "wheel" con deltaX
-  // (movimiento horizontal). Vamos sumando ese movimiento y, cuando pasa de
-  // UMBRAL_DESLIZAR píxeles, avanzamos UNA tarjeta.
-  // Inercia: el touchpad sigue mandando eventos un rato después de soltar los dedos.
-  // Para que un solo gesto no salte varias tarjetas, tras cada paso ignoramos los
-  // eventos hasta que pasen BLOQUEO_RUEDA ms Y el gesto se detenga (FIN_GESTO ms sin eventos).
-  const UMBRAL_DESLIZAR = 50;       // píxeles acumulados para avanzar una tarjeta
-  const BLOQUEO_RUEDA = 400;        // ms mínimos entre un paso y el siguiente
-  const FIN_GESTO = 200;            // ms sin eventos = el gesto (y su inercia) terminó
-  const PAUSA_RUEDA = 2500;         // ms sin gestos antes de que siga girando solo
-  let sumaRueda = 0;
-  let gestoUsado = false;           // ¿este gesto ya movió una tarjeta?
-  let bloqueoHasta = 0;
-  let finGesto = null;
-  let finPausaRueda = null;
+  // ---- Touchpad (dos dedos) o Shift + rueda ----
+  // El carrusel sigue a los dedos: cada evento suma deltaX / PIXELES_POR_TARJETA a pos.
+  // No hay bloqueos: TODOS los eventos mueven el carrusel. Cuando dejan de llegar
+  // eventos durante PAUSA_SNAP_MS, se acomoda en la tarjeta más cercana.
   escenario.addEventListener('wheel', function (evento) {
-    // Shift + rueda del mouse: el movimiento vertical cuenta como horizontal
-    // (algunos navegadores ya lo convierten a deltaX; si no, lo hacemos aquí)
     let dx = evento.deltaX;
     const dy = evento.deltaY;
-    if (evento.shiftKey && dx === 0) dx = dy;
-    else if (Math.abs(dx) <= Math.abs(dy)) return;  // más vertical: scroll normal de la página
-    // deltaMode 1 = el navegador mide en "líneas" (rueda en Firefox): ~16 px por línea
-    if (evento.deltaMode === 1) dx *= 16;
+    if (evento.shiftKey && dx === 0) dx = dy;               // Shift + rueda: lo vertical cuenta como horizontal
+    else if (Math.abs(dx) <= Math.abs(dy)) return;          // más vertical: scroll normal de la página
+    if (evento.deltaMode === 1) dx *= 16;                   // el navegador mide en "líneas": ~16 px cada una
+    else if (evento.deltaMode === 2) dx *= escenario.clientWidth; // mide en "páginas"
 
-    evento.preventDefault();   // el carrusel se queda con el gesto (no hace "atrás" en el navegador)
+    evento.preventDefault();      // el gesto es del carrusel (no hace "atrás" en el navegador)
+    if (arrastre && seDeslizo) return;   // si a la vez arrastras con el mouse, manda el arrastre
 
-    // Mientras haya gesto, no gira solo; 2.5 s después del último evento, sigue
-    pausar('rueda');
-    clearTimeout(finPausaRueda);
-    finPausaRueda = setTimeout(function () { reanudar('rueda'); }, PAUSA_RUEDA);
+    animacion = null;             // si se estaba acomodando, retoma el control de inmediato
+    velocidad = 0;
+    empezarMovimiento();
+    pos += dx / PIXELES_POR_TARJETA;   // dedos a la izquierda (deltaX positivo) = avanzar
+    anunciarAlAsentar = true;
+    pausaPorInteraccion(PAUSA_TRAS_RUEDA);
+    pedirCuadro();
 
-    // Cuando dejan de llegar eventos, el gesto terminó: se puede volver a mover
-    clearTimeout(finGesto);
-    finGesto = setTimeout(function () { sumaRueda = 0; gestoUsado = false; }, FIN_GESTO);
-
-    if (gestoUsado || Date.now() < bloqueoHasta) return;  // inercia del paso anterior
-    sumaRueda += dx;
-    if (Math.abs(sumaRueda) >= UMBRAL_DESLIZAR) {
-      gestoUsado = true;
-      bloqueoHasta = Date.now() + BLOQUEO_RUEDA;
-      irA(actual + (sumaRueda > 0 ? 1 : -1), true);  // dedos a la izquierda = siguiente
-      sumaRueda = 0;
-    }
+    clearTimeout(esperaSnap);
+    esperaSnap = setTimeout(function () { esperaSnap = null; acomodar(); }, PAUSA_SNAP_MS);
   }, { passive: false });   // passive: false permite usar preventDefault()
 
-  // --- Teclado: flechas izquierda/derecha cuando el foco está dentro del carrusel ---
+  // ---- Teclado: ← y → mueven exactamente una tarjeta ----
   carrusel.addEventListener('keydown', function (evento) {
-    if (evento.key === 'ArrowLeft') { evento.preventDefault(); irA(actual - 1, true); }
-    if (evento.key === 'ArrowRight') { evento.preventDefault(); irA(actual + 1, true); }
+    if (evento.key !== 'ArrowLeft' && evento.key !== 'ArrowRight') return;
+    evento.preventDefault();
+    // Si ya va en camino a una tarjeta, la siguiente se cuenta desde ahí
+    const base = animacion ? animacion.hasta : Math.round(pos);
+    anunciarAlAsentar = true;
+    pausaPorInteraccion();
+    animarA(base + (evento.key === 'ArrowRight' ? 1 : -1), duracionSnap(), curvaSalida);
   });
 
-  // --- Capa verde al TOCAR (celular) ---
-  // En pantallas táctiles no existe "pasar el mouse", así que la capa se abre
-  // al tocar la tarjeta: le ponemos la clase "abierta" y el CSS la muestra.
-  const sinMouse = window.matchMedia('(hover: none)');
+  // ---- Capa verde al TOCAR (celular) ----
+  // En pantallas táctiles no hay "pasar el mouse": la capa se abre al tocar la tarjeta
+  // (clase "abierta") y mientras está abierta el carrusel no gira solo.
   function cerrarCapas() {
     tarjetas.forEach(function (t) { t.classList.remove('abierta'); });
     reanudar('toque');
   }
   function abrirCapa(tarjeta) {
-    cerrarCapas();
+    tarjetas.forEach(function (t) { t.classList.remove('abierta'); });
     tarjeta.classList.add('abierta');
-    pausar('toque');   // mientras la capa está abierta, el carrusel no gira solo
+    pausar('toque');
   }
   // Tocar fuera del carrusel cierra la capa
   document.addEventListener('click', function (evento) {
     if (!carrusel.contains(evento.target)) cerrarCapas();
   });
 
-  // --- Capa verde con MOUSE (sin :hover) ---
-  // Problema: si el carrusel gira y el mouse se queda quieto, el navegador no
-  // recalcula :hover, y la capa se quedaba pegada en la tarjeta que ya se fue.
-  // Solución: guardamos dónde está el mouse y, después de cada giro, preguntamos
-  // qué tarjeta quedó debajo (elementFromPoint). Solo la tarjeta del CENTRO
-  // muestra la capa; las laterales nunca (al hacerles clic vienen al centro).
-  let ultimoMouse = null;    // { x, y } del último movimiento del mouse sobre el carrusel
-  let esperaCapa = null;
+  // ---- Capa verde con MOUSE (sin :hover) ----
+  // :hover no se recalcula si el carrusel se mueve y el mouse se queda quieto.
+  // Por eso guardamos dónde está el mouse y, cuando el carrusel se asienta,
+  // preguntamos qué tarjeta quedó debajo (elementFromPoint). Solo la del centro
+  // muestra la capa, y solo si el carrusel está quieto.
+  let ultimoMouse = null;   // { x, y } del último movimiento del mouse sobre el carrusel
 
-  // instantaneo = true: sin el desvanecido de 0.3 s (se usa al girar, para que la
-  // capa no se vea "viajando" en la tarjeta que se va a un lado)
-  function quitarCapaMouse(instantaneo) {
-    tarjetas.forEach(function (t) {
-      if (!t.classList.contains('capa-activa')) return;
-      const capa = t.querySelector('.empresa__capa');
-      const nombre = t.querySelector('.empresa__nombre');
-      if (instantaneo) { capa.style.transition = 'none'; nombre.style.transition = 'none'; }
-      t.classList.remove('capa-activa');
-      if (instantaneo) {
-        void capa.offsetWidth;   // obliga al navegador a aplicar el cambio YA, sin animación
-        capa.style.transition = ''; nombre.style.transition = '';
-      }
-    });
+  function quitarCapaMouse() {
+    tarjetas.forEach(function (t) { t.classList.remove('capa-activa'); });
   }
-
   function actualizarCapaBajoCursor() {
     quitarCapaMouse();
-    if (!ultimoMouse || (inicioX !== null && seDeslizo)) return;   // sin mouse encima, o arrastrando
+    if (!ultimoMouse || !quieto()) return;
     const debajo = document.elementFromPoint(ultimoMouse.x, ultimoMouse.y);
     const tarjeta = debajo && debajo.closest('.carrusel__tarjeta');
-    if (tarjeta && carrusel.contains(tarjeta) && tarjeta.dataset.pos === '0') {
-      tarjeta.classList.add('capa-activa');
-    }
+    if (tarjeta && tarjeta === tarjetas[indiceCentro()]) tarjeta.classList.add('capa-activa');
   }
-
-  // Espera a que termine la animación del giro y vuelve a revisar.
-  // Así la capa no parpadea sobre tarjetas que todavía se están moviendo.
-  function capaAlTerminarGiro() {
-    clearTimeout(esperaCapa);
-    const duracion = reducirMovimiento.matches
-      ? 80                                                       // movimiento reducido: giro casi instantáneo
-      : parseFloat(getComputedStyle(carrusel).getPropertyValue('--duracion')) || 600;
-    esperaCapa = setTimeout(actualizarCapaBajoCursor, duracion + 20);
-  }
-
-  // Solo mouse o lápiz: en pantallas táctiles la capa se abre al tocar (clase "abierta")
   escenario.addEventListener('pointermove', function (evento) {
     if (evento.pointerType !== 'mouse' && evento.pointerType !== 'pen') return;
     ultimoMouse = { x: evento.clientX, y: evento.clientY };
@@ -381,26 +502,25 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
   });
   escenario.addEventListener('pointerleave', function () {
     ultimoMouse = null;
-    clearTimeout(esperaCapa);
     quitarCapaMouse();
   });
-  // Al hacer scroll con la rueda, la página se mueve bajo el mouse quieto: revisamos otra vez
+  // Al hacer scroll de la página, el contenido se mueve bajo el mouse quieto: revisamos otra vez
   window.addEventListener('scroll', function () {
     if (ultimoMouse) actualizarCapaBajoCursor();
   }, { passive: true });
 
-  // --- Clic o toque en una tarjeta ---
-  let seDeslizo = false;
+  // ---- Clic o toque en una tarjeta ----
   tarjetas.forEach(function (tarjeta, i) {
     tarjeta.addEventListener('click', function (evento) {
-      if (seDeslizo) { evento.preventDefault(); return; } // fue un arrastre, no un clic
+      if (seDeslizo) { evento.preventDefault(); return; }   // fue un arrastre, no un clic
       const enBoton = evento.target.closest('.empresa__ver-mas');
-      if (i !== actual) {
-        // Las laterales no muestran capa: el clic (o toque) primero la trae al centro
+      if (i !== indiceCentro()) {
+        // Tarjeta lateral: primero viaja al centro (por el camino más corto)
         evento.preventDefault();
+        anunciarAlAsentar = true;
         pausaPorInteraccion();
-        irA(i, true);
-        if (sinMouse.matches) abrirCapa(tarjeta);
+        if (sinMouse.matches) abrirAlAsentar = tarjeta;   // en celular, al llegar abre su capa
+        animarA(Math.round(pos + distancia(i)), duracionSnap(), curvaSalida);
         return;
       }
       // Tarjeta del centro en celular: tocarla abre o cierra la capa
@@ -410,71 +530,67 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
     });
   });
 
-  // --- Arrastrar con el mouse o deslizar con el dedo ---
-  // pointer = mouse, dedo o lápiz. Mientras se arrastra, todo el anillo gira siguiendo
-  // al cursor. Al soltar, calculamos cuántas tarjetas se recorrió y avanzamos.
-  const pista = carrusel.querySelector('.carrusel__pista');
-  let inicioX = null;
-  let recorrido = 0;
-
-  // Leemos del CSS el tamaño del anillo (--radio) y el ángulo entre tarjetas (--angulo)
-  function medidasAnillo() {
-    const estilos = getComputedStyle(carrusel);
-    const angulo = parseFloat(estilos.getPropertyValue('--angulo')) || 30;
-    const radio = parseFloat(estilos.getPropertyValue('--radio')) || 400;
-    // Cuántos píxeles hay que arrastrar para pasar a la siguiente tarjeta
-    const pasoPx = radio * Math.sin(angulo * Math.PI / 180);
-    return { angulo: angulo, pasoPx: pasoPx };
-  }
-
+  // ---- Arrastrar con el mouse o deslizar con el dedo ----
+  // pos sigue al puntero 1:1 (PIXELES_POR_TARJETA px = una tarjeta).
+  // Al soltar, sigue un poco por inercia y luego se acomoda.
   escenario.addEventListener('pointerdown', function (evento) {
-    if (evento.pointerType === 'mouse' && evento.button !== 0) return; // solo botón izquierdo
-    inicioX = evento.clientX;
-    recorrido = 0;
+    if (evento.pointerType === 'mouse' && evento.button !== 0) return;   // solo botón izquierdo
+    animacion = null;          // agarrar el carrusel detiene cualquier movimiento
+    velocidad = 0;
+    clearTimeout(esperaSnap); esperaSnap = null;
+    arrastre = { x: evento.clientX, posInicio: pos, ultimoT: performance.now(), v: 0 };
     seDeslizo = false;
-    pista.style.transition = 'none';
-    escenario.classList.add('arrastrando');
     pausar('arrastre');
   });
 
   escenario.addEventListener('pointermove', function (evento) {
-    if (inicioX === null) return;
-    recorrido = evento.clientX - inicioX;
-    if (!seDeslizo && Math.abs(recorrido) > 5) {
-      seDeslizo = true;  // ya no cuenta como clic
+    if (!arrastre) return;
+    const movido = evento.clientX - arrastre.x;
+    if (!seDeslizo && Math.abs(movido) > 5) {
+      seDeslizo = true;   // más de 5 px: ya no cuenta como clic
       // "Captura" el puntero: seguimos recibiendo el movimiento aunque salga del carrusel
-      // (try: si el navegador no puede capturarlo, el arrastre sigue funcionando igual)
       try { escenario.setPointerCapture(evento.pointerId); } catch (e) {}
+      escenario.classList.add('arrastrando');
+      anunciarAlAsentar = true;
+      empezarMovimiento();
     }
-    // Giramos todo el anillo según lo que se ha arrastrado
-    const medidas = medidasAnillo();
-    pista.style.transform = 'rotateY(' + (recorrido / medidas.pasoPx * medidas.angulo) + 'deg)';
+    if (!seDeslizo) return;
+    const ahora = performance.now();
+    const nuevaPos = arrastre.posInicio - movido / PIXELES_POR_TARJETA;   // dedo a la izquierda = avanzar
+    const dt = ahora - arrastre.ultimoT;
+    if (dt > 0) arrastre.v = 0.8 * ((nuevaPos - pos) / dt) + 0.2 * arrastre.v;   // velocidad suavizada
+    pos = nuevaPos;
+    arrastre.ultimoT = ahora;
+    pedirCuadro();
   });
 
   function soltar() {
-    if (inicioX === null) return;
-    inicioX = null;
+    if (!arrastre) return;
+    const datos = arrastre;
+    arrastre = null;
     escenario.classList.remove('arrastrando');
-    // ¿Cuántas tarjetas recorrió? (al menos 1 si pasó de 40 px)
-    let pasos = Math.round(-recorrido / medidasAnillo().pasoPx);
-    if (pasos === 0 && Math.abs(recorrido) > 40) pasos = recorrido < 0 ? 1 : -1;
-    // La pista regresa a su lugar con animación mientras las tarjetas cambian de posición
-    pista.style.transition = 'transform var(--duracion) ease-in-out';
-    pista.style.transform = '';
     reanudar('arrastre');
-    if (pasos !== 0) {
-      pausaPorInteraccion();
-      irA(actual + pasos, true);   // irA ya revisa la capa al terminar el giro
-    } else {
-      capaAlTerminarGiro();        // el anillo regresa a su lugar: revisamos al terminar
+    // El "clic" que el navegador manda justo al soltar debe ignorarse si fue arrastre;
+    // después borramos la marca para que un Enter con el teclado sí funcione.
+    setTimeout(function () { seDeslizo = false; }, 0);
+    if (!seDeslizo) {                       // fue un clic: solo nos aseguramos de estar acomodados
+      if (Math.abs(pos - Math.round(pos)) > 0.001) acomodar();
+      return;
     }
+    pausaPorInteraccion();
+    // Inercia: solo si el dedo seguía moviéndose al soltar (y sin "reducir movimiento")
+    const reciente = performance.now() - datos.ultimoT < 80;
+    velocidad = (reciente && !reducirMovimiento.matches)
+      ? Math.max(-VELOCIDAD_MAXIMA, Math.min(VELOCIDAD_MAXIMA, datos.v))
+      : 0;
+    if (velocidad === 0) acomodar(); else pedirCuadro();
   }
   escenario.addEventListener('pointerup', soltar);
   escenario.addEventListener('pointercancel', soltar);
   // Evita que el navegador intente "arrastrar" la imagen o el texto como archivo
   escenario.addEventListener('dragstart', function (evento) { evento.preventDefault(); });
 
-  // --- Pausas automáticas ---
+  // ---- Pausas automáticas ----
   carrusel.addEventListener('mouseenter', function () { pausar('mouse'); });
   carrusel.addEventListener('mouseleave', function () { reanudar('mouse'); });
   carrusel.addEventListener('focusin', function () { pausar('foco'); });
@@ -485,18 +601,15 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) pausar('pestana'); else reanudar('pestana');
   });
-  // Si la persona cambia la preferencia de "reducir movimiento" con la página abierta
   reducirMovimiento.addEventListener('change', reiniciarReloj);
+  // Al cruzar los 768 px cambian los lugares (celular / escritorio): los leemos otra vez
+  escritorio.addEventListener('change', function () { leerLugares(); dibujar(); });
 
-  // --- Arranque ---
-  // Ponemos la duración en 0 para que las tarjetas aparezcan en su lugar sin animarse
-  // al cargar; dos cuadros después regresamos la duración normal.
-  carrusel.style.setProperty('--duracion', '0ms');
-  carrusel.classList.add('carrusel--listo');
-  mostrar();
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () { carrusel.style.removeProperty('--duracion'); });
-  });
+  // ---- Arranque ----
+  carrusel.classList.add('carrusel--listo');   // activa el modo continuo del CSS
+  leerLugares();
+  dibujar();
+  asentar();
   reiniciarReloj();
 });
 
