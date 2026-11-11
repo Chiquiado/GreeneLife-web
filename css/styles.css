@@ -551,6 +551,7 @@ a:hover { color: var(--verde-boton-hover); }
   overflow: hidden;          /* lo que sale de los bordes no se ve */
   perspective: 1100px;       /* da profundidad: lo que está más lejos se ve más chico */
   touch-action: pan-y;       /* en celular: el deslizar vertical sigue haciendo scroll */
+  overscroll-behavior-x: contain;  /* el gesto de dos dedos no hace "atrás/adelante" en el navegador */
 }
 .carrusel__pista {
   position: absolute; inset: 0; margin: 0; padding: 0; list-style: none;

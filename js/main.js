@@ -182,7 +182,7 @@ calcularAhorro(); // primer cálculo al cargar la página
    El CSS se encarga de cómo se ve cada lugar y de animar el cambio.
    ===================================================================== */
 const CARRUSEL_INTERVALO = 2800;   // milisegundos entre cada avance automático
-const CARRUSEL_PAUSA_FLECHAS = 6000; // tras deslizar o usar el teclado, espera esto antes de seguir solo
+const CARRUSEL_PAUSA_INTERACCION = 6000; // tras deslizar o usar el teclado, espera esto antes de seguir solo
 
 document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
   const tarjetas = Array.from(carrusel.querySelectorAll('.carrusel__tarjeta'));
@@ -193,9 +193,9 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
 
   let actual = 0;            // índice de la tarjeta del centro
   let temporizador = null;   // el "reloj" del avance automático
-  let esperaFlechas = null;
+  let esperaInteraccion = null;
   // Motivos por los que el carrusel está en pausa. Mientras haya al menos uno, no avanza.
-  // Usamos un Set (una lista sin repetidos): 'mouse', 'foco', 'pestana', 'flechas', 'arrastre'
+  // Usamos un Set (una lista sin repetidos): 'mouse', 'foco', 'pestana', 'interaccion', 'arrastre', 'rueda', 'toque'
   const pausas = new Set();
 
   function nombreDe(i) {
@@ -250,32 +250,55 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
 
   // Tras deslizar o usar el teclado, pausamos un rato y luego sigue solo
   function pausaPorInteraccion() {
-    pausar('flechas');
-    clearTimeout(esperaFlechas);
-    esperaFlechas = setTimeout(function () { reanudar('flechas'); }, CARRUSEL_PAUSA_FLECHAS);
+    pausar('interaccion');
+    clearTimeout(esperaInteraccion);
+    esperaInteraccion = setTimeout(function () { reanudar('interaccion'); }, CARRUSEL_PAUSA_INTERACCION);
   }
 
-  // --- Deslizar con DOS DEDOS en el touchpad (mousepad) ---
+  // --- Deslizar con DOS DEDOS en el touchpad (mousepad) o con Shift + rueda ---
   // Al deslizar dos dedos de lado, el navegador manda eventos "wheel" con deltaX
   // (movimiento horizontal). Vamos sumando ese movimiento y, cuando pasa de
-  // UMBRAL píxeles, avanzamos UNA tarjeta. Luego esperamos a que el gesto termine
-  // (que dejen de llegar eventos) para que un solo deslizamiento no salte varias.
-  const UMBRAL_DESLIZAR = 40;
+  // UMBRAL_DESLIZAR píxeles, avanzamos UNA tarjeta.
+  // Inercia: el touchpad sigue mandando eventos un rato después de soltar los dedos.
+  // Para que un solo gesto no salte varias tarjetas, tras cada paso ignoramos los
+  // eventos hasta que pasen BLOQUEO_RUEDA ms Y el gesto se detenga (FIN_GESTO ms sin eventos).
+  const UMBRAL_DESLIZAR = 50;       // píxeles acumulados para avanzar una tarjeta
+  const BLOQUEO_RUEDA = 400;        // ms mínimos entre un paso y el siguiente
+  const FIN_GESTO = 200;            // ms sin eventos = el gesto (y su inercia) terminó
+  const PAUSA_RUEDA = 2500;         // ms sin gestos antes de que siga girando solo
   let sumaRueda = 0;
-  let gestoUsado = false;
+  let gestoUsado = false;           // ¿este gesto ya movió una tarjeta?
+  let bloqueoHasta = 0;
   let finGesto = null;
+  let finPausaRueda = null;
   escenario.addEventListener('wheel', function (evento) {
-    // Si el movimiento es más vertical que horizontal, es scroll normal de la página
-    if (Math.abs(evento.deltaX) <= Math.abs(evento.deltaY)) return;
-    evento.preventDefault();   // evita que el navegador regrese de página con el gesto
+    // Shift + rueda del mouse: el movimiento vertical cuenta como horizontal
+    // (algunos navegadores ya lo convierten a deltaX; si no, lo hacemos aquí)
+    let dx = evento.deltaX;
+    const dy = evento.deltaY;
+    if (evento.shiftKey && dx === 0) dx = dy;
+    else if (Math.abs(dx) <= Math.abs(dy)) return;  // más vertical: scroll normal de la página
+    // deltaMode 1 = el navegador mide en "líneas" (rueda en Firefox): ~16 px por línea
+    if (evento.deltaMode === 1) dx *= 16;
+
+    evento.preventDefault();   // el carrusel se queda con el gesto (no hace "atrás" en el navegador)
+
+    // Mientras haya gesto, no gira solo; 2.5 s después del último evento, sigue
+    pausar('rueda');
+    clearTimeout(finPausaRueda);
+    finPausaRueda = setTimeout(function () { reanudar('rueda'); }, PAUSA_RUEDA);
+
+    // Cuando dejan de llegar eventos, el gesto terminó: se puede volver a mover
     clearTimeout(finGesto);
-    finGesto = setTimeout(function () { sumaRueda = 0; gestoUsado = false; }, 200);
-    if (gestoUsado) return;
-    sumaRueda += evento.deltaX;
+    finGesto = setTimeout(function () { sumaRueda = 0; gestoUsado = false; }, FIN_GESTO);
+
+    if (gestoUsado || Date.now() < bloqueoHasta) return;  // inercia del paso anterior
+    sumaRueda += dx;
     if (Math.abs(sumaRueda) >= UMBRAL_DESLIZAR) {
       gestoUsado = true;
-      pausaPorInteraccion();
+      bloqueoHasta = Date.now() + BLOQUEO_RUEDA;
       irA(actual + (sumaRueda > 0 ? 1 : -1), true);  // dedos a la izquierda = siguiente
+      sumaRueda = 0;
     }
   }, { passive: false });   // passive: false permite usar preventDefault()
 
