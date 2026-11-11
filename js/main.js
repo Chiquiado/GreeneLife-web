@@ -231,6 +231,8 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
     const teniaFoco = document.activeElement && document.activeElement.classList.contains('empresa__ver-mas');
     actual = ((indice % total) + total) % total; // da la vuelta: -1 → 7, 8 → 0
     cerrarCapas();   // al girar, se cierra la capa verde abierta con el dedo
+    quitarCapaMouse(true);      // la capa del mouse desaparece al instante...
+    capaAlTerminarGiro();       // ...y vuelve cuando termina el giro, en la tarjeta bajo el cursor
     mostrar();
     if (teniaFoco) tarjetas[actual].querySelector('.empresa__ver-mas').focus({ preventScroll: true });
     if (anunciar) anuncio.textContent = nombreDe(actual) + ', ' + (actual + 1) + ' de ' + total;
@@ -326,6 +328,67 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
     if (!carrusel.contains(evento.target)) cerrarCapas();
   });
 
+  // --- Capa verde con MOUSE (sin :hover) ---
+  // Problema: si el carrusel gira y el mouse se queda quieto, el navegador no
+  // recalcula :hover, y la capa se quedaba pegada en la tarjeta que ya se fue.
+  // Solución: guardamos dónde está el mouse y, después de cada giro, preguntamos
+  // qué tarjeta quedó debajo (elementFromPoint). Solo la tarjeta del CENTRO
+  // muestra la capa; las laterales nunca (al hacerles clic vienen al centro).
+  let ultimoMouse = null;    // { x, y } del último movimiento del mouse sobre el carrusel
+  let esperaCapa = null;
+
+  // instantaneo = true: sin el desvanecido de 0.3 s (se usa al girar, para que la
+  // capa no se vea "viajando" en la tarjeta que se va a un lado)
+  function quitarCapaMouse(instantaneo) {
+    tarjetas.forEach(function (t) {
+      if (!t.classList.contains('capa-activa')) return;
+      const capa = t.querySelector('.empresa__capa');
+      const nombre = t.querySelector('.empresa__nombre');
+      if (instantaneo) { capa.style.transition = 'none'; nombre.style.transition = 'none'; }
+      t.classList.remove('capa-activa');
+      if (instantaneo) {
+        void capa.offsetWidth;   // obliga al navegador a aplicar el cambio YA, sin animación
+        capa.style.transition = ''; nombre.style.transition = '';
+      }
+    });
+  }
+
+  function actualizarCapaBajoCursor() {
+    quitarCapaMouse();
+    if (!ultimoMouse || (inicioX !== null && seDeslizo)) return;   // sin mouse encima, o arrastrando
+    const debajo = document.elementFromPoint(ultimoMouse.x, ultimoMouse.y);
+    const tarjeta = debajo && debajo.closest('.carrusel__tarjeta');
+    if (tarjeta && carrusel.contains(tarjeta) && tarjeta.dataset.pos === '0') {
+      tarjeta.classList.add('capa-activa');
+    }
+  }
+
+  // Espera a que termine la animación del giro y vuelve a revisar.
+  // Así la capa no parpadea sobre tarjetas que todavía se están moviendo.
+  function capaAlTerminarGiro() {
+    clearTimeout(esperaCapa);
+    const duracion = reducirMovimiento.matches
+      ? 80                                                       // movimiento reducido: giro casi instantáneo
+      : parseFloat(getComputedStyle(carrusel).getPropertyValue('--duracion')) || 600;
+    esperaCapa = setTimeout(actualizarCapaBajoCursor, duracion + 20);
+  }
+
+  // Solo mouse o lápiz: en pantallas táctiles la capa se abre al tocar (clase "abierta")
+  escenario.addEventListener('pointermove', function (evento) {
+    if (evento.pointerType !== 'mouse' && evento.pointerType !== 'pen') return;
+    ultimoMouse = { x: evento.clientX, y: evento.clientY };
+    actualizarCapaBajoCursor();
+  });
+  escenario.addEventListener('pointerleave', function () {
+    ultimoMouse = null;
+    clearTimeout(esperaCapa);
+    quitarCapaMouse();
+  });
+  // Al hacer scroll con la rueda, la página se mueve bajo el mouse quieto: revisamos otra vez
+  window.addEventListener('scroll', function () {
+    if (ultimoMouse) actualizarCapaBajoCursor();
+  }, { passive: true });
+
   // --- Clic o toque en una tarjeta ---
   let seDeslizo = false;
   tarjetas.forEach(function (tarjeta, i) {
@@ -333,9 +396,8 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
       if (seDeslizo) { evento.preventDefault(); return; } // fue un arrastre, no un clic
       const enBoton = evento.target.closest('.empresa__ver-mas');
       if (i !== actual) {
-        // Con mouse la capa ya se ve: el botón "Ver más" abre la página directamente
-        if (enBoton && !sinMouse.matches) return;
-        evento.preventDefault();   // una tarjeta lateral primero viene al centro
+        // Las laterales no muestran capa: el clic (o toque) primero la trae al centro
+        evento.preventDefault();
         pausaPorInteraccion();
         irA(i, true);
         if (sinMouse.matches) abrirCapa(tarjeta);
@@ -402,7 +464,9 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
     reanudar('arrastre');
     if (pasos !== 0) {
       pausaPorInteraccion();
-      irA(actual + pasos, true);
+      irA(actual + pasos, true);   // irA ya revisa la capa al terminar el giro
+    } else {
+      capaAlTerminarGiro();        // el anillo regresa a su lugar: revisamos al terminar
     }
   }
   escenario.addEventListener('pointerup', soltar);

@@ -657,10 +657,17 @@ a:hover { color: var(--verde-boton-hover); }
 }
 .empresa__ver-mas { min-height: 40px; padding: 8px 18px; font-size: .9rem; }
 
-/* Capa visible: los tres casos comparten el mismo resultado */
+/* Capa visible: los tres casos comparten el mismo resultado.
+   Con mouse NO usamos :hover, porque el navegador no lo recalcula si el carrusel
+   gira y el mouse se queda quieto (la capa se quedaba pegada en la tarjeta vieja).
+   En su lugar, main.js revisa qué tarjeta quedó bajo el cursor y le pone la clase
+   "capa-activa" (solo a la tarjeta del centro). */
 @media (hover: hover) {
-  .empresa:hover .empresa__capa { opacity: 1; visibility: visible; }
-  .empresa:hover .empresa__nombre { color: var(--blanco); }
+  .carrusel__tarjeta.capa-activa .empresa__capa { opacity: 1; visibility: visible; }
+  .carrusel__tarjeta.capa-activa .empresa__nombre { color: var(--blanco); }
+  /* Respaldo SIN JavaScript (carrusel en fila): ahí sí sirve :hover */
+  .carrusel:not(.carrusel--listo) .empresa:hover .empresa__capa { opacity: 1; visibility: visible; }
+  .carrusel:not(.carrusel--listo) .empresa:hover .empresa__nombre { color: var(--blanco); }
 }
 .empresa:focus-within .empresa__capa,
 .carrusel__tarjeta.abierta .empresa__capa { opacity: 1; visibility: visible; }
