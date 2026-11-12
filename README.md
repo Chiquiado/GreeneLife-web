@@ -123,6 +123,11 @@ Las fotos son bloques de color con la leyenda **"FOTO: …"**. Para cambiar una:
 | 4 | Servicios: Aires acondicionados | Equipo de aire acondicionado | 1600 × 900 px |
 | 5 | Servicios: Ingeniería y auditoría | Revisión de tablero eléctrico | 1600 × 900 px |
 | 6 | Redes sociales (`assets/og-image.jpg`) | Ya tiene el logo; opcionalmente rehacerla con una foto real | 1200 × 630 px |
+| 7 | SolarStrom → Soluciones: Sistemas fotovoltaicos (`assets/fotos/solarstrom-paneles.jpg`) | Paneles solares instalados | 1200 × 900 px |
+| 8 | SolarStrom → Soluciones: Inversores (`assets/fotos/solarstrom-inversor.jpg`) | Inversor instalado en muro | 1200 × 900 px |
+| 9 | SolarStrom → Soluciones: Ingeniería y auditoría (`assets/fotos/solarstrom-ingenieria.jpg`) | Revisión de una instalación eléctrica | 1200 × 900 px |
+
+En `solarstrom.html`, las fotos 7 a 9 van en las tarjetas de "Soluciones": cambia cada `<div class="foto ss-solucion__foto">…</div>` por `<img class="foto-real ss-solucion__foto" src="assets/fotos/…" alt="…" loading="lazy" width="1200" height="900">`.
 
 ### Número de WhatsApp y mensaje
 Al inicio de `js/main.js` están `WHATSAPP_NUMERO` y `WHATSAPP_MENSAJE` ("Hola GreatLife, me gustaría recibir una cotización."). Desde ahí se actualizan todos los botones de WhatsApp.
