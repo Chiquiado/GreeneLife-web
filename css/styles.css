@@ -58,7 +58,7 @@
   --menta-texto: #0b6b50;        /* verde oscuro para TEXTO chico y hover: 6.5:1 sobre blanco, 5.4:1 sobre --azul-claro */
   --menta-hover: #82d8a3;        /* fondo de botones menta al pasar el mouse (texto oscuro encima: 8.4:1) */
   --menta-suave: #dff6e8;        /* menta muy pálido para fondos grandes */
-  --sol: #a37a00;                /* dorado del sol; SOLO gráficos y rellenos con texto oscuro encima, nunca como color de texto sobre fondo claro; sobre blanco da 3.9:1 */
+  --sol: #FFAA01;                /* naranja del logo de SolarStrom (assets/empresas/solarstrom.png). SOLO para los dos soles, que son decorativos (aria-hidden): sobre blanco da 1.9:1, por eso NUNCA se usa como color de texto ni en elementos que haya que distinguir */
   --azul-claro: #dcecfb;         /* fondo azul muy claro, derivado de --azul (#2582c5) */
 
   /* --- Tonos "más claros" para el efecto al pasar el mouse (ver sección 5) ---
@@ -869,7 +869,7 @@ a:hover { color: var(--verde-boton-hover); }
 @media (min-width: 900px) {
   .ss-portada__ilustracion { right: 0; top: 50%; width: min(52vw, 640px); translate: 0 -50%; opacity: 1; }
 }
-.ss-sol__disco { fill: color-mix(in srgb, var(--sol) 40%, white); stroke: var(--sol); stroke-width: 4; }   /* relleno: el mismo dorado aclarado (40 % dorado, 60 % blanco) */
+.ss-sol__disco { fill: color-mix(in srgb, var(--sol) 40%, white); stroke: var(--sol); stroke-width: 4; }   /* relleno: el mismo naranja aclarado (40 % naranja, 60 % blanco) */
 .ss-sol__rayos { stroke: var(--sol); stroke-width: 6; stroke-linecap: round; transform-origin: 420px 127px; }
 .ss-panel rect { fill: var(--azul); stroke: var(--verde-noche); stroke-width: 3; }
 .ss-panel path { stroke: #cfe3f3; stroke-width: 2; }

@@ -94,7 +94,7 @@ Están todos al inicio de `css/styles.css`, dentro de `:root`. Cambia el valor y
 
 Por eso los colores originales del logo se usan en acentos, íconos, bordes y títulos grandes, y sus versiones oscuras en botones, enlaces y textos. No se usa amarillo en el resto del sitio.
 
-El dorado del sol (#a37a00) se usa solo en los dos soles de SolarStrom.
+El naranja del sol (#FFAA01, el mismo del logo de SolarStrom) se usa solo en los dos soles de SolarStrom, que son decorativos. No se usa para texto.
 
 ### Logo
 - **Barra superior:** `assets/logo.png` (fondo transparente), a 56 px de alto. En el CSS solo se fija la altura (`height`) y el ancho queda en `auto`, así nunca se deforma.
