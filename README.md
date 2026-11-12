@@ -126,8 +126,9 @@ Las fotos son bloques de color con la leyenda **"FOTO: …"**. Para cambiar una:
 | 7 | SolarStrom → Soluciones: Sistemas fotovoltaicos (`assets/fotos/solarstrom-paneles.jpg`) | Paneles solares instalados | 1200 × 900 px |
 | 8 | SolarStrom → Soluciones: Inversores (`assets/fotos/solarstrom-inversor.png`) | ✅ Ya está: inversor Solis sobre fondo blanco (350 × 350 px). Si consiguen una más grande, reemplázala con el mismo nombre | 1200 × 900 px |
 | 9 | SolarStrom → Soluciones: Ingeniería y auditoría (`assets/fotos/solarstrom-ingenieria.jpg`) | Revisión de una instalación eléctrica | 1200 × 900 px |
+| 10 | SolarStrom → Soluciones: Baterías de almacenamiento (`assets/fotos/solarstrom-baterias.jpg`) | Batería de almacenamiento solar | 1200 × 900 px |
 
-En `solarstrom.html`, las fotos 7 a 9 van en las tarjetas de "Soluciones": cambia cada `<div class="foto ss-solucion__foto">…</div>` por `<img class="foto-real ss-solucion__foto" src="assets/fotos/…" alt="…" loading="lazy" width="1200" height="900">`.
+En `solarstrom.html`, las fotos 7 a 10 van en las tarjetas de "Soluciones": cambia cada `<div class="foto ss-solucion__foto">…</div>` por `<img class="foto-real ss-solucion__foto" src="assets/fotos/…" alt="…" loading="lazy" width="1200" height="900">`.
 
 ### Número de WhatsApp y mensaje
 Al inicio de `js/main.js` están `WHATSAPP_NUMERO` y `WHATSAPP_MENSAJE` ("Hola GreatLife, me gustaría recibir una cotización."). Desde ahí se actualizan todos los botones de WhatsApp.
@@ -240,6 +241,7 @@ Los logos de empresas, certificaciones, clientes y marcas se tomaron de la prese
   - Sistemas fotovoltaicos: celdas de alta eficiencia, cajas de conexión resistentes a lluvia y calor extremo, vida útil de 20 a 25 años y mantenimiento mínimo.
   - Inversores: tecnología MPPT y garantía inicial de 60 meses, ampliable hasta 120.
   - Ingeniería y auditoría: auditoría a instalaciones eléctricas, auditoría a sistemas de energía renovable, diseño a la medida y mantenimiento de sistemas fotovoltaicos.
+  - Baterías de almacenamiento: marcas, capacidades, garantía y si se ofrecen sistemas con y sin respaldo (solarstrom.mx no lo detalla; la tarjeta no da cifras ni marcas).
   - Ventajas: vida útil de 20 a 25 años, mantenimiento mínimo, instalación en azoteas, estructuras o lugares sin red eléctrica, e inversores con garantía de 60 meses ampliable a 120.
 - [ ] **Aviso de privacidad**: `aviso-privacidad.html` solo dice "en preparación". Es obligatorio en México (Ley Federal de Protección de Datos Personales en Posesión de los Particulares) porque el formulario recibe datos personales. Cuando esté listo, quita `<meta name="robots" content="noindex">` de esa página y agrégala a `sitemap.xml`.
 - [ ] **Razón social**: por ahora no aparece en ningún texto visible del sitio (el pie dice "© 2026 GreatLife" y el JSON-LD no incluye `legalName`). Decidir con el dueño y con asesoría legal cómo y dónde mostrarla, por ejemplo en el aviso de privacidad, donde normalmente debe identificarse al responsable de los datos.

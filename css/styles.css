@@ -855,8 +855,11 @@ a:hover { color: var(--verde-boton-hover); }
 .ss-sol__rayos { animation: ss-girar 60s linear infinite; }
 
 /* --- 2. Soluciones: tarjetas con detalle desplegable --- */
-.ss-soluciones { display: grid; gap: 24px; }
-@media (min-width: 900px) { .ss-soluciones { grid-template-columns: repeat(3, 1fr); } }   /* sin align-items: las 3 tarjetas se estiran al mismo alto */
+/* 4 tarjetas: 1 columna en celular y 2×2 desde tableta.
+   align-items: start → abrir "Conocer más" en una tarjeta NO estira a las demás.
+   Para que cerradas midan lo mismo, main.js les pone un min-height igual por fila. */
+.ss-soluciones { display: grid; gap: 24px; align-items: start; }
+@media (min-width: 640px) { .ss-soluciones { grid-template-columns: repeat(2, 1fr); } }
 .ss-solucion {
   display: flex; flex-direction: column;   /* columna: así el botón puede irse al fondo */
   padding: 28px 24px;
@@ -867,6 +870,7 @@ a:hover { color: var(--verde-boton-hover); }
    Mientras no haya foto: bloque claro con rayas y la leyenda "FOTO: …" (clase .foto, sección 3).
    Con foto real (<img class="foto-real ss-solucion__foto">) se ve igual de tamaño. */
 .ss-solucion__foto { aspect-ratio: 4 / 3; margin-bottom: 20px; }
+@media (min-width: 640px) { .ss-solucion__foto { aspect-ratio: 16 / 9; } }   /* en 2 columnas las tarjetas son anchas: foto más baja */
 /* Foto de producto con fondo blanco (por ejemplo, el inversor): se ve completa, sin recortar */
 .ss-solucion__foto--producto { object-fit: contain; padding: 12px; background: var(--blanco); border: 1px solid var(--borde); }
 .ss .foto {

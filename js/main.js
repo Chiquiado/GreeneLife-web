@@ -315,6 +315,39 @@ if (paginaSolar) {
     });
   });
 
+  // --- Soluciones: misma altura por fila (cerradas) ---
+  // El CSS usa align-items: start para que abrir una tarjeta no estire a las de al lado.
+  // Pero así, cerradas, podrían medir distinto. Aquí medimos cada fila y les damos a
+  // todas el alto de la más alta (min-height). Al abrir una, solo esa crece.
+  const tarjetasSol = Array.from(document.querySelectorAll('.ss-solucion'));
+  function igualarSoluciones() {
+    tarjetasSol.forEach(function (t) { t.style.minHeight = ''; });
+    const filas = {};   // tarjetas agrupadas por su posición vertical (misma fila = mismo offsetTop)
+    tarjetasSol.forEach(function (t) {
+      // Si está abierta, restamos el detalle para conocer su alto "cerrada"
+      const detalle = t.querySelector('.ss-solucion__detalle');
+      const extra = (detalle && !detalle.hidden)
+        ? detalle.offsetHeight + parseFloat(getComputedStyle(detalle).marginTop)
+        : 0;
+      (filas[t.offsetTop] = filas[t.offsetTop] || []).push({ t: t, alto: t.offsetHeight - extra });
+    });
+    Object.keys(filas).forEach(function (fila) {
+      const grupo = filas[fila];
+      if (grupo.length < 2) return;   // celular: una por fila, no hace falta igualar
+      const mayor = Math.max.apply(null, grupo.map(function (x) { return x.alto; }));
+      grupo.forEach(function (x) { x.t.style.minHeight = mayor + 'px'; });
+    });
+  }
+  igualarSoluciones();
+  // Volvemos a medir cuando cargan las fuentes y las imágenes, y al cambiar el tamaño de la ventana
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(igualarSoluciones);
+  window.addEventListener('load', igualarSoluciones);
+  let esperaIgualar = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(esperaIgualar);
+    esperaIgualar = setTimeout(igualarSoluciones, 150);
+  });
+
   // --- Animaciones que se activan al entrar en pantalla (una sola vez) ---
   if ('IntersectionObserver' in window) {
     // Cómo funciona: los puntos de energía recorren la línea
