@@ -46,6 +46,15 @@
   --verde-noche: #12301f;        /* pie de página (aún más oscuro) */
   --azul-enlace: #1f6fa8;        /* enlaces de texto */
 
+  /* --- Página SolarStrom (estilo claro) ---
+       --verde-noche sobre --canario ........... 13.6:1 ✓ (texto oscuro sobre amarillo)
+       --verde-noche sobre --azul-claro ........ 12.7:1 ✓
+       --canario-oscuro sobre blanco ........... 3.9:1  ✓ solo gráficos (contorno del sol), NO texto
+       El canario es muy claro: NUNCA como color de texto sobre fondo claro. */
+  --canario: #FFFF99;            /* amarillo canario: insignias, marcador, elemento activo, brillo del sol */
+  --canario-oscuro: #a37a00;     /* contorno del sol e íconos amarillos */
+  --azul-claro: #eaf3fb;         /* fondo azul muy claro, derivado de --azul (#2582c5) */
+
   /* --- Tonos "más claros" para el efecto al pasar el mouse (ver sección 5) ---
      Contraste medido:
        --hover-sobre-claro (#2f7a55) sobre blanco 5.20:1 ✓ · sobre --fondo-suave 4.81:1 ✓
@@ -786,6 +795,183 @@ a:hover { color: var(--verde-boton-hover); }
 .contacto-final .portada__botones { justify-content: center; margin-top: 24px; }
 .contacto-final .enlace-accion { color: var(--blanco); --color-hover: var(--hover-sobre-oscuro); }
 
+/* ---------- 4.4-F Página SolarStrom (estilo CLARO) ----------
+   Todas las clases de esta página empiezan con "ss-" (SolarStrom) para no
+   chocar con el resto del sitio. Texto oscuro (--verde-noche) sobre blanco
+   y azul muy claro; el canario solo como relleno con texto oscuro encima. */
+.ss { color: var(--verde-noche); }
+.ss .encabezado h2, .ss h1, .ss h3 { color: var(--verde-noche); }
+.ss-seccion--azul { background: var(--azul-claro); }
+
+/* Que el submenú y la barra no tapen el título al saltar a una sección */
+.ss [id] { scroll-margin-top: calc(var(--alto-barra) + 72px); }
+
+/* Marcador: resaltado canario detrás de palabras clave (texto oscuro encima) */
+.ss-marcador {
+  padding: 0 .08em;
+  background: linear-gradient(transparent 55%, var(--canario) 55%);  /* solo la mitad de abajo, como plumón */
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;   /* si se parte en 2 líneas, cada una lleva su marcador */
+}
+/* Insignia: pastilla canario con texto oscuro */
+.ss-insignia {
+  display: inline-block; margin-bottom: 14px; padding: 6px 14px;
+  background: var(--canario); color: var(--verde-noche);
+  border-radius: 999px; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+}
+
+/* --- 0. Submenú de anclas (pegado debajo de la barra superior) --- */
+.ss-submenu {
+  position: sticky; top: var(--alto-barra); z-index: 90;   /* justo debajo de .barra (z-index 100) */
+  background: rgba(255, 255, 255, .96);
+  border-bottom: 1px solid var(--borde);
+}
+.ss-submenu__lista {
+  display: flex; gap: 8px; margin: 0 auto; padding-block: 10px; list-style: none;
+  overflow-x: auto;              /* en celular se desliza de lado si no cabe */
+  scrollbar-width: none;         /* sin barra de desplazamiento visible */
+}
+.ss-submenu__lista::-webkit-scrollbar { display: none; }
+.ss-submenu__lista a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px;
+  border-radius: 999px; white-space: nowrap;
+  color: var(--verde-noche); font-weight: 700; text-decoration: none;
+}
+/* Sección visible (main.js pone aria-current): fondo canario, texto oscuro y un borde
+   que no depende solo del color amarillo */
+.ss-submenu__lista a[aria-current="true"] { background: var(--canario); box-shadow: inset 0 0 0 1.5px var(--verde-noche); }
+
+/* --- 1. Portada clara con ilustración --- */
+.ss-portada {
+  position: relative; overflow: hidden;
+  padding-block: 56px 72px;
+  /* Cielo claro + capa blanca desde la izquierda para que el texto oscuro se lea */
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.9) 45%, rgba(255,255,255,0) 75%),
+    linear-gradient(180deg, var(--azul-claro) 0%, var(--blanco) 100%);
+}
+@media (min-width: 1024px) { .ss-portada { padding-block: 88px 104px; } }
+.ss-portada__contenido { position: relative; z-index: 1; }   /* el texto va encima de la ilustración */
+.ss-portada__logo { width: 140px; height: auto; margin-bottom: 16px; }
+@media (min-width: 768px) { .ss-portada__logo { width: 170px; } }
+.ss-portada h1 { max-width: 19ch; font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -.01em; }
+.ss-portada__texto { max-width: 52ch; font-size: 1.15rem; color: var(--verde-noche); }
+/* Ilustración: a la derecha y detrás del texto; en celular, pequeña y tenue arriba a la derecha */
+.ss-portada__ilustracion {
+  position: absolute; right: -120px; top: 0; width: 420px; height: auto; opacity: .35;
+}
+@media (min-width: 900px) {
+  .ss-portada__ilustracion { right: 0; top: 50%; width: min(52vw, 640px); translate: 0 -50%; opacity: 1; }
+}
+.ss-sol__disco { fill: var(--canario); stroke: var(--canario-oscuro); stroke-width: 4; }
+.ss-sol__rayos { stroke: var(--canario-oscuro); stroke-width: 6; stroke-linecap: round; transform-origin: 420px 127px; }
+.ss-panel rect { fill: var(--azul); stroke: var(--verde-noche); stroke-width: 3; }
+.ss-panel path { stroke: #cfe3f3; stroke-width: 2; }
+.ss-suelo { stroke: var(--verde-logo); stroke-width: 6; stroke-linecap: round; }
+/* Los rayos giran muy despacio (60 s por vuelta); con "reducir movimiento" la regla global los detiene */
+@keyframes ss-girar { to { rotate: 360deg; } }
+.ss-sol__rayos { animation: ss-girar 60s linear infinite; }
+
+/* --- 2. Soluciones: tarjetas con detalle desplegable --- */
+.ss-soluciones { display: grid; gap: 24px; }
+@media (min-width: 900px) { .ss-soluciones { grid-template-columns: repeat(3, 1fr); align-items: start; } }
+.ss-solucion {
+  padding: 28px 24px;
+  background: var(--blanco); border: 1px solid var(--borde); border-top: 4px solid var(--azul);
+  border-radius: var(--radio); box-shadow: var(--sombra);
+}
+.ss-solucion__icono {
+  width: 56px; height: 56px; padding: 12px; margin-bottom: 16px;
+  color: var(--verde-boton); background: var(--azul-claro); border-radius: 14px;
+}
+.ss-solucion h3 { font-size: 1.35rem; }
+.ss-solucion__boton .icono { transition: transform .25s; }
+.ss-solucion__boton[aria-expanded="true"] { background: var(--canario); }   /* abierto: relleno canario, texto oscuro */
+.ss-solucion__boton[aria-expanded="true"] .icono { transform: rotate(45deg); } /* el + se vuelve × */
+.ss-solucion__detalle { margin-top: 16px; color: var(--texto-suave); }
+.ss-solucion__detalle p { margin: 0 0 8px; }
+.ss-solucion__detalle ul { margin: 0; padding-left: 20px; }
+
+/* --- 3. Para quién: mosaico con tooltip de tarifa --- */
+.ss-publicos { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .ss-publicos { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .ss-publicos { grid-template-columns: repeat(3, 1fr); } }
+.ss-publico {
+  padding: 24px; background: var(--blanco);
+  border: 1px solid var(--borde); border-radius: var(--radio);
+}
+.ss-publico__icono { width: 40px; height: 40px; margin-bottom: 12px; color: var(--verde-boton); }
+.ss-publico h3 { margin-bottom: 6px; font-size: 1.2rem; }
+.ss-publico p { margin: 0 0 12px; color: var(--texto-suave); }
+.ss-tarifa { position: relative; display: inline-block; }
+.ss-tarifa__boton {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
+  font: inherit; font-size: .9rem; font-weight: 700; color: var(--verde-noche);
+  background: var(--azul-claro); border: 1.5px solid var(--azul-enlace); border-radius: 999px; cursor: pointer;
+}
+.ss-tarifa__boton .icono { width: 18px; height: 18px; }
+.ss-tarifa.abierto .ss-tarifa__boton { background: var(--canario); }   /* abierto con un toque: relleno canario */
+/* Globo del tooltip: escondido hasta hover, foco o toque (clase "abierto" desde main.js) */
+.ss-tarifa__texto {
+  position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 5;
+  width: max-content; max-width: min(260px, 80vw); padding: 10px 14px;
+  background: var(--verde-noche); color: var(--blanco); border-radius: 10px;
+  font-size: .9rem; line-height: 1.4;
+  opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s;
+}
+.ss-tarifa:hover .ss-tarifa__texto,
+.ss-tarifa__boton:focus-visible + .ss-tarifa__texto,
+.ss-tarifa.abierto .ss-tarifa__texto { opacity: 1; visibility: visible; }
+
+/* --- 4. Cómo funciona: ilustración con línea de energía --- */
+.ss-flujo__dibujo { display: block; width: 100%; max-width: 900px; height: auto; margin: 0 auto 32px; }
+.ss-flujo__linea { stroke: #c7d9e8; stroke-width: 8; stroke-linecap: round; }
+/* Puntos de energía: una línea punteada cuyo desplazamiento se anima */
+.ss-flujo__energia { stroke: var(--verde-boton); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 2 26; stroke-dashoffset: 0; }
+.ss-flujo__disco { fill: var(--canario); stroke: var(--canario-oscuro); stroke-width: 4; }
+.ss-flujo__brillo { fill: var(--canario); opacity: .45; transform-origin: 100px 80px; }
+.ss-flujo__nodo circle { fill: var(--blanco); stroke: var(--azul); stroke-width: 4; }
+.ss-flujo__nodo rect, .ss-flujo__nodo path { fill: none; stroke: var(--verde-noche); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+/* Se anima UNA vez al entrar en pantalla (main.js agrega "en-pantalla") */
+@keyframes ss-energia { to { stroke-dashoffset: -280; } }
+@keyframes ss-brillar { 0%, 100% { scale: 1; } 50% { scale: 1.25; } }
+.ss-flujo.en-pantalla .ss-flujo__energia { animation: ss-energia 2.4s ease-in-out 2; }
+.ss-flujo.en-pantalla .ss-flujo__brillo { animation: ss-brillar 1.2s ease-in-out 3; }
+.ss-pasos { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: ss-paso; }
+@media (min-width: 768px) { .ss-pasos { grid-template-columns: repeat(4, 1fr); text-align: center; } }
+.ss-pasos li { counter-increment: ss-paso; }
+.ss-pasos strong { display: block; font-size: 1.1rem; }
+.ss-pasos strong::before { content: counter(ss-paso) ". "; }
+.ss-pasos span { color: var(--texto-suave); }
+
+/* --- 6. Ventajas --- */
+.ss-ventajas { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .ss-ventajas { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .ss-ventajas { grid-template-columns: repeat(4, 1fr); } }
+.ss-ventaja {
+  display: flex; flex-direction: column; gap: 12px; padding: 24px;
+  background: var(--azul-claro); border-radius: var(--radio);
+}
+.ss-ventaja .icono {
+  width: 52px; height: 52px; padding: 12px;
+  color: var(--verde-noche); background: var(--canario); border-radius: 50%;
+}
+
+/* --- 7. Cierre: banda verde con detalle canario --- */
+.ss-cierre { padding-block: 64px; background: var(--verde-boton); color: var(--blanco); text-align: center; }
+.ss-cierre h2 { color: var(--blanco); }
+.ss-cierre p { max-width: 560px; margin: 0 auto; font-size: 1.1rem; }
+.ss-cierre .portada__botones { justify-content: center; margin-top: 28px; }
+.ss-cierre :focus-visible { outline-color: var(--blanco); }
+
+/* --- Aparición al hacer scroll ---
+   Solo si JavaScript funciona (clase "js" en <html>): sin JS, todo se ve.
+   main.js agrega "visible" cuando la sección entra en pantalla. */
+.js .ss-aparece { opacity: 0; translate: 0 18px; transition: opacity .6s ease-out, translate .6s ease-out; }
+.js .ss-aparece.visible { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .js .ss-aparece { opacity: 1; translate: none; }
+}
+
 /* Página actual en el menú */
 .menu__lista a[aria-current="page"] { color: var(--verde-boton); }
 @media (min-width: 1100px) {
@@ -872,6 +1058,29 @@ a:hover { color: var(--verde-boton-hover); }
 .resultado__valor--grande { font-size: clamp(2.4rem, 6vw, 3.25rem); color: var(--verde-claro); }
 .calculadora__resultado .boton { width: 100%; margin-top: 4px; }
 .calculadora__aviso { margin: 20px 0 0; font-size: .875rem; color: #d4e2da; }
+
+/* Calculadora de SolarStrom (mejoras) */
+.ss-calculadora .campo--opciones { margin-bottom: 20px; }
+/* Barra deslizable y campo numérico del porcentaje, lado a lado */
+.ss-porcentaje { display: flex; align-items: center; gap: 14px; }
+.ss-porcentaje input[type="range"] { flex: 1; }
+.ss-porcentaje__numero { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
+.campo .ss-porcentaje__numero input { width: 88px; min-height: 48px; padding: 8px 10px; text-align: right; }
+/* Comparación con dos barras */
+.ss-barras { margin-bottom: 20px; }
+.ss-barras__titulo { margin: 0 0 10px; color: #e6efe9; font-weight: 600; }
+.ss-barra { display: grid; grid-template-columns: 7.5em 1fr auto; align-items: center; gap: 10px; margin-bottom: 8px; font-size: .925rem; }
+.ss-barra__pista { height: 14px; background: rgba(255, 255, 255, .12); border-radius: 999px; overflow: hidden; }
+.ss-barra__relleno { display: block; height: 100%; width: 0; border-radius: inherit; transition: width .6s ease-out; }
+.ss-barra__relleno--actual { background: var(--gris-logo); }   /* gris: 3.9:1 sobre el verde oscuro */
+.ss-barra__relleno--solar { background: var(--canario); }      /* canario: 9.6:1 sobre el verde oscuro */
+.ss-barra__valor { font-weight: 800; }
+/* Ahorro acumulado a 5 y 10 años */
+.ss-acumulado { margin: 0 0 20px; padding: 0; list-style: none; color: #e6efe9; }
+.ss-acumulado:empty { display: none; }
+.ss-acumulado li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+.ss-acumulado strong { color: var(--blanco); }
+.ss-acumulado small { display: block; color: #d4e2da; }
 
 /* ---------- 4.8 Contacto ---------- */
 .contacto { display: grid; gap: 48px; }
@@ -1013,19 +1222,20 @@ a:hover { color: var(--verde-boton-hover); }
 
 /* 5.1 ¿Qué color "más claro" usa cada elemento? (según su fondo) */
 .boton--claro, .boton--borde, .enlace-flecha, .enlace-accion,
-.barra__boton-menu, .menu__lista a                 { --color-hover: var(--hover-sobre-claro); }
+.barra__boton-menu, .menu__lista a,
+.ss-submenu__lista a, .ss-tarifa__boton                 { --color-hover: var(--hover-sobre-claro); }
 .boton--principal, .boton--borde-claro, .whatsapp-flotante,
 .pie a                          { --color-hover: var(--hover-sobre-oscuro); }
-.para-quien__lista li, .logo-tarjeta             { --color-hover: var(--hover-sobre-claro); }
+.para-quien__lista li, .ss-publico, .ss-ventaja, .logo-tarjeta             { --color-hover: var(--hover-sobre-claro); }
 
 /* Elementos que NO son botones pero también reaccionan al mouse
    ("¿Para quién?" y las cifras destacadas). Como no son clicables,
    no reciben foco con teclado: solo tienen el efecto de mouse encima. */
 
 /* 5.2 Transición suave (solo movimiento y colores) */
-:is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
+:is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a, .ss-submenu__lista a, .ss-tarifa__boton,
     .whatsapp-flotante, .pie a, .tarjeta-enlace,
-    .para-quien__lista li, .cifra, .cifra__numero, .cifra__texto, .logo-tarjeta) {
+    .para-quien__lista li, .ss-publico, .ss-ventaja, .cifra, .cifra__numero, .cifra__texto, .logo-tarjeta) {
   transition:
     scale var(--interaccion-tiempo) ease-out,
     translate var(--interaccion-tiempo) ease-out,
@@ -1038,9 +1248,9 @@ a:hover { color: var(--verde-boton-hover); }
 /* 5.3 Mouse encima — solo en dispositivos con mouse (hover: hover).
    En celulares no existe "pasar el mouse": ahí solo se ve el efecto al tocar. */
 @media (hover: hover) {
-  :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
+  :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a, .ss-submenu__lista a, .ss-tarifa__boton,
       .whatsapp-flotante, .pie a, .tarjeta-enlace,
-      .para-quien__lista li, .logo-tarjeta):hover {
+      .para-quien__lista li, .ss-publico, .ss-ventaja, .logo-tarjeta):hover {
     scale: var(--interaccion-escala);
     translate: 0 var(--interaccion-subir);
     color: var(--color-hover);
@@ -1061,7 +1271,7 @@ a:hover { color: var(--verde-boton-hover); }
 }
 
 /* 5.4 Foco con teclado: el mismo efecto + el contorno de la sección 2 */
-:is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
+:is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a, .ss-submenu__lista a, .ss-tarifa__boton,
     .whatsapp-flotante, .pie a, .tarjeta-enlace):focus-visible {
   scale: var(--interaccion-escala);
   translate: 0 var(--interaccion-subir);
@@ -1078,9 +1288,9 @@ a:hover { color: var(--verde-boton-hover); }
 .pie :focus-visible { outline-color: var(--blanco); }
 
 /* 5.5 Al presionar: se "hunde" un instante (va al final para ganarle a hover) */
-:is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
+:is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a, .ss-submenu__lista a, .ss-tarifa__boton,
     .whatsapp-flotante, .pie a, .tarjeta-enlace,
-    .para-quien__lista li, .cifra, .logo-tarjeta):active {
+    .para-quien__lista li, .ss-publico, .ss-ventaja, .cifra, .logo-tarjeta):active {
   scale: var(--interaccion-presion);
   translate: 0 0;
   transition-duration: 80ms;   /* más rápido, para que se sienta como un clic */
@@ -1100,9 +1310,9 @@ a:hover { color: var(--verde-boton-hover); }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   html { scroll-behavior: auto; }
   /* Botones y enlaces: sin agrandar ni mover, solo cambia el color */
-  :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
+  :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a, .ss-submenu__lista a, .ss-tarifa__boton,
       .whatsapp-flotante, .pie a, .tarjeta-enlace,
-      .para-quien__lista li, .cifra, .logo-tarjeta):is(:hover, :focus-visible, :active) {
+      .para-quien__lista li, .ss-publico, .ss-ventaja, .cifra, .logo-tarjeta):is(:hover, :focus-visible, :active) {
     scale: none; translate: none;
   }
   :is(.enlace-flecha, .enlace-accion) .icono { transform: none !important; }
