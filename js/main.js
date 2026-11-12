@@ -296,37 +296,11 @@ calcularAhorro(); // primer cálculo al cargar la página
 
 
 /* =====================================================================
-   PÁGINA SOLARSTROM: submenú, "Conocer más" y animaciones
+   PÁGINA SOLARSTROM: "Conocer más" y animaciones
    Todo va dentro de "if (paginaSolar)" para no afectar otras páginas.
    ===================================================================== */
 const paginaSolar = document.querySelector('main.ss');
 if (paginaSolar) {
-
-  // --- Submenú: resalta la sección que se está viendo ---
-  // IntersectionObserver avisa cuando una sección cruza la franja del centro de la pantalla.
-  const enlacesSubmenu = Array.from(document.querySelectorAll('.ss-submenu__lista a'));
-  const listaSubmenu = document.querySelector('.ss-submenu__lista');
-  function marcarActivo(id) {
-    enlacesSubmenu.forEach(function (a) {
-      const activo = a.getAttribute('href') === '#' + id;
-      if (activo) {
-        a.setAttribute('aria-current', 'true');
-        // En celular, desliza el submenú para que el enlace activo se vea
-        listaSubmenu.scrollTo({ left: a.offsetLeft - 16, behavior: 'auto' });
-      } else {
-        a.removeAttribute('aria-current');
-      }
-    });
-  }
-  if ('IntersectionObserver' in window) {
-    const observadorSecciones = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (e) { if (e.isIntersecting) marcarActivo(e.target.id); });
-    }, { rootMargin: '-45% 0px -50% 0px' });   // solo la franja del centro de la pantalla
-    enlacesSubmenu.forEach(function (a) {
-      const seccion = document.querySelector(a.getAttribute('href'));
-      if (seccion) observadorSecciones.observe(seccion);
-    });
-  }
 
   // --- Soluciones: botones "Conocer más" ---
   // Sin JavaScript el detalle se ve; aquí lo escondemos y el botón lo abre o cierra.

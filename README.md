@@ -213,7 +213,7 @@ Netlify o Cloudflare publicarán la nueva versión solos en uno o dos minutos.
 ### Páginas del sitio
 - `index.html`: portada (introducción, cifras, sectores, carrusel de empresas, certificaciones, cómo funciona y contacto).
 - `historia.html`: Nuestra historia (historia, misión y visión, clientes y marcas).
-- `solarstrom.html`: página completa de SolarStrom en estilo claro (submenú de anclas, portada, soluciones, cómo funciona, calculadora de ahorro mensual/bimestral, ventajas, cierre y contacto). Sus estilos están en la sección "4.4-F Página SolarStrom" de `css/styles.css` (clases que empiezan con `ss-`) y su comportamiento en `js/main.js` (bloques "CALCULADORA DE AHORRO" y "PÁGINA SOLARSTROM").
+- `solarstrom.html`: página completa de SolarStrom en estilo claro (portada, soluciones, cómo funciona, calculadora de ahorro mensual/bimestral, ventajas, cierre y contacto). Sus estilos están en la sección "4.4-F Página SolarStrom" de `css/styles.css` (clases que empiezan con `ss-`) y su comportamiento en `js/main.js` (bloques "CALCULADORA DE AHORRO" y "PÁGINA SOLARSTROM").
 - `solarheat.html`, `ownlight.html`, `solarwatch.html`, `the-best-force.html`, `geodrill.html` e `insumos-medicos.html`: una página por división, con la misma estructura que SolarStrom (portada con logo, secciones, contacto final y botón para regresar). El botón "Ver más" de cada tarjeta del carrusel lleva a su página.
 - `aviso-privacidad.html`: pendiente (ver abajo).
 
