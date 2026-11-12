@@ -92,7 +92,9 @@ Están todos al inicio de `css/styles.css`, dentro de `:root`. Cambia el valor y
 | `#63636b` (texto suave) sobre blanco | 5.95:1 | ✅ |
 | Blanco sobre `#1b4a33` (verde oscuro) | 10.1:1 | ✅ |
 
-Por eso los colores originales del logo se usan en acentos, íconos, bordes y títulos grandes, y sus versiones oscuras en botones, enlaces y textos. No se usa amarillo.
+Por eso los colores originales del logo se usan en acentos, íconos, bordes y títulos grandes, y sus versiones oscuras en botones, enlaces y textos. No se usa amarillo en el resto del sitio.
+
+El dorado del sol (#a37a00) se usa solo en los dos soles de SolarStrom.
 
 ### Logo
 - **Barra superior:** `assets/logo.png` (fondo transparente), a 56 px de alto. En el CSS solo se fija la altura (`height`) y el ancho queda en `auto`, así nunca se deforma.

@@ -58,6 +58,7 @@
   --menta-texto: #1d6650;        /* verde oscuro para TEXTO chico y hover: 6.8:1 sobre blanco, 6.1:1 sobre --azul-claro */
   --menta-hover: #b2e0c1;        /* fondo de botones menta al pasar el mouse (texto oscuro encima: 9.8:1) */
   --menta-suave: #eef8f1;        /* menta muy pálido para fondos grandes */
+  --sol: #a37a00;                /* dorado del sol; SOLO gráficos y rellenos con texto oscuro encima, nunca como color de texto sobre fondo claro; sobre blanco da 3.9:1 */
   --azul-claro: #eaf3fb;         /* fondo azul muy claro, derivado de --azul (#2582c5) */
 
   /* --- Tonos "más claros" para el efecto al pasar el mouse (ver sección 5) ---
@@ -868,8 +869,8 @@ a:hover { color: var(--verde-boton-hover); }
 @media (min-width: 900px) {
   .ss-portada__ilustracion { right: 0; top: 50%; width: min(52vw, 640px); translate: 0 -50%; opacity: 1; }
 }
-.ss-sol__disco { fill: var(--menta-pastel); stroke: var(--menta-oscuro); stroke-width: 4; }
-.ss-sol__rayos { stroke: var(--menta-oscuro); stroke-width: 6; stroke-linecap: round; transform-origin: 420px 127px; }
+.ss-sol__disco { fill: color-mix(in srgb, var(--sol) 25%, white); stroke: var(--sol); stroke-width: 4; }   /* relleno: el mismo dorado aclarado (25 % dorado, 75 % blanco) */
+.ss-sol__rayos { stroke: var(--sol); stroke-width: 6; stroke-linecap: round; transform-origin: 420px 127px; }
 .ss-panel rect { fill: var(--azul); stroke: var(--verde-noche); stroke-width: 3; }
 .ss-panel path { stroke: #cfe3f3; stroke-width: 2; }
 .ss-suelo { stroke: var(--menta-oscuro); stroke-width: 6; stroke-linecap: round; }
@@ -933,8 +934,8 @@ a:hover { color: var(--verde-boton-hover); }
 .ss-flujo__linea { stroke: #c7d9e8; stroke-width: 8; stroke-linecap: round; }
 /* Puntos de energía: una línea punteada cuyo desplazamiento se anima */
 .ss-flujo__energia { stroke: var(--menta-oscuro); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 2 26; stroke-dashoffset: 0; }
-.ss-flujo__disco { fill: var(--menta-pastel); stroke: var(--menta-oscuro); stroke-width: 4; }
-.ss-flujo__brillo { fill: var(--menta-pastel); opacity: .45; transform-origin: 100px 80px; }
+.ss-flujo__disco { fill: color-mix(in srgb, var(--sol) 25%, white); stroke: var(--sol); stroke-width: 4; }
+.ss-flujo__brillo { fill: var(--sol); opacity: .45; transform-origin: 100px 80px; }
 .ss-flujo__nodo circle { fill: var(--blanco); stroke: var(--azul); stroke-width: 4; }
 .ss-flujo__nodo rect, .ss-flujo__nodo path { fill: none; stroke: var(--verde-noche); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 /* Se anima UNA vez al entrar en pantalla (main.js agrega "en-pantalla") */
