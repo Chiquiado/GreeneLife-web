@@ -57,7 +57,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 </head>
-<body>
+<body class="ss-pagina">  <!-- "ss-pagina": en esta página lo verde del sitio se vuelve amarillo (ver CSS 4.4-F) -->
   <a class="salto" href="#contenido">Saltar al contenido</a>
   <!-- =====================================================================
        ÍCONOS
@@ -546,7 +546,7 @@
             <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Escríbenos por WhatsApp
           </a>
-          <a class="boton boton--borde-claro" href="tel:+524491835772">
+          <a class="boton boton--borde" href="tel:+524491835772">
             <svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg>
             Llamar
           </a>
@@ -555,10 +555,10 @@
     </section>
 
     <!-- 8. CONTACTO: cierre de la página -->
-    <section class="seccion seccion--oscura contacto-final" id="contacto-empresa" aria-labelledby="contacto-empresa-titulo">
+    <section class="seccion contacto-final ss-contacto" id="contacto-empresa" aria-labelledby="contacto-empresa-titulo">
       <div class="contenedor cierre__interior">
-        <span class="etiqueta etiqueta--clara">Contacto</span>
-        <h2 id="contacto-empresa-titulo">¿Te interesa SolarStrom? <span class="acento">Hablemos</span></h2>
+        <span class="etiqueta">Contacto</span>
+        <h2 id="contacto-empresa-titulo">¿Te interesa SolarStrom? <span class="ss-marcador">Hablemos</span></h2>
         <address class="contacto-final__datos">
           <strong>GreatLife</strong><br>
           <!-- DIRECCIÓN: si cambia, actualizar en todo el sitio -->
@@ -570,7 +570,7 @@
             <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Contáctanos por WhatsApp
           </a>
-          <a class="boton boton--borde-claro" href="tel:+524491835772">
+          <a class="boton boton--borde" href="tel:+524491835772">
             <svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg>
             Llamar
           </a>
