@@ -296,7 +296,7 @@ calcularAhorro(); // primer cálculo al cargar la página
 
 
 /* =====================================================================
-   PÁGINA SOLARSTROM: submenú, "Conocer más", tarifas y animaciones
+   PÁGINA SOLARSTROM: submenú, "Conocer más" y animaciones
    Todo va dentro de "if (paginaSolar)" para no afectar otras páginas.
    ===================================================================== */
 const paginaSolar = document.querySelector('main.ss');
@@ -340,21 +340,6 @@ if (paginaSolar) {
       detalle.hidden = abierto;
     });
   });
-
-  // --- Tarifas (tooltip): con mouse se ve con :hover (CSS); con foco de teclado
-  // también (CSS). En celular se abre o cierra al tocar el botón. Escape lo cierra.
-  const tarifas = Array.from(document.querySelectorAll('.ss-tarifa'));
-  function cerrarTarifas(excepto) {
-    tarifas.forEach(function (t) { if (t !== excepto) t.classList.remove('abierto'); });
-  }
-  tarifas.forEach(function (t) {
-    t.querySelector('.ss-tarifa__boton').addEventListener('click', function () {
-      cerrarTarifas(t);
-      t.classList.toggle('abierto');
-    });
-  });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarTarifas(null); });
-  document.addEventListener('click', function (e) { if (!e.target.closest('.ss-tarifa')) cerrarTarifas(null); });
 
   // --- Animaciones que se activan al entrar en pantalla (una sola vez) ---
   if ('IntersectionObserver' in window) {

@@ -91,7 +91,6 @@
       <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
       <symbol id="i-ganado" viewBox="0 0 24 24"><path d="M3 21V10l9-6 9 6v11H3zM9 21v-6h6v6M3 10h18M9 15l6 6M15 15l-6 6"/></symbol>
-      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
       <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
       <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
     </defs>
@@ -154,7 +153,6 @@
     <nav class="ss-submenu" aria-label="Secciones de SolarStrom">
       <ul class="contenedor ss-submenu__lista">
         <li><a href="#soluciones">Soluciones</a></li>
-        <li><a href="#para-quien">Para quién</a></li>
         <li><a href="#como-funciona">Cómo funciona</a></li>
         <li><a href="#ahorro">Ahorro</a></li>
         <li><a href="#contacto-empresa">Contacto</a></li>
@@ -286,80 +284,7 @@
     </section>
 
     <!-- =================================================================
-         3. PARA QUIÉN
-         Algunas tarjetas tienen un botón (i) que muestra qué tarifa de CFE
-         suele corresponder. El "tooltip" se ve con el mouse encima, con el
-         foco del teclado o al tocarlo en celular (main.js). Escape lo cierra.
-         CONFIRMAR con el dueño: segmentos y tarifas tomados de solarstrom.mx
-         ================================================================= -->
-    <section class="seccion seccion--suave ss-seccion ss-seccion--azul" id="para-quien" aria-labelledby="para-quien-titulo">
-      <div class="contenedor">
-        <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Para quién</span>
-          <h2 id="para-quien-titulo">Soluciones para <span class="ss-marcador">cada tipo de consumo</span></h2>
-        </div>
-
-        <ul class="ss-publicos">
-          <li class="ss-publico ss-aparece">
-            <svg class="icono ss-publico__icono" aria-hidden="true"><use href="#i-hogar"/></svg>
-            <h3>Hogares</h3>
-            <!-- CONFIRMAR con el dueño: "consumos superiores a $800 bimestrales" -->
-            <p>Con consumos superiores a $800 bimestrales.</p>
-            <span class="ss-tarifa">
-              <button class="ss-tarifa__boton" type="button" aria-describedby="tarifa-dac">Tarifa DAC
-                <svg class="icono" aria-hidden="true"><use href="#i-info"/></svg></button>
-              <span class="ss-tarifa__texto" role="tooltip" id="tarifa-dac">DAC: Doméstica de Alto Consumo.</span>
-            </span>
-          </li>
-          <li class="ss-publico ss-aparece">
-            <svg class="icono ss-publico__icono" aria-hidden="true"><use href="#i-negocio"/></svg>
-            <h3>Pequeños negocios</h3>
-            <p>Tortillerías, neverías, carnicerías y tiendas de abarrotes.</p>
-            <span class="ss-tarifa">
-              <button class="ss-tarifa__boton" type="button" aria-describedby="tarifa-pdbt">Tarifa PDBT
-                <svg class="icono" aria-hidden="true"><use href="#i-info"/></svg></button>
-              <span class="ss-tarifa__texto" role="tooltip" id="tarifa-pdbt">PDBT: Pequeña Demanda en Baja Tensión.</span>
-            </span>
-          </li>
-          <li class="ss-publico ss-aparece">
-            <svg class="icono ss-publico__icono" aria-hidden="true"><use href="#i-agro"/></svg>
-            <h3>Sector agropecuario</h3>
-            <!-- CONFIRMAR con el dueño: descripción y tarifa GDMTO para este sector (solarstrom.mx) -->
-            <p>En el campo y la ganadería, donde el costo de la luz frena la productividad.</p>
-            <span class="ss-tarifa">
-              <button class="ss-tarifa__boton" type="button" aria-describedby="tarifa-gdmto">Tarifa GDMTO
-                <svg class="icono" aria-hidden="true"><use href="#i-info"/></svg></button>
-              <span class="ss-tarifa__texto" role="tooltip" id="tarifa-gdmto">GDMTO: Gran Demanda en Media Tensión Ordinaria.</span>
-            </span>
-          </li>
-          <li class="ss-publico ss-aparece">
-            <svg class="icono ss-publico__icono" aria-hidden="true"><use href="#i-industria"/></svg>
-            <h3>Industria</h3>
-            <!-- CONFIRMAR con el dueño: descripción y tarifa GDMTH para este sector (solarstrom.mx) -->
-            <p>Para empresas manufactureras y de transformación.</p>
-            <span class="ss-tarifa">
-              <button class="ss-tarifa__boton" type="button" aria-describedby="tarifa-gdmth">Tarifa GDMTH
-                <svg class="icono" aria-hidden="true"><use href="#i-info"/></svg></button>
-              <span class="ss-tarifa__texto" role="tooltip" id="tarifa-gdmth">GDMTH: Gran Demanda en Media Tensión Horaria.</span>
-            </span>
-          </li>
-          <li class="ss-publico ss-aparece">
-            <svg class="icono ss-publico__icono" aria-hidden="true"><use href="#i-mineria"/></svg>
-            <h3>Minería</h3>
-            <!-- CONFIRMAR con el dueño: descripción (solarstrom.mx) -->
-            <p>Soluciones para minas, donde la energía eléctrica es vital.</p>
-          </li>
-          <li class="ss-publico ss-aparece">
-            <svg class="icono ss-publico__icono" aria-hidden="true"><use href="#i-gobierno"/></svg>
-            <h3>Gobierno</h3>
-            <p>Oficinas, parques y alumbrado público.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         4. CÓMO FUNCIONA
+         3. CÓMO FUNCIONA
          Ilustración original: Sol → Paneles → Inversor → Tu casa o negocio.
          Al entrar en pantalla (main.js le pone la clase "en-pantalla"), unos
          puntos de energía recorren la línea UNA vez y el sol brilla.
@@ -412,7 +337,7 @@
     </section>
 
     <!-- =================================================================
-         5. CALCULADORA DE AHORRO
+         4. CALCULADORA DE AHORRO
          El cálculo lo hace main.js (bloque "CALCULADORA DE AHORRO").
            ahorro por periodo = pago × porcentaje
            ahorro anual       = ahorro por periodo × (12 si es mensual, 6 si es bimestral)
@@ -510,7 +435,7 @@
     </section>
 
     <!-- =================================================================
-         6. VENTAJAS
+         5. VENTAJAS
          CONFIRMAR con el dueño: datos tomados de solarstrom.mx
          ================================================================= -->
     <section class="seccion ss-seccion" id="ventajas" aria-labelledby="ventajas-titulo">
@@ -541,7 +466,7 @@
     </section>
 
     <!-- =================================================================
-         7. CIERRE: llamado a la acción (banda menta pastel)
+         6. CIERRE: llamado a la acción (banda menta pastel)
          ================================================================= -->
     <section class="ss-cierre" aria-labelledby="ss-cierre-titulo">
       <div class="contenedor ss-cierre__interior ss-aparece">
@@ -562,7 +487,7 @@
       </div>
     </section>
 
-    <!-- 8. CONTACTO: cierre de la página -->
+    <!-- 7. CONTACTO: cierre de la página -->
     <section class="seccion contacto-final ss-contacto" id="contacto-empresa" aria-labelledby="contacto-empresa-titulo">
       <div class="contenedor cierre__interior">
         <span class="etiqueta">Contacto</span>

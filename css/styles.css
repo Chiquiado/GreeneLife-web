@@ -898,38 +898,7 @@ a:hover { color: var(--verde-boton-hover); }
 .ss-solucion__detalle p { margin: 0 0 8px; }
 .ss-solucion__detalle ul { margin: 0; padding-left: 20px; }
 
-/* --- 3. Para quién: mosaico con tooltip de tarifa --- */
-.ss-publicos { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
-@media (min-width: 640px) { .ss-publicos { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .ss-publicos { grid-template-columns: repeat(3, 1fr); } }
-.ss-publico {
-  padding: 24px; background: var(--blanco);
-  border: 1px solid var(--borde); border-radius: var(--radio);
-}
-.ss-publico__icono { width: 40px; height: 40px; margin-bottom: 12px; color: var(--menta-oscuro); }
-.ss-publico h3 { margin-bottom: 6px; font-size: 1.2rem; }
-.ss-publico p { margin: 0 0 12px; color: var(--texto-suave); }
-.ss-tarifa { position: relative; display: inline-block; }
-.ss-tarifa__boton {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
-  font: inherit; font-size: .9rem; font-weight: 700; color: var(--verde-noche);
-  background: var(--azul-claro); border: 1.5px solid var(--azul-enlace); border-radius: 999px; cursor: pointer;
-}
-.ss-tarifa__boton .icono { width: 18px; height: 18px; }
-.ss-tarifa.abierto .ss-tarifa__boton { background: var(--menta-pastel); }   /* abierto con un toque: relleno menta */
-/* Globo del tooltip: escondido hasta hover, foco o toque (clase "abierto" desde main.js) */
-.ss-tarifa__texto {
-  position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 5;
-  width: max-content; max-width: min(260px, 80vw); padding: 10px 14px;
-  background: var(--verde-noche); color: var(--blanco); border-radius: 10px;
-  font-size: .9rem; line-height: 1.4;
-  opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s;
-}
-.ss-tarifa:hover .ss-tarifa__texto,
-.ss-tarifa__boton:focus-visible + .ss-tarifa__texto,
-.ss-tarifa.abierto .ss-tarifa__texto { opacity: 1; visibility: visible; }
-
-/* --- 4. Cómo funciona: ilustración con línea de energía --- */
+/* --- 3. Cómo funciona: ilustración con línea de energía --- */
 .ss-flujo__dibujo { display: block; width: 100%; max-width: 900px; height: auto; margin: 0 auto 32px; }
 .ss-flujo__linea { stroke: #c7d9e8; stroke-width: 8; stroke-linecap: round; }
 /* Puntos de energía: una línea punteada cuyo desplazamiento se anima */
@@ -950,7 +919,7 @@ a:hover { color: var(--verde-boton-hover); }
 .ss-pasos strong::before { content: counter(ss-paso) ". "; }
 .ss-pasos span { color: var(--texto-suave); }
 
-/* --- 6. Ventajas --- */
+/* --- 5. Ventajas --- */
 .ss-ventajas { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
 @media (min-width: 640px) { .ss-ventajas { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1024px) { .ss-ventajas { grid-template-columns: repeat(4, 1fr); } }
@@ -964,7 +933,7 @@ a:hover { color: var(--verde-boton-hover); }
   box-shadow: inset 0 0 0 1px var(--menta-oscuro);   /* borde fino: el pastel sobre el azul claro casi no se ve */
 }
 
-/* --- 7. Cierre: banda menta pastel con texto oscuro --- */
+/* --- 6. Cierre: banda menta pastel con texto oscuro --- */
 .ss-cierre { padding-block: 64px; background: var(--menta-pastel); color: var(--verde-noche); text-align: center;
   border-block: 1px solid var(--menta-oscuro); }   /* separa la banda de las secciones claras de al lado */
 .ss-cierre h2 { color: var(--verde-noche); }
@@ -972,7 +941,7 @@ a:hover { color: var(--verde-boton-hover); }
 .ss-cierre p { max-width: 560px; margin: 0 auto; font-size: 1.1rem; }
 .ss-cierre .portada__botones { justify-content: center; margin-top: 28px; }
 
-/* --- 8. Contacto en menta muy pálido (en el resto del sitio es verde oscuro) --- */
+/* --- 7. Contacto en menta muy pálido (en el resto del sitio es verde oscuro) --- */
 .ss-contacto { background: var(--menta-suave); color: var(--verde-noche); }
 .ss-contacto h2 { color: var(--verde-noche); }
 .ss-contacto .contacto-final__datos { color: var(--verde-noche); }
@@ -1289,19 +1258,19 @@ a:hover { color: var(--verde-boton-hover); }
 /* 5.1 ¿Qué color "más claro" usa cada elemento? (según su fondo) */
 .boton--claro, .boton--borde, .enlace-flecha, .enlace-accion,
 .barra__boton-menu, .menu__lista a,
-.ss-submenu__lista a, .ss-tarifa__boton                 { --color-hover: var(--hover-sobre-claro); }
+.ss-submenu__lista a                                  { --color-hover: var(--hover-sobre-claro); }
 .boton--principal, .boton--borde-claro, .whatsapp-flotante,
 .pie a                          { --color-hover: var(--hover-sobre-oscuro); }
-.para-quien__lista li, .ss-publico, .ss-ventaja, .logo-tarjeta             { --color-hover: var(--hover-sobre-claro); }
+.para-quien__lista li, .ss-ventaja, .logo-tarjeta             { --color-hover: var(--hover-sobre-claro); }
 
 /* Elementos que NO son botones pero también reaccionan al mouse
    ("¿Para quién?" y las cifras destacadas). Como no son clicables,
    no reciben foco con teclado: solo tienen el efecto de mouse encima. */
 
 /* 5.2 Transición suave (solo movimiento y colores) */
-:is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a, .ss-submenu__lista a, .ss-tarifa__boton,
+:is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a, .ss-submenu__lista a,
     .whatsapp-flotante, .pie a, .tarjeta-enlace,
-    .para-quien__lista li, .ss-publico, .ss-ventaja, .cifra, .cifra__numero, .cifra__texto, .logo-tarjeta) {
+    .para-quien__lista li, .ss-ventaja, .cifra, .cifra__numero, .cifra__texto, .logo-tarjeta) {
   transition:
     scale var(--interaccion-tiempo) ease-out,
     translate var(--interaccion-tiempo) ease-out,
@@ -1314,9 +1283,9 @@ a:hover { color: var(--verde-boton-hover); }
 /* 5.3 Mouse encima — solo en dispositivos con mouse (hover: hover).
    En celulares no existe "pasar el mouse": ahí solo se ve el efecto al tocar. */
 @media (hover: hover) {
-  :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a, .ss-submenu__lista a, .ss-tarifa__boton,
+  :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a, .ss-submenu__lista a,
       .whatsapp-flotante, .pie a, .tarjeta-enlace,
-      .para-quien__lista li, .ss-publico, .ss-ventaja, .logo-tarjeta):hover {
+      .para-quien__lista li, .ss-ventaja, .logo-tarjeta):hover {
     scale: var(--interaccion-escala);
     translate: 0 var(--interaccion-subir);
     color: var(--color-hover);
@@ -1337,7 +1306,7 @@ a:hover { color: var(--verde-boton-hover); }
 }
 
 /* 5.4 Foco con teclado: el mismo efecto + el contorno de la sección 2 */
-:is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a, .ss-submenu__lista a, .ss-tarifa__boton,
+:is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a, .ss-submenu__lista a,
     .whatsapp-flotante, .pie a, .tarjeta-enlace):focus-visible {
   scale: var(--interaccion-escala);
   translate: 0 var(--interaccion-subir);
@@ -1354,9 +1323,9 @@ a:hover { color: var(--verde-boton-hover); }
 .pie :focus-visible { outline-color: var(--blanco); }
 
 /* 5.5 Al presionar: se "hunde" un instante (va al final para ganarle a hover) */
-:is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a, .ss-submenu__lista a, .ss-tarifa__boton,
+:is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a, .ss-submenu__lista a,
     .whatsapp-flotante, .pie a, .tarjeta-enlace,
-    .para-quien__lista li, .ss-publico, .ss-ventaja, .cifra, .logo-tarjeta):active {
+    .para-quien__lista li, .ss-ventaja, .cifra, .logo-tarjeta):active {
   scale: var(--interaccion-presion);
   translate: 0 0;
   transition-duration: 80ms;   /* más rápido, para que se sienta como un clic */
@@ -1376,9 +1345,9 @@ a:hover { color: var(--verde-boton-hover); }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   html { scroll-behavior: auto; }
   /* Botones y enlaces: sin agrandar ni mover, solo cambia el color */
-  :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a, .ss-submenu__lista a, .ss-tarifa__boton,
+  :is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a, .ss-submenu__lista a,
       .whatsapp-flotante, .pie a, .tarjeta-enlace,
-      .para-quien__lista li, .ss-publico, .ss-ventaja, .cifra, .logo-tarjeta):is(:hover, :focus-visible, :active) {
+      .para-quien__lista li, .ss-ventaja, .cifra, .logo-tarjeta):is(:hover, :focus-visible, :active) {
     scale: none; translate: none;
   }
   :is(.enlace-flecha, .enlace-accion) .icono { transform: none !important; }
