@@ -186,7 +186,7 @@ calcularAhorro(); // primer cálculo al cargar la página
    ===================================================================== */
 
 // ---- Constantes fáciles de ajustar ----
-const PIXELES_POR_TARJETA = 220;   // px de touchpad o de arrastre para pasar UNA tarjeta (más grande = más lento)
+const PIXELES_POR_TARJETA = 350;   // px de touchpad o de arrastre para pasar UNA tarjeta (más grande = más lento)
 const PAUSA_SNAP_MS = 120;         // ms sin eventos del touchpad para considerar que soltaste los dedos
 const DURACION_SNAP_MS = 300;      // ms que tarda en acomodarse en la tarjeta más cercana
 const DURACION_GIRO_AUTO_MS = 600; // ms de cada avance automático
