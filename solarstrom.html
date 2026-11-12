@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SolarStrom | GreatLife</title>
-  <meta name="description" content="SolarStrom, división de GreatLife: electricidad a partir del sol, autónoma o interconectada con CFE, y soluciones con baterías. Calcula tu ahorro.">
+  <title>SolarStrom, una empresa de GreatLife | Energía solar para hogar, negocio e industria</title>
+  <meta name="description" content="SolarStrom, una empresa de GreatLife: sistemas fotovoltaicos, inversores e ingeniería en energía solar para hogares, negocios e industria. Calcula tu ahorro y cotiza por WhatsApp.">
   <link rel="canonical" href="https://greenlife.mx/solarstrom.html">
 
   <link rel="icon" href="assets/favicon.ico" sizes="any">
@@ -17,10 +17,39 @@
   <meta property="og:locale" content="es_MX">
   <meta property="og:site_name" content="GreatLife">
   <meta property="og:url" content="https://greenlife.mx/solarstrom.html">
-  <meta property="og:title" content="SolarStrom | GreatLife">
-  <meta property="og:description" content="SolarStrom, división de GreatLife: electricidad a partir del sol, autónoma o interconectada con CFE, y soluciones con baterías. Calcula tu ahorro.">
+  <meta property="og:title" content="SolarStrom, una empresa de GreatLife | Energía solar para hogar, negocio e industria">
+  <meta property="og:description" content="SolarStrom, una empresa de GreatLife: sistemas fotovoltaicos, inversores e ingeniería en energía solar para hogares, negocios e industria. Calcula tu ahorro y cotiza por WhatsApp.">
   <meta property="og:image" content="https://greenlife.mx/assets/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image:alt" content="SolarStrom, una empresa de GreatLife">
+
+  <!-- Datos estructurados (JSON-LD) de esta página: SolarStrom como parte de GreatLife -->
+  <!-- DIRECCIÓN: si cambia, actualizar en todo el sitio -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "SolarStrom, una empresa de GreatLife",
+    "description": "Sistemas fotovoltaicos, inversores e ingeniería en energía solar para hogares, negocios e industria.",
+    "url": "https://greenlife.mx/solarstrom.html",
+    "logo": "https://greenlife.mx/assets/empresas/solarstrom.png",
+    "image": "https://greenlife.mx/assets/og-image.jpg",
+    "telephone": "+52 449 183 5772",
+    "parentOrganization": { "@type": "Organization", "name": "GreatLife", "url": "https://greenlife.mx/" },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Independencia #124 Int 1, Loc. Miravalle",
+      "addressLocality": "Jesús María",
+      "addressRegion": "Aguascalientes",
+      "addressCountry": "MX"
+    }
+  }
+  </script>
+
+  <!-- Mejora progresiva: esta línea avisa al CSS que JavaScript sí funciona
+       (clase "js" en <html>). Las animaciones de aparición solo se activan
+       con esa clase, así que sin JavaScript todo se ve normal. -->
+  <script>document.documentElement.classList.add('js');</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,6 +91,9 @@
       <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
       <symbol id="i-ganado" viewBox="0 0 24 24"><path d="M3 21V10l9-6 9 6v11H3zM9 21v-6h6v6M3 10h18M9 15l6 6M15 15l-6 6"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+      <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
     </defs>
   </svg>
 
@@ -111,89 +143,418 @@
     </div>
   </header>
 
-  <main id="contenido">
+  <main id="contenido" class="ss">
 
-    <!-- Cabecera de la página con el logo de SolarStrom -->
-    <section class="cabecera-pagina" aria-labelledby="solarstrom-titulo">
-      <div class="contenedor cabecera-pagina__con-logo">
-        <div class="cabecera-pagina__logo"><img src="assets/empresas/solarstrom.png" alt="" width="420" height="360"></div>
-        <div>
-          <span class="etiqueta etiqueta--clara">Una empresa GreatLife</span>
-          <h1 id="solarstrom-titulo">SolarStrom</h1>
-          <p class="cabecera-pagina__texto">Generamos electricidad a partir del sol, de forma autónoma o interconectada con CFE, y ofrecemos soluciones con baterías.</p>
-          <div class="portada__botones">
-            <a class="boton boton--claro" href="#ahorro">
-              Calcula tu ahorro
-              <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
-            </a>
-            <a class="boton boton--borde-claro" href="index.html#empresas">Regresar</a>
-          </div>
+    <!-- =================================================================
+         0. SUBMENÚ DE ANCLAS
+         Se queda pegado debajo de la barra superior al hacer scroll.
+         main.js resalta (aria-current) el enlace de la sección que se ve.
+         En celular, si no caben, se desliza de lado.
+         ================================================================= -->
+    <nav class="ss-submenu" aria-label="Secciones de SolarStrom">
+      <ul class="contenedor ss-submenu__lista">
+        <li><a href="#soluciones">Soluciones</a></li>
+        <li><a href="#para-quien">Para quién</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#ahorro">Ahorro</a></li>
+        <li><a href="#contacto-empresa">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <!-- =================================================================
+         1. PORTADA (estilo claro)
+         PENDIENTE: no existe assets/video/greatlife-hero.mp4. Cuando exista,
+         ver README ("Video de la portada de SolarStrom") para cambiar la
+         ilustración por el video.
+         ================================================================= -->
+    <section class="ss-portada" aria-labelledby="solarstrom-titulo">
+      <!-- Ilustración original de sol y paneles (decorativa: aria-hidden).
+           El sol gira muy despacio; con "reducir movimiento" se queda quieto. -->
+      <svg class="ss-portada__ilustracion" viewBox="0 0 600 420" aria-hidden="true" focusable="false">
+        <g class="ss-sol">
+          <g class="ss-sol__rayos">
+            <path d="M420 40v-34M420 214v34M507 127h34M299 127h34M482 65l24-24M334 213l24-24M482 189l24 24M334 41l24 24"/>
+          </g>
+          <circle class="ss-sol__disco" cx="420" cy="127" r="62"/>
+        </g>
+        <!-- Paneles: rectángulos inclinados con su cuadrícula -->
+        <g class="ss-panel" transform="translate(250 270) skewX(-18)">
+          <rect width="160" height="92" rx="6"/>
+          <path d="M40 0v92M80 0v92M120 0v92M0 31h160M0 61h160"/>
+        </g>
+        <g class="ss-panel" transform="translate(420 270) skewX(-18)">
+          <rect width="160" height="92" rx="6"/>
+          <path d="M40 0v92M80 0v92M120 0v92M0 31h160M0 61h160"/>
+        </g>
+        <path class="ss-suelo" d="M180 392h420"/>
+      </svg>
+
+      <div class="contenedor ss-portada__contenido">
+        <img class="ss-portada__logo" src="assets/empresas/solarstrom.png" alt="SolarStrom" width="420" height="360">
+        <span class="ss-insignia">Una empresa GreatLife</span>
+        <h1 id="solarstrom-titulo">Energía solar para tu <span class="ss-marcador">hogar, negocio e industria</span></h1>
+        <p class="ss-portada__texto">Sistemas fotovoltaicos, inversores e ingeniería para que generes tu propia electricidad con la luz del sol.</p>
+        <div class="portada__botones">
+          <a class="boton boton--principal" href="#ahorro">
+            Calcula tu ahorro
+            <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
+          </a>
+          <a class="boton boton--borde" href="https://wa.me/524491835772"
+             data-whatsapp="Hola GreatLife, me interesa una cotización de SolarStrom." target="_blank" rel="noopener">
+            <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            Cotizar por WhatsApp
+          </a>
+          <a class="boton boton--borde" href="index.html#empresas">Regresar</a>
         </div>
       </div>
     </section>
 
     <!-- =================================================================
-         CALCULADORA DE AHORRO (se movió aquí desde la portada; funciona igual)
-         El cálculo lo hace main.js cada vez que cambias un valor.
+         2. SOLUCIONES
+         Cada tarjeta tiene un botón "Conocer más" que despliega el detalle.
+         Patrón accesible: el botón dice si está abierto (aria-expanded) y
+         a qué panel controla (aria-controls). Sin JavaScript, todo se ve.
+         CONFIRMAR con el dueño: datos tomados de solarstrom.mx
          ================================================================= -->
-    <section class="seccion" id="ahorro" aria-labelledby="ahorro-titulo">
-      <div class="contenedor calculadora">
-        <div class="calculadora__formulario">
+    <section class="seccion ss-seccion" id="soluciones" aria-labelledby="soluciones-titulo">
+      <div class="contenedor">
+        <div class="encabezado encabezado--centro ss-aparece">
+          <span class="etiqueta">Soluciones</span>
+          <h2 id="soluciones-titulo">Todo lo que necesitas para <span class="ss-marcador">generar tu energía</span></h2>
+        </div>
+
+        <div class="ss-soluciones">
+          <!-- CONFIRMAR con el dueño: celdas de alta eficiencia, cajas de conexión resistentes,
+               vida útil de 20 a 25 años y mantenimiento mínimo (solarstrom.mx) -->
+          <article class="ss-solucion ss-aparece">
+            <svg class="icono ss-solucion__icono" aria-hidden="true"><use href="#i-panel"/></svg>
+            <h3>Sistemas fotovoltaicos</h3>
+            <ul class="lista-check">
+              <li>Paneles para hogares, negocios e industria</li>
+              <li>Vida útil de 20 a 25 años</li>
+              <li>Mantenimiento mínimo</li>
+            </ul>
+            <button class="boton boton--borde ss-solucion__boton" type="button" aria-expanded="false" aria-controls="sol-fv-detalle">
+              Conocer más <svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>
+            </button>
+            <div class="ss-solucion__detalle" id="sol-fv-detalle">
+              <p>Instalamos paneles solares con celdas de alta eficiencia y cajas de conexión hechas para resistir la lluvia y el calor extremo. Con un mantenimiento sencillo, un sistema puede trabajar de 20 a 25 años.</p>
+            </div>
+          </article>
+
+          <!-- CONFIRMAR con el dueño: tecnología MPPT y garantía de 60 meses ampliable a 120 (solarstrom.mx) -->
+          <article class="ss-solucion ss-aparece">
+            <svg class="icono ss-solucion__icono" aria-hidden="true"><use href="#i-inversor"/></svg>
+            <h3>Inversores</h3>
+            <ul class="lista-check">
+              <li>Convierten la corriente directa en alterna</li>
+              <li>Tecnología MPPT</li>
+              <li>Garantía de 60 meses, ampliable a 120</li>
+            </ul>
+            <button class="boton boton--borde ss-solucion__boton" type="button" aria-expanded="false" aria-controls="sol-inv-detalle">
+              Conocer más <svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>
+            </button>
+            <div class="ss-solucion__detalle" id="sol-inv-detalle">
+              <p>Los paneles producen corriente directa; el inversor la convierte en corriente alterna, la que usan tus aparatos. Su tecnología MPPT busca en todo momento el punto en que el panel entrega su máxima potencia. Cuentan con garantía inicial de 60 meses, que puede ampliarse hasta 120.</p>
+            </div>
+          </article>
+
+          <!-- CONFIRMAR con el dueño: lista de servicios de ingeniería (solarstrom.mx) -->
+          <article class="ss-solucion ss-aparece">
+            <svg class="icono ss-solucion__icono" aria-hidden="true"><use href="#i-auditoria"/></svg>
+            <h3>Ingeniería y auditoría</h3>
+            <ul class="lista-check">
+              <li>Auditoría a instalaciones eléctricas</li>
+              <li>Diseño a la medida</li>
+              <li>Mantenimiento de sistemas fotovoltaicos</li>
+            </ul>
+            <button class="boton boton--borde ss-solucion__boton" type="button" aria-expanded="false" aria-controls="sol-ing-detalle">
+              Conocer más <svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>
+            </button>
+            <div class="ss-solucion__detalle" id="sol-ing-detalle">
+              <p>Revisamos tus instalaciones antes y después de instalar:</p>
+              <ul>
+                <li>Auditoría a instalaciones eléctricas.</li>
+                <li>Auditoría a sistemas de energía renovable.</li>
+                <li>Diseño y soluciones a la medida en sistemas fotovoltaicos.</li>
+                <li>Mantenimiento a sistemas fotovoltaicos.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. PARA QUIÉN
+         Algunas tarjetas tienen un botón (i) que muestra qué tarifa de CFE
+         suele corresponder. El "tooltip" se ve con el mouse encima, con el
+         foco del teclado o al tocarlo en celular (main.js). Escape lo cierra.
+         CONFIRMAR con el dueño: segmentos y tarifas tomados de solarstrom.mx
+         ================================================================= -->
+    <section class="seccion seccion--suave ss-seccion ss-seccion--azul" id="para-quien" aria-labelledby="para-quien-titulo">
+      <div class="contenedor">
+        <div class="encabezado encabezado--centro ss-aparece">
+          <span class="etiqueta">Para quién</span>
+          <h2 id="para-quien-titulo">Soluciones para <span class="ss-marcador">cada tipo de consumo</span></h2>
+        </div>
+
+        <ul class="ss-publicos">
+          <li class="ss-publico ss-aparece">
+            <svg class="icono ss-publico__icono" aria-hidden="true"><use href="#i-hogar"/></svg>
+            <h3>Hogares</h3>
+            <!-- CONFIRMAR con el dueño: "consumos superiores a $800 bimestrales" -->
+            <p>Con consumos superiores a $800 bimestrales.</p>
+            <span class="ss-tarifa">
+              <button class="ss-tarifa__boton" type="button" aria-describedby="tarifa-dac">Tarifa DAC
+                <svg class="icono" aria-hidden="true"><use href="#i-info"/></svg></button>
+              <span class="ss-tarifa__texto" role="tooltip" id="tarifa-dac">DAC: Doméstica de Alto Consumo.</span>
+            </span>
+          </li>
+          <li class="ss-publico ss-aparece">
+            <svg class="icono ss-publico__icono" aria-hidden="true"><use href="#i-negocio"/></svg>
+            <h3>Pequeños negocios</h3>
+            <p>Tortillerías, neverías, carnicerías y tiendas de abarrotes.</p>
+            <span class="ss-tarifa">
+              <button class="ss-tarifa__boton" type="button" aria-describedby="tarifa-pdbt">Tarifa PDBT
+                <svg class="icono" aria-hidden="true"><use href="#i-info"/></svg></button>
+              <span class="ss-tarifa__texto" role="tooltip" id="tarifa-pdbt">PDBT: Pequeña Demanda en Baja Tensión.</span>
+            </span>
+          </li>
+          <li class="ss-publico ss-aparece">
+            <svg class="icono ss-publico__icono" aria-hidden="true"><use href="#i-agro"/></svg>
+            <h3>Sector agropecuario</h3>
+            <p>Ranchos, granjas y producción agrícola.</p>
+          </li>
+          <li class="ss-publico ss-aparece">
+            <svg class="icono ss-publico__icono" aria-hidden="true"><use href="#i-industria"/></svg>
+            <h3>Industria</h3>
+            <p>Plantas y naves industriales.</p>
+            <span class="ss-tarifa">
+              <button class="ss-tarifa__boton" type="button" aria-describedby="tarifa-gdm">Tarifas GDMTO y GDMTH
+                <svg class="icono" aria-hidden="true"><use href="#i-info"/></svg></button>
+              <span class="ss-tarifa__texto" role="tooltip" id="tarifa-gdm">GDMTO: Gran Demanda en Media Tensión Ordinaria. GDMTH: Gran Demanda en Media Tensión Horaria.</span>
+            </span>
+          </li>
+          <li class="ss-publico ss-aparece">
+            <svg class="icono ss-publico__icono" aria-hidden="true"><use href="#i-mineria"/></svg>
+            <h3>Minería</h3>
+            <p>Operaciones mineras.</p>
+          </li>
+          <li class="ss-publico ss-aparece">
+            <svg class="icono ss-publico__icono" aria-hidden="true"><use href="#i-gobierno"/></svg>
+            <h3>Gobierno</h3>
+            <p>Oficinas, parques y alumbrado público.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. CÓMO FUNCIONA
+         Ilustración original: Sol → Paneles → Inversor → Tu casa o negocio.
+         Al entrar en pantalla (main.js le pone la clase "en-pantalla"), unos
+         puntos de energía recorren la línea UNA vez y el sol brilla.
+         Con "reducir movimiento" se ve quieta. El SVG es decorativo: los
+         pasos están escritos en la lista de abajo.
+         ================================================================= -->
+    <section class="seccion ss-seccion" id="como-funciona" aria-labelledby="como-titulo">
+      <div class="contenedor">
+        <div class="encabezado encabezado--centro ss-aparece">
+          <span class="etiqueta">Cómo funciona</span>
+          <h2 id="como-titulo">Del sol a tu <span class="ss-marcador">casa o negocio</span></h2>
+        </div>
+
+        <div class="ss-flujo ss-aparece" data-flujo>
+          <svg class="ss-flujo__dibujo" viewBox="0 0 800 160" aria-hidden="true" focusable="false">
+            <!-- Línea de energía que une los 4 pasos -->
+            <path class="ss-flujo__linea" d="M100 80H700"/>
+            <path class="ss-flujo__energia" d="M100 80H700"/>
+            <!-- 1. Sol -->
+            <g class="ss-flujo__sol">
+              <circle class="ss-flujo__brillo" cx="100" cy="80" r="52"/>
+              <circle class="ss-flujo__disco" cx="100" cy="80" r="34"/>
+            </g>
+            <!-- 2. Paneles -->
+            <g class="ss-flujo__nodo" transform="translate(300 80)">
+              <circle r="46"/>
+              <g transform="translate(-26 -16) skewX(-12)"><rect width="52" height="32" rx="3"/><path d="M17 0v32M35 0v32M0 16h52"/></g>
+            </g>
+            <!-- 3. Inversor -->
+            <g class="ss-flujo__nodo" transform="translate(500 80)">
+              <circle r="46"/>
+              <rect x="-20" y="-24" width="40" height="48" rx="6"/>
+              <path d="M-11 4c4-8 8-8 11 0s7 8 11 0"/>
+            </g>
+            <!-- 4. Casa o negocio -->
+            <g class="ss-flujo__nodo" transform="translate(700 80)">
+              <circle r="46"/>
+              <path d="M-24 2L0-20 24 2M-17-4v26h34V-4M-6 22V8h12v14"/>
+            </g>
+          </svg>
+
+          <ol class="ss-pasos">
+            <li><strong>Sol</strong> <span>La luz del sol llega a los paneles.</span></li>
+            <li><strong>Paneles</strong> <span>Captan la luz y generan corriente directa.</span></li>
+            <li><strong>Inversor</strong> <span>Convierte la corriente directa en corriente alterna.</span></li>
+            <li><strong>Tu casa o negocio</strong> <span>La energía se usa en tus aparatos e instalaciones.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. CALCULADORA DE AHORRO
+         El cálculo lo hace main.js (bloque "CALCULADORA DE AHORRO").
+           ahorro por periodo = pago × porcentaje
+           ahorro anual       = ahorro por periodo × (12 si es mensual, 6 si es bimestral)
+         No se guarda ni se envía nada: todo se calcula en tu navegador.
+         ================================================================= -->
+    <section class="seccion seccion--suave ss-seccion ss-seccion--azul" id="ahorro" aria-labelledby="ahorro-titulo">
+      <div class="contenedor calculadora ss-calculadora">
+        <div class="calculadora__formulario ss-aparece">
           <span class="etiqueta">Calculadora de ahorro</span>
-          <h2 id="ahorro-titulo">¿Cuánto podrías <span class="acento">ahorrar</span>?</h2>
+          <h2 id="ahorro-titulo">¿Cuánto podrías <span class="ss-marcador">ahorrar</span>?</h2>
           <p class="calculadora__intro">Escribe cuánto pagas de luz y elige qué parte de tu consumo quieres cubrir con energía solar.</p>
 
           <!-- Cada <label> está unido a su campo con for="..." = id="...":
                al tocar el texto se activa el campo y los lectores de pantalla lo leen en voz alta. -->
           <form id="form-calculadora" novalidate>
+            <!-- ¿El recibo es mensual o bimestral? (CFE suele cobrar cada dos meses en casas) -->
+            <fieldset class="campo campo--opciones">
+              <legend>Mi recibo de luz es</legend>
+              <label class="opcion"><input type="radio" name="periodo" value="mensual" checked> Mensual</label>
+              <label class="opcion"><input type="radio" name="periodo" value="bimestral"> Bimestral</label>
+            </fieldset>
+
             <div class="campo">
-              <label for="calc-pago">¿Cuánto pagas de luz al mes? (MXN)</label>
+              <label for="calc-pago">¿Cuánto pagas de luz <span data-periodo-texto>al mes</span>? (MXN)</label>
               <div class="campo__con-prefijo">
                 <span aria-hidden="true">$</span>
                 <!-- inputmode="numeric" abre el teclado de números en el celular.
                      step="1000": las flechitas (y las teclas ↑ ↓) suben o bajan de 1000 en 1000.
                      Aun así se puede escribir cualquier cantidad, como 2500. -->
-                <input id="calc-pago" name="pago" type="number" inputmode="numeric" min="0" step="1000" placeholder="Ej. 2500" aria-describedby="calc-pago-ayuda">
+                <input id="calc-pago" name="pago" type="number" inputmode="numeric" min="0" max="10000000" step="1000"
+                       placeholder="Ej. 2500" aria-describedby="calc-pago-ayuda calc-pago-error">
               </div>
-              <p class="campo__ayuda" id="calc-pago-ayuda">Si tu recibo de CFE llega cada dos meses (bimestral), divide el total entre 2.</p>
+              <p class="campo__ayuda" id="calc-pago-ayuda">Escribe el total de tu recibo, sin centavos.</p>
+              <p class="campo__error" id="calc-pago-error"></p>
             </div>
 
             <div class="campo">
-              <label for="calc-porcentaje">Porcentaje de tu consumo a cubrir:
-                <!-- <output> muestra el valor elegido en la barra deslizable -->
-                <output id="calc-porcentaje-valor" for="calc-porcentaje">80 %</output>
-              </label>
-              <input id="calc-porcentaje" name="porcentaje" type="range" min="10" max="100" step="5" value="80">
+              <label for="calc-porcentaje">Porcentaje de tu consumo a cubrir con solar</label>
+              <!-- La barra y el campo numérico están sincronizados: puedes usar cualquiera de los dos -->
+              <div class="ss-porcentaje">
+                <input id="calc-porcentaje" name="porcentaje" type="range" min="10" max="100" step="5" value="80"
+                       aria-describedby="calc-porcentaje-valor">
+                <span class="ss-porcentaje__numero">
+                  <input id="calc-porcentaje-num" type="number" inputmode="numeric" min="10" max="100" step="5" value="80"
+                         aria-label="Porcentaje a cubrir, en número">
+                  <span aria-hidden="true">%</span>
+                </span>
+              </div>
               <div class="campo__extremos" aria-hidden="true"><span>10 %</span><span>100 %</span></div>
+              <output id="calc-porcentaje-valor" class="solo-lector" for="calc-porcentaje">80 %</output>
             </div>
           </form>
         </div>
 
-        <!-- Resultados. aria-live="polite" hace que el lector de pantalla anuncie los cambios -->
-        <div class="calculadora__resultado" aria-live="polite">
+        <!-- Tarjeta de resultados -->
+        <div class="calculadora__resultado ss-resultado ss-aparece">
           <div class="resultado">
-            <span class="resultado__etiqueta">Ahorro mensual aproximado</span>
+            <span class="resultado__etiqueta">Ahorro <span data-periodo-texto>al mes</span> aproximado</span>
             <span class="resultado__valor" id="calc-mensual">$0</span>
           </div>
           <div class="resultado">
             <span class="resultado__etiqueta">Ahorro anual aproximado</span>
             <span class="resultado__valor resultado__valor--grande" id="calc-anual">$0</span>
           </div>
-          <a class="boton boton--claro" id="calc-whatsapp" href="https://wa.me/524491835772" data-whatsapp target="_blank" rel="noopener">
+
+          <!-- Comparación con barras. El texto de cada barra es su "alternativa de texto". -->
+          <div class="ss-barras">
+            <p class="ss-barras__titulo">Tu recibo <span data-periodo-texto>al mes</span></p>
+            <div class="ss-barra">
+              <span class="ss-barra__nombre">Pago actual</span>
+              <span class="ss-barra__pista"><span class="ss-barra__relleno ss-barra__relleno--actual" id="calc-barra-actual"></span></span>
+              <span class="ss-barra__valor" id="calc-pago-actual">$0</span>
+            </div>
+            <div class="ss-barra">
+              <span class="ss-barra__nombre">Pago con solar</span>
+              <span class="ss-barra__pista"><span class="ss-barra__relleno ss-barra__relleno--solar" id="calc-barra-solar"></span></span>
+              <span class="ss-barra__valor" id="calc-pago-solar">$0</span>
+            </div>
+          </div>
+
+          <!-- Ahorro acumulado (opcional: ver CALC_ANIOS_ACUMULADO en main.js) -->
+          <ul class="ss-acumulado" id="calc-acumulado"></ul>
+
+          <a class="boton boton--claro" id="calc-whatsapp" href="https://wa.me/524491835772" target="_blank" rel="noopener">
             <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-            Quiero una cotización exacta
+            Quiero esta cotización
           </a>
           <p class="calculadora__aviso">
-            <strong>Importante:</strong> este cálculo es solo un estimado con fines informativos.
-            El ahorro real depende de tu tarifa y consumo, la ubicación, la orientación del techo
-            y el equipo que se instale. Para conocer un número exacto, pide tu cotización gratis.
+            Este es un estimado. La cotización real depende de tu consumo, ubicación y condiciones del lugar de instalación.
           </p>
+          <!-- Solo para lectores de pantalla: resume el resultado un momento después de que dejas de escribir -->
+          <p class="solo-lector" aria-live="polite" id="calc-anuncio"></p>
         </div>
       </div>
     </section>
 
+    <!-- =================================================================
+         6. VENTAJAS
+         CONFIRMAR con el dueño: datos tomados de solarstrom.mx
+         ================================================================= -->
+    <section class="seccion ss-seccion" id="ventajas" aria-labelledby="ventajas-titulo">
+      <div class="contenedor">
+        <div class="encabezado encabezado--centro ss-aparece">
+          <span class="etiqueta">Ventajas</span>
+          <h2 id="ventajas-titulo">Una inversión <span class="ss-marcador">que dura</span></h2>
+        </div>
+        <ul class="ss-ventajas">
+          <li class="ss-ventaja ss-aparece">
+            <svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg>
+            <strong>Vida útil de 20 a 25 años</strong>
+          </li>
+          <li class="ss-ventaja ss-aparece">
+            <svg class="icono" aria-hidden="true"><use href="#i-instalar"/></svg>
+            <strong>Mantenimiento mínimo</strong>
+          </li>
+          <li class="ss-ventaja ss-aparece">
+            <svg class="icono" aria-hidden="true"><use href="#i-panel"/></svg>
+            <strong>Se instala en azoteas, estructuras o lugares sin red eléctrica</strong>
+          </li>
+          <li class="ss-ventaja ss-aparece">
+            <svg class="icono" aria-hidden="true"><use href="#i-escudo"/></svg>
+            <strong>Inversores con garantía de 60 meses, ampliable a 120</strong>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-    <!-- CONTACTO: cierre de la página -->
+    <!-- =================================================================
+         7. CIERRE: llamado a la acción (verde con detalle canario)
+         ================================================================= -->
+    <section class="ss-cierre" aria-labelledby="ss-cierre-titulo">
+      <div class="contenedor ss-cierre__interior ss-aparece">
+        <span class="ss-insignia">SolarStrom</span>
+        <h2 id="ss-cierre-titulo">Empieza a ahorrar en tu recibo de luz</h2>
+        <p>Cuéntanos cuánto pagas de luz y te preparamos una cotización sin compromiso.</p>
+        <div class="portada__botones">
+          <a class="boton boton--claro" href="https://wa.me/524491835772"
+             data-whatsapp="Hola GreatLife, me interesa una cotización de SolarStrom." target="_blank" rel="noopener">
+            <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            Escríbenos por WhatsApp
+          </a>
+          <a class="boton boton--borde-claro" href="tel:+524491835772">
+            <svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg>
+            Llamar
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACTO: cierre de la página -->
     <section class="seccion seccion--oscura contacto-final" id="contacto-empresa" aria-labelledby="contacto-empresa-titulo">
       <div class="contenedor cierre__interior">
         <span class="etiqueta etiqueta--clara">Contacto</span>

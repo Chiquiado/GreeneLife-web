@@ -211,7 +211,7 @@ Netlify o Cloudflare publicarán la nueva versión solos en uno o dos minutos.
 ### Páginas del sitio
 - `index.html`: portada (introducción, cifras, sectores, carrusel de empresas, certificaciones, cómo funciona y contacto).
 - `historia.html`: Nuestra historia (historia, misión y visión, clientes y marcas).
-- `solarstrom.html`: SolarStrom con la calculadora de ahorro.
+- `solarstrom.html`: página completa de SolarStrom en estilo claro (submenú de anclas, portada, soluciones, para quién, cómo funciona, calculadora de ahorro mensual/bimestral, ventajas, cierre y contacto). Sus estilos están en la sección "4.4-F Página SolarStrom" de `css/styles.css` (clases que empiezan con `ss-`) y su comportamiento en `js/main.js` (bloques "CALCULADORA DE AHORRO" y "PÁGINA SOLARSTROM").
 - `solarheat.html`, `ownlight.html`, `solarwatch.html`, `the-best-force.html`, `geodrill.html` e `insumos-medicos.html`: una página por división, con la misma estructura que SolarStrom (portada con logo, secciones, contacto final y botón para regresar). El botón "Ver más" de cada tarjeta del carrusel lleva a su página.
 - `aviso-privacidad.html`: pendiente (ver abajo).
 
@@ -224,6 +224,18 @@ Los logos de empresas, certificaciones, clientes y marcas se tomaron de la prese
 - [ ] **Logo de la línea de insumos médicos y veterinarios**: la presentación no trae uno; por ahora la tarjeta del carrusel usa el logo de GreatLife.
 - [x] **Dirección unificada**: la única dirección es "Av. Independencia #124 Int 1, Loc. Miravalle, Jesús María, Aguascalientes, México". Aparece en el JSON-LD y el contacto de `index.html`, en el pie de todas las páginas y en el bloque de contacto final de cada división. Cada lugar lleva el comentario `DIRECCIÓN: si cambia, actualizar en todo el sitio`: si cambia, busca ese texto y actualízala en todos.
 - [ ] **Imágenes de las divisiones**: por ahora cada página solo tiene el logo de la división. Agregar fotos reales de los productos cuando las haya.
+- [ ] **Video de la portada de SolarStrom**: no existe `assets/video/greatlife-hero.mp4`, así que la portada usa una ilustración SVG de sol y paneles. Cuando tengas el video (corto, sin audio, comprimido) y una imagen de póster:
+  1. Guárdalos en `assets/video/greatlife-hero.mp4` y `assets/video/greatlife-hero.jpg`.
+  2. En `solarstrom.html`, dentro de `<section class="ss-portada">`, cambia el `<svg class="ss-portada__ilustracion">…</svg>` por:
+     `<video class="ss-portada__ilustracion" autoplay muted loop playsinline preload="metadata" poster="assets/video/greatlife-hero.jpg" aria-hidden="true"><source src="assets/video/greatlife-hero.mp4" type="video/mp4"></video>`
+  3. Con "reducir movimiento" el video debe quedarse en el póster: avísale a quien mantenga el sitio para agregar esa parte en `main.js`.
+- [ ] **CONFIRMAR con el dueño (datos de solarstrom.mx usados en `solarstrom.html`)**. Cada uno está marcado en el HTML con el comentario "CONFIRMAR con el dueño":
+  - Sistemas fotovoltaicos: celdas de alta eficiencia, cajas de conexión resistentes a lluvia y calor extremo, vida útil de 20 a 25 años y mantenimiento mínimo.
+  - Inversores: tecnología MPPT y garantía inicial de 60 meses, ampliable hasta 120.
+  - Ingeniería y auditoría: auditoría a instalaciones eléctricas, auditoría a sistemas de energía renovable, diseño a la medida y mantenimiento de sistemas fotovoltaicos.
+  - Para quién: hogares con consumos superiores a $800 bimestrales; pequeños negocios (tortillerías, neverías, carnicerías, tiendas de abarrotes); sector agropecuario; industria; minería; gobierno (oficinas, parques, alumbrado público).
+  - Tarifas de CFE y su significado: DAC (Doméstica de Alto Consumo) en Hogares, PDBT (Pequeña Demanda en Baja Tensión) en Pequeños negocios, GDMTO y GDMTH (Gran Demanda en Media Tensión Ordinaria / Horaria) en Industria. Confirmar también si Agropecuario, Minería y Gobierno deben mostrar alguna tarifa (por ahora no muestran ninguna).
+  - Ventajas: vida útil de 20 a 25 años, mantenimiento mínimo, instalación en azoteas, estructuras o lugares sin red eléctrica, e inversores con garantía de 60 meses ampliable a 120.
 - [ ] **Aviso de privacidad**: `aviso-privacidad.html` solo dice "en preparación". Es obligatorio en México (Ley Federal de Protección de Datos Personales en Posesión de los Particulares) porque el formulario recibe datos personales. Cuando esté listo, quita `<meta name="robots" content="noindex">` de esa página y agrégala a `sitemap.xml`.
 - [ ] **Razón social**: por ahora no aparece en ningún texto visible del sitio (el pie dice "© 2026 GreatLife" y el JSON-LD no incluye `legalName`). Decidir con el dueño y con asesoría legal cómo y dónde mostrarla, por ejemplo en el aviso de privacidad, donde normalmente debe identificarse al responsable de los datos.
 - [ ] **Endpoint del formulario**: configurar Formspree o Web3Forms (sección 3). Mientras tanto, el formulario abre WhatsApp.
