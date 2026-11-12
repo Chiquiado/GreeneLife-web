@@ -867,6 +867,8 @@ a:hover { color: var(--verde-boton-hover); }
    Mientras no haya foto: bloque claro con rayas y la leyenda "FOTO: …" (clase .foto, sección 3).
    Con foto real (<img class="foto-real ss-solucion__foto">) se ve igual de tamaño. */
 .ss-solucion__foto { aspect-ratio: 4 / 3; margin-bottom: 20px; }
+/* Foto de producto con fondo blanco (por ejemplo, el inversor): se ve completa, sin recortar */
+.ss-solucion__foto--producto { object-fit: contain; padding: 12px; background: var(--blanco); border: 1px solid var(--borde); }
 .ss .foto {
   background:
     repeating-linear-gradient(135deg, rgba(255,255,255,.35) 0 14px, transparent 14px 28px),
