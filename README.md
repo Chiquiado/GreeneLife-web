@@ -216,10 +216,10 @@ Netlify o Cloudflare publicarán la nueva versión solos en uno o dos minutos.
 ## 7. Pendientes
 
 ### Páginas del sitio
-- `index.html`: portada (introducción, cifras, sectores, carrusel de empresas, certificaciones, cómo funciona y contacto).
+- `index.html`: portada (introducción, cifras, sectores, carrusel de empresas, cómo funciona y contacto).
 - `historia.html`: Nuestra historia (historia, misión y visión, clientes y marcas).
-- `solarstrom.html`: página completa de SolarStrom en estilo claro (portada, soluciones, cómo funciona, calculadora de ahorro mensual/bimestral, ventajas, cierre y contacto). Sus estilos están en la sección "4.4-F Página SolarStrom" de `css/styles.css` (clases que empiezan con `ss-`) y su comportamiento en `js/main.js` (bloques "CALCULADORA DE AHORRO" y "PÁGINA SOLARSTROM").
-- `solarheat.html`, `ownlight.html`, `solarwatch.html`, `the-best-force.html`, `geodrill.html` e `insumos-medicos.html`: una página por división, con la misma estructura que SolarStrom (portada con logo, secciones, contacto final y botón para regresar). El botón "Ver más" de cada tarjeta del carrusel lleva a su página.
+- `solarstrom.html`: página completa de SolarStrom en estilo claro (portada, soluciones, cómo funciona, calculadora de ahorro mensual/bimestral, ventajas, certificaciones, marcas, cierre y contacto). Sus estilos están en la sección "4.4-F Página SolarStrom" de `css/styles.css` (clases que empiezan con `ss-`) y su comportamiento en `js/main.js` (bloques "CALCULADORA DE AHORRO" y "PÁGINA SOLARSTROM").
+- `solarheat.html`, `ownlight.html`, `solarwatch.html`, `the-best-force.html`, `geodrill.html` e `insumos-medicos.html`: una página por división, con la misma estructura que SolarStrom (portada con logo, secciones, contacto final y botón para regresar). El botón "Ver más" de cada tarjeta del carrusel lleva a su página. SolarHeat, Ownlight, SolarWatch y Geodrill (igual que SolarStrom y Nuestra historia) muestran la sección "Marcas que manejamos" con los mismos logos: si cambian las marcas, actualízalas en esas 6 páginas.
 - `aviso-privacidad.html`: pendiente (ver abajo).
 
 Todas (menos el aviso de privacidad) repiten la misma barra superior y el mismo pie. Si cambias el menú o el pie, cámbialo en todas.
