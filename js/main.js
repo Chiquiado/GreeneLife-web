@@ -112,10 +112,12 @@ window.addEventListener('scroll', function () {
 
 
 /* =====================================================================
-   CALCULADORA DE AHORRO
+   CALCULADORA DE AHORRO (solarstrom.html)
    Fórmula (aproximada):
-     ahorro mensual = pago mensual × (porcentaje ÷ 100)
-     ahorro anual   = ahorro mensual × 12
+     ahorro por periodo = pago por periodo × (porcentaje ÷ 100)
+     pago con solar     = pago por periodo × (1 − porcentaje ÷ 100)
+     ahorro anual       = ahorro por periodo × periodos al año (12 mensual, 6 bimestral)
+   No se guarda ni se envía nada: todo se calcula aquí, en el navegador.
    ===================================================================== */
 
 // Da formato de dinero mexicano: 2500 → "$2,500"
@@ -125,44 +127,163 @@ const formatoPesos = new Intl.NumberFormat('es-MX', {
   maximumFractionDigits: 0
 });
 
+// ---- Ajustes fáciles de cambiar ----
+const CALC_PAGO_MAXIMO = 10000000;    // pago más alto que aceptamos (10 millones)
+const CALC_ANIOS_ACUMULADO = [5, 10]; // años del "ahorro acumulado". Para quitarlo, déjalo vacío: []
+const CALC_ESPERA_ANUNCIO = 900;      // ms que espera el lector de pantalla antes de leer el resultado
+const CALC_DURACION_CONTEO = 500;     // ms del efecto de conteo de los números
+
+// Datos de cada periodo: cuántos hay en un año y cómo se escribe
+const PERIODOS = {
+  mensual:   { porAnio: 12, texto: 'al mes' },
+  bimestral: { porAnio: 6,  texto: 'al bimestre' }
+};
+
 const formCalculadora = document.getElementById('form-calculadora');
-const campoPago = document.getElementById('calc-pago');
-const campoPorcentaje = document.getElementById('calc-porcentaje');
-const textoPorcentaje = document.getElementById('calc-porcentaje-valor');
-const textoMensual = document.getElementById('calc-mensual');
-const textoAnual = document.getElementById('calc-anual');
-const botonCalcWhatsApp = document.getElementById('calc-whatsapp');
 
 // La calculadora solo existe en solarstrom.html. "if (formCalculadora)" evita
 // errores en las páginas que no la tienen (si no existe, vale null).
 if (formCalculadora) {
 
-function calcularAhorro() {
-  // Number() convierte el texto del campo en número. Si está vacío o es inválido, usamos 0.
-  let pago = Number(campoPago.value);
-  if (!pago || pago < 0) pago = 0;
+const campoPago = document.getElementById('calc-pago');
+const errorPago = document.getElementById('calc-pago-error');
+const campoPorcentaje = document.getElementById('calc-porcentaje');         // barra deslizable
+const campoPorcentajeNum = document.getElementById('calc-porcentaje-num');  // campo numérico
+const textoPorcentaje = document.getElementById('calc-porcentaje-valor');
+const textoAhorro = document.getElementById('calc-mensual');
+const textoAnual = document.getElementById('calc-anual');
+const textoPagoActual = document.getElementById('calc-pago-actual');
+const textoPagoSolar = document.getElementById('calc-pago-solar');
+const barraActual = document.getElementById('calc-barra-actual');
+const barraSolar = document.getElementById('calc-barra-solar');
+const listaAcumulado = document.getElementById('calc-acumulado');
+const botonCalcWhatsApp = document.getElementById('calc-whatsapp');
+const anuncioCalc = document.getElementById('calc-anuncio');
+const reducirMovimientoCalc = window.matchMedia('(prefers-reduced-motion: reduce)');
+let pagoTocado = false;     // solo mostramos errores después de que la persona escribe algo
+let esperaAnuncio = null;
 
-  const porcentaje = Number(campoPorcentaje.value);
-  const mensual = pago * (porcentaje / 100);
-  const anual = mensual * 12;
-
-  // Mostramos los resultados en la página
-  textoPorcentaje.textContent = porcentaje + ' %';
-  textoMensual.textContent = formatoPesos.format(mensual);
-  textoAnual.textContent = formatoPesos.format(anual);
-
-  // El botón de WhatsApp lleva los datos de la calculadora en el mensaje
-  let mensaje = WHATSAPP_MENSAJE;
-  if (pago > 0) {
-    mensaje = 'Hola GreatLife, pago aproximadamente ' + formatoPesos.format(pago) +
-      ' de luz al mes y me interesa cubrir el ' + porcentaje + ' % con energía solar. ¿Me pueden cotizar?';
-  }
-  botonCalcWhatsApp.href = enlaceWhatsApp(mensaje);
+// ¿Qué periodo eligió? (el radio marcado)
+function periodoElegido() {
+  return formCalculadora.querySelector('input[name="periodo"]:checked').value;
 }
 
-// El evento "input" se dispara cada vez que el valor cambia (al escribir o mover la barra)
-campoPago.addEventListener('input', calcularAhorro);
-campoPorcentaje.addEventListener('input', calcularAhorro);
+// Revisa el pago. Devuelve { valor, error } (error vacío = todo bien)
+function leerPago() {
+  const texto = campoPago.value.trim();
+  const valor = Number(texto);
+  if (texto === '') return { valor: 0, error: 'Escribe cuánto pagas de luz.' };
+  if (!Number.isFinite(valor)) return { valor: 0, error: 'Escribe solo números.' };
+  if (valor < 0) return { valor: 0, error: 'La cantidad no puede ser negativa.' };
+  if (valor === 0) return { valor: 0, error: 'Escribe una cantidad mayor a $0.' };
+  if (valor > CALC_PAGO_MAXIMO) return { valor: 0, error: 'Escribe una cantidad menor a ' + formatoPesos.format(CALC_PAGO_MAXIMO) + '.' };
+  return { valor: valor, error: '' };
+}
+
+// Efecto de conteo: el número "corre" desde el valor anterior hasta el nuevo
+function mostrarConConteo(elemento, valorFinal) {
+  const inicio = Number(elemento.dataset.valor || 0);
+  elemento.dataset.valor = valorFinal;
+  cancelAnimationFrame(Number(elemento.dataset.cuadro || 0));
+  if (reducirMovimientoCalc.matches || inicio === valorFinal) {
+    elemento.textContent = formatoPesos.format(valorFinal);
+    return;
+  }
+  const t0 = performance.now();
+  function paso(t) {
+    const p = Math.min(1, (t - t0) / CALC_DURACION_CONTEO);
+    const suave = 1 - Math.pow(1 - p, 3);   // empieza rápido y frena al final
+    elemento.textContent = formatoPesos.format(inicio + (valorFinal - inicio) * suave);
+    if (p < 1) elemento.dataset.cuadro = requestAnimationFrame(paso);
+  }
+  elemento.dataset.cuadro = requestAnimationFrame(paso);
+}
+
+function calcularAhorro() {
+  const periodo = PERIODOS[periodoElegido()];
+  const pago = leerPago();
+  const porcentaje = Number(campoPorcentaje.value);
+
+  // Mensaje de error (solo si ya escribió algo)
+  const hayError = pago.error !== '' && pagoTocado;
+  errorPago.textContent = hayError ? pago.error : '';
+  campoPago.setAttribute('aria-invalid', hayError ? 'true' : 'false');
+
+  // Las cuentas
+  const ahorro = pago.valor * (porcentaje / 100);
+  const pagoConSolar = pago.valor - ahorro;
+  const anual = ahorro * periodo.porAnio;
+
+  // Textos que dicen "al mes" o "al bimestre"
+  document.querySelectorAll('[data-periodo-texto]').forEach(function (s) { s.textContent = periodo.texto; });
+  textoPorcentaje.textContent = porcentaje + ' %';
+
+  // Resultados con efecto de conteo
+  mostrarConConteo(textoAhorro, ahorro);
+  mostrarConConteo(textoAnual, anual);
+  mostrarConConteo(textoPagoActual, pago.valor);
+  mostrarConConteo(textoPagoSolar, pagoConSolar);
+
+  // Barras: el pago actual es el 100 %; el pago con solar, lo que queda
+  barraActual.style.width = pago.valor > 0 ? '100%' : '0';
+  barraSolar.style.width = pago.valor > 0 ? (100 - porcentaje) + '%' : '0';
+
+  // Ahorro acumulado (ahorro anual × años), sin considerar cambios en la tarifa
+  listaAcumulado.innerHTML = '';
+  if (pago.valor > 0) {
+    CALC_ANIOS_ACUMULADO.forEach(function (anios) {
+      const li = document.createElement('li');
+      li.innerHTML = '<span>Ahorro acumulado en ' + anios + ' años<small>sin considerar cambios en la tarifa</small></span>' +
+        '<strong>' + formatoPesos.format(anual * anios) + '</strong>';
+      listaAcumulado.appendChild(li);
+    });
+  }
+
+  // Botón de WhatsApp con los datos escritos
+  let mensaje = 'Hola GreatLife, me interesa una cotización de SolarStrom.';
+  if (pago.valor > 0) {
+    mensaje += ' Pago de luz: ' + formatoPesos.format(pago.valor) + ' ' + periodo.texto +
+      ' (recibo ' + periodoElegido() + '). Quiero cubrir el ' + porcentaje + ' % con energía solar.' +
+      ' Ahorro estimado según la calculadora: ' + formatoPesos.format(ahorro) + ' ' + periodo.texto +
+      ' (' + formatoPesos.format(anual) + ' al año).';
+  }
+  botonCalcWhatsApp.href = enlaceWhatsApp(mensaje);
+
+  // Lector de pantalla: espera a que dejes de escribir para leer el resultado
+  clearTimeout(esperaAnuncio);
+  esperaAnuncio = setTimeout(function () {
+    anuncioCalc.textContent = pago.valor > 0
+      ? 'Ahorro aproximado: ' + formatoPesos.format(ahorro) + ' ' + periodo.texto + ', ' + formatoPesos.format(anual) + ' al año.'
+      : '';
+  }, CALC_ESPERA_ANUNCIO);
+}
+
+// Escribir en el pago
+campoPago.addEventListener('input', function () { pagoTocado = true; calcularAhorro(); });
+
+// La barra y el campo numérico del porcentaje se copian el valor uno al otro
+campoPorcentaje.addEventListener('input', function () {
+  campoPorcentajeNum.value = campoPorcentaje.value;
+  calcularAhorro();
+});
+campoPorcentajeNum.addEventListener('input', function () {
+  const v = Number(campoPorcentajeNum.value);
+  if (v >= 10 && v <= 100) { campoPorcentaje.value = v; calcularAhorro(); }
+});
+// Al salir del campo numérico, si quedó fuera de 10–100 lo ajustamos al límite más cercano
+campoPorcentajeNum.addEventListener('change', function () {
+  let v = Math.round(Number(campoPorcentajeNum.value));
+  if (!Number.isFinite(v) || campoPorcentajeNum.value === '') v = Number(campoPorcentaje.value);
+  v = Math.max(10, Math.min(100, v));
+  campoPorcentajeNum.value = v;
+  campoPorcentaje.value = v;
+  calcularAhorro();
+});
+
+// Cambiar Mensual / Bimestral recalcula todo
+formCalculadora.querySelectorAll('input[name="periodo"]').forEach(function (radio) {
+  radio.addEventListener('change', calcularAhorro);
+});
 
 // Evita que la página se recargue si alguien presiona Enter dentro de la calculadora
 formCalculadora.addEventListener('submit', function (evento) {
@@ -172,6 +293,97 @@ formCalculadora.addEventListener('submit', function (evento) {
 calcularAhorro(); // primer cálculo al cargar la página
 
 } // fin de "if (formCalculadora)"
+
+
+/* =====================================================================
+   PÁGINA SOLARSTROM: submenú, "Conocer más", tarifas y animaciones
+   Todo va dentro de "if (paginaSolar)" para no afectar otras páginas.
+   ===================================================================== */
+const paginaSolar = document.querySelector('main.ss');
+if (paginaSolar) {
+
+  // --- Submenú: resalta la sección que se está viendo ---
+  // IntersectionObserver avisa cuando una sección cruza la franja del centro de la pantalla.
+  const enlacesSubmenu = Array.from(document.querySelectorAll('.ss-submenu__lista a'));
+  const listaSubmenu = document.querySelector('.ss-submenu__lista');
+  function marcarActivo(id) {
+    enlacesSubmenu.forEach(function (a) {
+      const activo = a.getAttribute('href') === '#' + id;
+      if (activo) {
+        a.setAttribute('aria-current', 'true');
+        // En celular, desliza el submenú para que el enlace activo se vea
+        listaSubmenu.scrollTo({ left: a.offsetLeft - 16, behavior: 'auto' });
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    const observadorSecciones = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) { if (e.isIntersecting) marcarActivo(e.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });   // solo la franja del centro de la pantalla
+    enlacesSubmenu.forEach(function (a) {
+      const seccion = document.querySelector(a.getAttribute('href'));
+      if (seccion) observadorSecciones.observe(seccion);
+    });
+  }
+
+  // --- Soluciones: botones "Conocer más" ---
+  // Sin JavaScript el detalle se ve; aquí lo escondemos y el botón lo abre o cierra.
+  document.querySelectorAll('.ss-solucion__boton').forEach(function (boton) {
+    const detalle = document.getElementById(boton.getAttribute('aria-controls'));
+    detalle.hidden = true;
+    boton.addEventListener('click', function () {
+      const abierto = boton.getAttribute('aria-expanded') === 'true';
+      boton.setAttribute('aria-expanded', abierto ? 'false' : 'true');
+      boton.firstChild.textContent = abierto ? 'Conocer más ' : 'Ver menos ';
+      detalle.hidden = abierto;
+    });
+  });
+
+  // --- Tarifas (tooltip): con mouse se ve con :hover (CSS); con foco de teclado
+  // también (CSS). En celular se abre o cierra al tocar el botón. Escape lo cierra.
+  const tarifas = Array.from(document.querySelectorAll('.ss-tarifa'));
+  function cerrarTarifas(excepto) {
+    tarifas.forEach(function (t) { if (t !== excepto) t.classList.remove('abierto'); });
+  }
+  tarifas.forEach(function (t) {
+    t.querySelector('.ss-tarifa__boton').addEventListener('click', function () {
+      cerrarTarifas(t);
+      t.classList.toggle('abierto');
+    });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarTarifas(null); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.ss-tarifa')) cerrarTarifas(null); });
+
+  // --- Animaciones que se activan al entrar en pantalla (una sola vez) ---
+  if ('IntersectionObserver' in window) {
+    // Cómo funciona: los puntos de energía recorren la línea
+    const flujo = document.querySelector('[data-flujo]');
+    if (flujo) {
+      const observadorFlujo = new IntersectionObserver(function (entradas, obs) {
+        if (entradas[0].isIntersecting) { flujo.classList.add('en-pantalla'); obs.disconnect(); }
+      }, { threshold: 0.4 });
+      observadorFlujo.observe(flujo);
+    }
+
+    // Aparición suave de cada bloque. Al terminar quitamos las clases para que
+    // no estorben al efecto de mouse encima (que también usa "translate").
+    const observadorAparece = new IntersectionObserver(function (entradas, obs) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        el.classList.add('visible');
+        obs.unobserve(el);
+        setTimeout(function () { el.classList.remove('ss-aparece', 'visible'); }, 700);
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.ss-aparece').forEach(function (el) { observadorAparece.observe(el); });
+  } else {
+    // Navegador muy viejo: mostramos todo sin animación
+    document.querySelectorAll('.ss-aparece').forEach(function (el) { el.classList.remove('ss-aparece'); });
+  }
+}
 
 
 /* =====================================================================
