@@ -62,6 +62,20 @@
   --calor: #FC9A0A;              /* naranja del logo de SolarHeat (assets/empresas/solarheat.png). SOLO gráficos decorativos de agua caliente (aria-hidden); NUNCA texto */
   --azul-claro: #dcecfb;         /* fondo azul muy claro, derivado de --azul (#2582c5) */
 
+  /* --- Página SolarHeat (paleta terracota cálida; ver ".sh-pagina" en la sección 4.4-F) ---
+       --cafe-noche sobre --terracota-pastel .... 9.6:1 ✓   sobre crema ... 14:1 ✓
+       --terracota-texto sobre blanco .......... 6.8:1 ✓ (texto chico y hover)
+       --terracota sobre blanco ................ 4.4:1 ✓ solo gráficos y bordes */
+  --terracota-pastel: #F6C3A0;  /* relleno: botones, insignias, marcador, tarjetas activas */
+  --terracota-hover: #EFA77B;   /* fondo de botones terracota al pasar el mouse (texto oscuro: 7.6:1) */
+  --terracota: #C2582B;         /* terracota medio: íconos, líneas, bordes finos */
+  --terracota-texto: #9A3F18;   /* terracota oscuro para TEXTO chico */
+  --cafe-noche: #3B1E10;        /* café muy oscuro: texto y fondo del pie */
+  --cafe-oscuro: #5C2D16;       /* café oscuro: bordes y texto de botones con borde */
+  --crema: #FDF4EC;             /* fondo crema (en lugar del azul claro) */
+  --crema-suave: #FCEBDD;       /* crema durazno para el bloque de contacto */
+  --crema-fondo: #FAF1EA;       /* fondo de secciones "suaves" (en lugar del gris) */
+
   /* --- Tonos "más claros" para el efecto al pasar el mouse (ver sección 5) ---
      Contraste medido:
        --hover-sobre-claro (#2f7a55) sobre blanco 5.20:1 ✓ · sobre --fondo-suave 4.81:1 ✓
@@ -1018,6 +1032,32 @@ a:hover { color: var(--verde-boton-hover); }
 .ss .ss-acumulado, .ss .ss-acumulado strong, .ss .ss-acumulado small { color: var(--verde-noche); }
 .ss .ss-barra__pista { background: rgba(18, 48, 31, .12); }
 .ss .calculadora__resultado :focus-visible { outline-color: var(--azul); }
+
+/* --- SOLARHEAT: PALETA TERRACOTA CÁLIDA ---
+   SolarHeat usa las mismas clases que SolarStrom (ss-…). En vez de copiar estilos,
+   aquí solo CAMBIAMOS EL VALOR de las variables de color para esta página.
+   Ojo: los nombres siguen diciendo "menta" o "azul", pero en SolarHeat valen terracota y crema. */
+.sh-pagina {
+  --menta-pastel: var(--terracota-pastel);
+  --menta-hover: var(--terracota-hover);
+  --menta-oscuro: var(--terracota);
+  --menta-texto: var(--terracota-texto);
+  --menta-suave: var(--crema-suave);
+  --azul-claro: var(--crema);
+  --azul: var(--terracota);              /* borde superior de tarjetas, círculos del esquema y contorno de foco */
+  --verde-noche: var(--cafe-noche);      /* texto principal y fondo del pie */
+  --verde-oscuro: var(--cafe-oscuro);    /* texto y borde de los botones con borde */
+  --fondo-suave: var(--crema-fondo);     /* fondo de la sección de marcas */
+  background: #FFFBF7;                   /* blanco cálido en lugar de blanco puro */
+}
+/* Colores fijos (no usan variable) que también calentamos */
+.sh-pagina .ss-flujo__linea { stroke: #F1D2BF; }                       /* línea del esquema "Cómo funciona" */
+.sh-pagina .ss-portada::before { background: rgba(255, 249, 243, .86); }  /* velo de la portada, en crema */
+@media (min-width: 900px) {
+  .sh-pagina .ss-portada::before { background: linear-gradient(90deg, rgba(255,249,243,.92) 0%, rgba(255,249,243,.88) 55%, rgba(255,249,243,.35) 100%); }
+}
+.sh-pagina .foto__leyenda { background: rgba(59, 30, 16, .85); }      /* leyenda "FOTO: …" en café */
+.sh-pagina .pie { color: #F3DCCB; }                                   /* texto del pie en crema (sobre café: 12:1) */
 
 /* --- Aparición al hacer scroll ---
    Solo si JavaScript funciona (clase "js" en <html>): sin JS, todo se ve.
