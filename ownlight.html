@@ -265,12 +265,17 @@
         </div>
 
         <div class="ol-escena ss-aparece">
-          <!-- Botón Día / Noche. Viene oculto (hidden): sin JavaScript no serviría de nada.
-               main.js lo muestra. aria-pressed="true" = se está viendo la noche. -->
+          <!-- Interruptor Día / Noche: todo el botón es la pista y una "perilla" grande
+               (media pastilla) se desliza al lado elegido. Cada palabra va centrada en su mitad.
+               - Viene oculto (hidden): sin JavaScript no serviría de nada; main.js lo muestra.
+               - aria-pressed="true" = se está viendo la noche.
+               - Su nombre para lectores de pantalla es "Noche" (aria-labelledby), así se oye
+                 "Noche, botón de alternancia, presionado / no presionado". -->
           <div class="ol-escena__barra">
-            <button class="boton boton--borde ol-escena__boton" type="button" aria-pressed="false" hidden>
-              <span class="ol-escena__interruptor" aria-hidden="true"><span class="ol-escena__perilla"></span></span>
-              Ver de noche
+            <button class="ol-escena__boton" type="button" aria-pressed="false" aria-labelledby="ol-escena-noche" hidden>
+              <span class="ol-escena__perilla" aria-hidden="true"></span>
+              <span class="ol-escena__opcion ol-escena__opcion--dia" aria-hidden="true"><svg class="icono"><use href="#i-sol"/></svg>Día</span>
+              <span class="ol-escena__opcion ol-escena__opcion--noche" id="ol-escena-noche"><svg class="icono" aria-hidden="true"><use href="#i-luna"/></svg>Noche</span>
             </button>
           </div>
 
