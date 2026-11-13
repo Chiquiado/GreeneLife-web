@@ -60,6 +60,8 @@
   --menta-suave: #dff6e8;        /* menta muy pálido para fondos grandes */
   --sol: #FFAA01;                /* naranja del logo de SolarStrom (assets/empresas/solarstrom.png). SOLO para los dos soles, que son decorativos (aria-hidden): sobre blanco da 1.9:1, por eso NUNCA se usa como color de texto ni en elementos que haya que distinguir */
   --calor: #FC9A0A;              /* naranja del logo de SolarHeat (assets/empresas/solarheat.png). SOLO gráficos decorativos de agua caliente (aria-hidden); NUNCA texto */
+  --agua-fria: var(--azul);      /* azul de la marca para el agua fría del dibujo de SolarHeat. Se resuelve aquí en :root,
+                                   así conserva el azul (#2582c5) aunque SolarHeat cambie --azul a terracota */
   --azul-claro: #dcecfb;         /* fondo azul muy claro, derivado de --azul (#2582c5) */
 
   /* --- Página SolarHeat (paleta terracota cálida; ver ".sh-pagina" en la sección 4.4-F) ---
@@ -916,6 +918,7 @@ a:hover { color: var(--verde-boton-hover); }
 .ss-solucion__detalle { margin-top: 16px; color: var(--texto-suave); }
 .ss-solucion__detalle p { margin: 0 0 8px; }
 .ss-solucion__detalle ul { margin: 0; padding-left: 20px; }
+.ss-solucion__preguntar { margin-top: 12px; }   /* botón de WhatsApp dentro del detalle desplegable */
 /* Tarjeta de ancho completo (por ejemplo, minisplits en SolarHeat): ocupa toda la fila.
    Desde tableta: foto a la izquierda y texto a la derecha. */
 .ss-solucion--ancha { grid-column: 1 / -1; }
@@ -939,9 +942,6 @@ a:hover { color: var(--verde-boton-hover); }
 @keyframes ss-brillar { 0%, 100% { scale: 1; } 50% { scale: 1.25; } }
 .ss-flujo.en-pantalla .ss-flujo__energia { animation: ss-energia 2.4s ease-in-out 2; }
 .ss-flujo.en-pantalla .ss-flujo__brillo { animation: ss-brillar 1.2s ease-in-out 3; }
-/* Agua caliente (SolarHeat): mismo recorrido de puntos, en el naranja del logo de SolarHeat */
-.ss-flujo__energia--calor { stroke: var(--calor); }
-.ss-flujo__nodo .ss-flujo__calor { stroke: var(--calor); }   /* ondas de calor y gota de agua */
 .ss-pasos { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: ss-paso; }
 @media (min-width: 768px) { .ss-pasos { grid-template-columns: repeat(4, 1fr); text-align: center; } }
 .ss-pasos li { counter-increment: ss-paso; }
@@ -1051,13 +1051,72 @@ a:hover { color: var(--verde-boton-hover); }
   background: #FFFBF7;                   /* blanco cálido en lugar de blanco puro */
 }
 /* Colores fijos (no usan variable) que también calentamos */
-.sh-pagina .ss-flujo__linea { stroke: #F1D2BF; }                       /* línea del esquema "Cómo funciona" */
 .sh-pagina .ss-portada::before { background: rgba(255, 249, 243, .86); }  /* velo de la portada, en crema */
 @media (min-width: 900px) {
   .sh-pagina .ss-portada::before { background: linear-gradient(90deg, rgba(255,249,243,.92) 0%, rgba(255,249,243,.88) 55%, rgba(255,249,243,.35) 100%); }
 }
 .sh-pagina .foto__leyenda { background: rgba(59, 30, 16, .85); }      /* leyenda "FOTO: …" en café */
 .sh-pagina .pie { color: #F3DCCB; }                                   /* texto del pie en crema (sobre café: 12:1) */
+
+/* --- SOLARHEAT: "EL VIAJE DE UNA GOTA" (Cómo funciona) ---
+   Regla principal: por DEFECTO se ve el ESTADO FINAL (gota caliente en el tanque,
+   tanque lleno, gotitas en su destino y vapor). Así se ve completo sin JavaScript,
+   sin IntersectionObserver o con "reducir movimiento".
+   Solo si JavaScript funciona y el navegador avisa cuándo algo entra en pantalla
+   (clase "io" en <html>) y la persona no pidió reducir movimiento, preparamos la
+   escena inicial; al recibir "en-pantalla" (main.js) se anima UNA vez (unos 5 s).
+   Cada cosa que se mueve sigue el camino de su atributo style "offset-path". */
+.sh-viaje__dibujo { display: block; width: 100%; height: auto; margin: 0 auto 32px; }
+.sh-viaje__dibujo--horizontal { max-width: 900px; }
+.sh-viaje__dibujo--vertical { display: none; max-width: 360px; }
+@media (max-width: 639px) {   /* celular: el mismo recorrido, en vertical y más grande */
+  .sh-viaje__dibujo--horizontal { display: none; }
+  .sh-viaje__dibujo--vertical { display: block; }
+}
+.sh-viaje__tubo { fill: none; stroke-width: 8; stroke-linecap: round; }
+.sh-viaje__tubo--fria { stroke: color-mix(in srgb, var(--agua-fria) 45%, white); }
+.sh-viaje__tubo--caliente { stroke: color-mix(in srgb, var(--calor) 45%, white); }
+.sh-viaje__sol circle { fill: color-mix(in srgb, var(--sol) 40%, white); stroke: var(--sol); stroke-width: 4; }
+.sh-viaje__rayos { fill: none; stroke: var(--sol); stroke-width: 5; stroke-linecap: round; }
+.sh-viaje__colector polygon { fill: url(#sh-degradado-colector); stroke: var(--verde-noche); stroke-width: 3; stroke-linejoin: round; }
+.sh-viaje__colector path { fill: none; stroke: rgba(255, 255, 255, .8); stroke-width: 3; stroke-linecap: round; }
+.sh-viaje__stop-fria { stop-color: var(--agua-fria); stop-opacity: .55; }     /* degradado del colector: frío… */
+.sh-viaje__stop-caliente { stop-color: var(--calor); stop-opacity: .8; }      /* …a caliente */
+.sh-viaje__casco { fill: none; stroke: var(--verde-noche); stroke-width: 3; }
+.sh-viaje__nivel { fill: var(--calor); opacity: .45; transform-box: fill-box; transform-origin: bottom; }
+.sh-viaje__destino path { fill: none; stroke: var(--verde-noche); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sh-viaje__vapor { fill: none; stroke: var(--calor); stroke-width: 3; stroke-linecap: round; }
+.sh-viaje__gota-fria { fill: var(--agua-fria); opacity: 0; }   /* estado final: la gota ya está caliente */
+.sh-viaje__gota-caliente, .sh-viaje__gotita { fill: var(--calor); }
+.sh-viaje__gota, .sh-viaje__gotita { offset-distance: 100%; offset-rotate: 0deg; }   /* al final de su camino */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Escena inicial (antes de entrar en pantalla): la gota fría a la entrada, tanque vacío.
+     No es una escena vacía: tubos, sol, colector, tanque y destinos ya se ven. */
+  .io .sh-viaje:not(.en-pantalla) .sh-viaje__gota { offset-distance: 0%; }
+  .io .sh-viaje:not(.en-pantalla) .sh-viaje__gota-fria { opacity: 1; }
+  .io .sh-viaje:not(.en-pantalla) .sh-viaje__gota-caliente { opacity: 0; }
+  .io .sh-viaje:not(.en-pantalla) .sh-viaje__nivel { transform: scaleY(0); }
+  .io .sh-viaje:not(.en-pantalla) .sh-viaje__gotita { offset-distance: 0%; opacity: 0; }
+  .io .sh-viaje:not(.en-pantalla) .sh-viaje__vapor { opacity: 0; }
+
+  /* La animación (una sola vez; "both" deja todo en su estado final al terminar) */
+  .sh-viaje.en-pantalla .sh-viaje__gota { animation: sh-recorrido 2.6s ease-in-out both; }
+  .sh-viaje.en-pantalla .sh-viaje__gota-fria { animation: sh-enfriar 2.6s linear both; }
+  .sh-viaje.en-pantalla .sh-viaje__gota-caliente { animation: sh-calentar 2.6s linear both; }
+  .sh-viaje.en-pantalla .sh-viaje__nivel { animation: sh-llenar 1s ease-out 2.3s both; }
+  .sh-viaje.en-pantalla .sh-viaje__gotita--1 { animation: sh-repartir 1.3s ease-in-out 3.2s both; }
+  .sh-viaje.en-pantalla .sh-viaje__gotita--2 { animation: sh-repartir 1.3s ease-in-out 3.35s both; }
+  .sh-viaje.en-pantalla .sh-viaje__gotita--3 { animation: sh-repartir 1.3s ease-in-out 3.5s both; }
+  .sh-viaje.en-pantalla .sh-viaje__vapor { animation: sh-vapor .7s ease-out 4.6s both; }
+}
+@keyframes sh-recorrido { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+/* Mientras cruza el colector (entre el 25 % y el 60 % del camino) la gota pasa de azul a naranja */
+@keyframes sh-enfriar { 0%, 25% { opacity: 1; } 60%, 100% { opacity: 0; } }
+@keyframes sh-calentar { 0%, 25% { opacity: 0; } 60%, 100% { opacity: 1; } }
+@keyframes sh-llenar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes sh-repartir { from { offset-distance: 0%; opacity: 0; } 15% { opacity: 1; } to { offset-distance: 100%; opacity: 1; } }
+@keyframes sh-vapor { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
 
 /* --- Aparición al hacer scroll ---
    Solo si JavaScript funciona (clase "js" en <html>): sin JS, todo se ve.
