@@ -201,7 +201,9 @@ a:hover { color: var(--verde-boton-hover); }
   color: var(--verde-boton);
 }
 .encabezado h2 { color: var(--texto); }
-.encabezado h2 .acento { color: var(--verde); } /* el verde de marca solo en texto grande (cumple 3:1) */
+.encabezado h2 .acento { color: var(--verde); } /* el verde de marca solo en texto grande: sobre blanco da 3.16:1 (cumple 3:1) */
+/* Sobre el fondo gris (--fondo-suave) ese verde baja a 2.92:1 y NO cumple: ahí usamos el verde de botón (4.81:1) */
+.seccion--suave .encabezado h2 .acento { color: var(--verde-boton); }
 .encabezado p { color: var(--texto-suave); font-size: 1.125rem; }
 
 /* --- Botones ---
