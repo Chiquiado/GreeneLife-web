@@ -1017,6 +1017,12 @@ a:hover { color: var(--verde-boton-hover); }
 .ss-pagina .boton--principal:focus-visible { background-color: var(--menta-hover); }
 @media (hover: hover) { .ss-pagina .boton--principal:hover { background-color: var(--menta-hover); } }
 
+/* Botones blancos y con borde: al pasar el mouse (o con foco de teclado) el texto pasa al
+   color más oscuro de la página. Antes tomaba el pastel y casi no se leía.
+   Contraste: 9.6:1 o más sobre blanco, sobre el pastel y sobre los fondos claros
+   (SolarStrom, SolarHeat y Ownlight). El botón igual se agranda un poco y sube. */
+.ss-pagina :is(.boton--borde, .boton--claro) { --color-hover: var(--verde-noche); }
+
 /* Palomitas de las listas: círculo menta con borde verde menta oscuro */
 /* Barra superior, botón flotante de WhatsApp y pie de esta página */
 .ss-pagina .whatsapp-flotante { background: var(--menta-pastel); color: var(--verde-noche); box-shadow: 0 8px 24px rgba(18, 48, 31, .35), inset 0 0 0 1.5px var(--menta-oscuro); --color-hover: var(--verde-noche); }
@@ -1157,8 +1163,6 @@ a:hover { color: var(--verde-boton-hover); }
 }
 .ol-pagina .foto__leyenda { background: rgba(14, 42, 71, .85); }      /* leyenda "FOTO: …" en marino */
 .ol-pagina .pie { color: #D6E9F8; }                                   /* texto del pie, azul muy claro (sobre marino: 11.7:1) */
-/* Botones con borde: al pasar el mouse el texto pasa a azul oscuro (antes tomaba el pastel y no se leía) */
-.ol-pagina .boton--borde { --color-hover: var(--ol-texto); }            /* 7.0:1 sobre blanco, 5.1:1 sobre pastel */
 
 /* Soluciones en 3 columnas en escritorio (Ownlight tiene 3 tarjetas) */
 @media (min-width: 1024px) { .ss-soluciones--3 { grid-template-columns: repeat(3, 1fr); } }
