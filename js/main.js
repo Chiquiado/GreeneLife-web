@@ -375,6 +375,48 @@ if (paginaSolar) {
     // Navegador muy viejo: mostramos todo sin animación
     document.querySelectorAll('.ss-aparece').forEach(function (el) { el.classList.remove('ss-aparece'); });
   }
+
+  // --- Ownlight: escena "Un día con Ownlight" (botón Día / Noche) ---
+  // Sin JavaScript se ve el día y el botón queda oculto (no serviría).
+  // Con JavaScript: al entrar en pantalla, empieza de día y pasa a noche UNA vez
+  // (solo si el navegador avisa cuándo algo entra en pantalla y la persona no pidió
+  // reducir movimiento). Después, el botón cambia entre día y noche.
+  const escena = document.querySelector('.ol-escena');
+  if (escena) {
+    const botonNoche = escena.querySelector('.ol-escena__boton');
+    const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let esperaNoche = null;
+    let tocado = false;   // true en cuanto la persona usa el botón: ya no hay cambio automático
+
+    function mostrarNoche(noche) {
+      escena.classList.toggle('ol-escena--noche', noche);
+      botonNoche.setAttribute('aria-pressed', noche ? 'true' : 'false');   // "true" = se ve la noche
+    }
+
+    botonNoche.hidden = false;
+    // Un <button> ya funciona con clic, toque, Enter y Espacio: no hace falta más código
+    botonNoche.addEventListener('click', function () {
+      tocado = true;
+      clearTimeout(esperaNoche);                     // si la persona ya tocó, no hay cambio automático
+      escena.classList.remove('ol-escena--lento');
+      mostrarNoche(!escena.classList.contains('ol-escena--noche'));
+    });
+
+    if ('IntersectionObserver' in window && !sinMovimiento.matches) {
+      const observadorEscena = new IntersectionObserver(function (entradas, obs) {
+        if (!entradas[0].isIntersecting) return;
+        obs.disconnect();
+        escena.classList.add('en-pantalla');         // de día: rayos por el tubo y brillos
+        if (tocado) return;
+        esperaNoche = setTimeout(function () {       // unos segundos de día…
+          escena.classList.add('ol-escena--lento');  // …y un atardecer lento (CSS)
+          mostrarNoche(true);
+          esperaNoche = setTimeout(function () { escena.classList.remove('ol-escena--lento'); }, 3200);
+        }, 2600);
+      }, { threshold: 0.35 });
+      observadorEscena.observe(escena);
+    }
+  }
 }
 
 

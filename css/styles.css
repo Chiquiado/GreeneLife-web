@@ -78,6 +78,22 @@
   --crema-suave: #FCEBDD;       /* crema durazno para el bloque de contacto */
   --crema-fondo: #FAF1EA;       /* fondo de secciones "suaves" (en lugar del gris) */
 
+  /* --- Página Ownlight (paleta azul cielo; ver ".ol-pagina" en la sección 4.4-F) ---
+       Azul tomado del logo (assets/empresas/ownlight.png): #2C85C9.
+       --ol-marino sobre blanco ................ 14.6:1 ✓   sobre --ol-pastel ... 10.6:1 ✓
+       --ol-texto sobre blanco ................. 7.0:1 ✓    sobre --ol-pastel ... 5.1:1 ✓ (texto chico y hover)
+       --ol-medio sobre blanco ................. 4.0:1 ✓ solo íconos, líneas y bordes finos (necesitan 3:1) */
+  --ol-pastel: #BFE0F7;         /* azul cielo pastel: botones, insignias, marcador, banda de cierre */
+  --ol-hover: #9DCDF0;          /* fondo de botones al pasar el mouse (texto marino encima: 8.6:1) */
+  --ol-medio: #2C85C9;          /* azul del logo: íconos y bordes finos */
+  --ol-texto: #1A5C92;          /* azul oscuro para TEXTO chico y hover */
+  --ol-marino: #0E2A47;         /* casi marino: texto principal y fondo del pie */
+  --ol-marino-oscuro: #173E66;  /* texto y borde de los botones con borde */
+  --ol-claro: #EAF4FC;          /* fondo azul muy pálido (en lugar del azul claro) */
+  --ol-suave: #DCEDFA;          /* azul pálido para el bloque de contacto y las etiquetas */
+  --ol-fondo: #F1F7FC;          /* fondo de secciones "suaves" (en lugar del gris) */
+  --luz: #F6AA00;               /* ámbar del logo de Ownlight. SOLO luz decorativa en dibujos (aria-hidden); NUNCA texto */
+
   /* --- Tonos "más claros" para el efecto al pasar el mouse (ver sección 5) ---
      Contraste medido:
        --hover-sobre-claro (#2f7a55) sobre blanco 5.20:1 ✓ · sobre --fondo-suave 4.81:1 ✓
@@ -1116,6 +1132,176 @@ a:hover { color: var(--verde-boton-hover); }
 @keyframes sh-llenar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes sh-repartir { from { offset-distance: 0%; opacity: 0; } 15% { opacity: 1; } to { offset-distance: 100%; opacity: 1; } }
 @keyframes sh-vapor { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+
+/* --- OWNLIGHT: PALETA AZUL CIELO ---
+   Igual que SolarHeat: Ownlight usa las clases de SolarStrom (ss-…) y aquí solo
+   CAMBIAMOS EL VALOR de las variables de color para esta página.
+   Ojo: los nombres siguen diciendo "menta" o "verde", pero en Ownlight valen azul. */
+.ol-pagina {
+  --menta-pastel: var(--ol-pastel);
+  --menta-hover: var(--ol-hover);
+  --menta-oscuro: var(--ol-medio);
+  --menta-texto: var(--ol-texto);
+  --menta-suave: var(--ol-suave);
+  --azul-claro: var(--ol-claro);
+  --azul: var(--ol-medio);               /* borde superior de tarjetas y contorno de foco */
+  --verde-noche: var(--ol-marino);       /* texto principal y fondo del pie */
+  --verde-oscuro: var(--ol-marino-oscuro);
+  --fondo-suave: var(--ol-fondo);        /* fondo de la sección de marcas */
+  background: #F8FBFE;                   /* blanco con un toque azul */
+}
+/* Colores fijos (no usan variable) que también pasamos a azul */
+.ol-pagina .ss-portada::before { background: rgba(248, 251, 254, .86); }  /* velo de la portada */
+@media (min-width: 900px) {
+  .ol-pagina .ss-portada::before { background: linear-gradient(90deg, rgba(248,251,254,.92) 0%, rgba(248,251,254,.88) 55%, rgba(248,251,254,.35) 100%); }
+}
+.ol-pagina .foto__leyenda { background: rgba(14, 42, 71, .85); }      /* leyenda "FOTO: …" en marino */
+.ol-pagina .pie { color: #D6E9F8; }                                   /* texto del pie, azul muy claro (sobre marino: 11.7:1) */
+/* Botones con borde: al pasar el mouse el texto pasa a azul oscuro (antes tomaba el pastel y no se leía) */
+.ol-pagina .boton--borde { --color-hover: var(--ol-texto); }            /* 7.0:1 sobre blanco, 5.1:1 sobre pastel */
+
+/* Soluciones en 3 columnas en escritorio (Ownlight tiene 3 tarjetas) */
+@media (min-width: 1024px) { .ss-soluciones--3 { grid-template-columns: repeat(3, 1fr); } }
+
+/* --- OWNLIGHT: "UN DÍA CON OWNLIGHT" (escena de día y de noche) ---
+   Regla principal: por DEFECTO se ve el DÍA, quieto. Así se ve sin JavaScript,
+   sin IntersectionObserver o con "reducir movimiento".
+   main.js agrega "ol-escena--noche" (automático una vez, o con el botón).
+   Las transiciones suaves solo existen si la persona NO pidió reducir movimiento;
+   si lo pidió, el botón cambia la escena al instante. */
+.ol-escena__barra { display: flex; justify-content: center; margin-bottom: 20px; }
+.ol-escena__boton[hidden] { display: none; }   /* .boton usa inline-flex: sin esto "hidden" no lo ocultaría */
+.ol-escena__boton[aria-pressed="true"] { background: var(--menta-pastel); }
+.ol-escena__interruptor {   /* el "switch": pista con una perilla que se mueve */
+  position: relative; flex: none; width: 42px; height: 24px; border-radius: 999px;
+  background: var(--blanco); box-shadow: inset 0 0 0 1.5px var(--verde-noche);
+}
+.ol-escena__perilla {
+  position: absolute; top: 4px; left: 4px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--luz); box-shadow: inset 0 0 0 1.5px var(--verde-noche);   /* de día: sol ámbar a la izquierda */
+}
+.ol-escena__boton[aria-pressed="true"] .ol-escena__interruptor { background: var(--verde-noche); }
+.ol-escena__boton[aria-pressed="true"] .ol-escena__perilla { left: 22px; background: var(--blanco); }   /* de noche: luna blanca a la derecha */
+
+.ol-escena__dibujo {
+  display: block; width: 100%; height: auto; margin: 0 auto 32px;
+  border-radius: var(--radio); overflow: hidden; box-shadow: 0 0 0 1px var(--menta-oscuro);
+}
+.ol-escena__dibujo--horizontal { max-width: 960px; }
+.ol-escena__dibujo--vertical { display: none; max-width: 360px; }
+@media (max-width: 639px) {   /* celular: la misma escena, en vertical */
+  .ol-escena__dibujo--horizontal { display: none; }
+  .ol-escena__dibujo--vertical { display: block; }
+}
+/* Escena de día (estado por defecto) */
+.ol-escena__cielo { fill: #CFE7F8; }
+.ol-escena__suelo { fill: #B8CDDF; }
+.ol-escena__patio { fill: #A3B9CC; }
+.ol-escena__camino { fill: #5F7589; }
+.ol-escena__raya { fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 18 14; }
+.ol-escena__techo { fill: var(--ol-pastel); stroke: var(--ol-marino); stroke-width: 3; stroke-linejoin: round; }
+.ol-escena__muro, .ol-escena__camion { fill: #fff; stroke: var(--ol-marino); stroke-width: 3; stroke-linejoin: round; }
+.ol-escena__interior { fill: #F2F8FD; }
+.ol-escena__llanta { fill: var(--ol-marino); }
+.ol-escena__detalle { fill: none; stroke: var(--ol-medio); stroke-width: 3; stroke-linecap: round; }
+.ol-escena__tubo-borde { fill: none; stroke: var(--ol-marino); stroke-width: 12; stroke-linecap: round; }
+.ol-escena__tubo { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; }
+.ol-escena__domo { fill: #E6F3FD; stroke: var(--ol-marino); stroke-width: 2.5; stroke-linejoin: round; }
+.ol-escena__difusor { fill: #fff; stroke: var(--ol-marino); stroke-width: 2; }
+.ol-escena__poste { fill: none; stroke: var(--ol-marino); stroke-width: 4; stroke-linecap: round; }
+.ol-escena__panel { fill: var(--ol-medio); stroke: var(--ol-marino); stroke-width: 2; stroke-linejoin: round; }
+.ol-escena__foco { fill: #DCE6EE; stroke: var(--ol-marino); stroke-width: 2; stroke-linejoin: round; }
+.ol-escena__sol circle { fill: color-mix(in srgb, var(--luz) 40%, white); stroke: var(--luz); stroke-width: 4; }
+.ol-escena__sol-rayos { fill: none; stroke: var(--luz); stroke-width: 4; stroke-linecap: round; }
+.ol-escena__rayo { fill: none; stroke: var(--luz); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 3 9; }
+.ol-escena__brillo { fill: var(--luz); }
+.ol-escena__cono-sol, .ol-escena__cono-led, .ol-escena__cono-lampara { fill: url(#ol-degradado-cono); }   /* haces de luz */
+.ol-escena__cono-arriba { stop-color: var(--luz); stop-opacity: .75; }
+.ol-escena__cono-abajo { stop-color: var(--luz); stop-opacity: .08; }
+.ol-escena__cono-sol { opacity: .6; }
+.ol-escena__halo-centro { stop-color: var(--luz); stop-opacity: .8; }
+.ol-escena__halo-borde { stop-color: var(--luz); stop-opacity: 0; }
+.ol-escena__halo { fill: url(#ol-degradado-halo); }
+.ol-escena__foco-luz { fill: #FFD66B; stroke: var(--luz); stroke-width: 2; }
+/* Cosas que de día no se ven */
+.ol-escena__cielo-noche { fill: var(--ol-marino); opacity: 0; }
+.ol-escena__sombra { fill: var(--ol-marino); opacity: 0; }
+.ol-escena__luna, .ol-escena__estrellas { fill: #F3F6FA; opacity: 0; }
+.ol-escena__cono-led, .ol-escena__cono-lampara, .ol-escena__halo, .ol-escena__foco-luz { opacity: 0; }
+
+/* Escena de noche */
+.ol-escena--noche .ol-escena__cielo-noche { opacity: 1; }
+.ol-escena--noche .ol-escena__sombra { opacity: .5; }
+.ol-escena--noche .ol-escena__sol { opacity: 0; translate: 0 30px; }   /* el sol baja y se apaga */
+.ol-escena--noche .ol-escena__luna,
+.ol-escena--noche .ol-escena__estrellas,
+.ol-escena--noche .ol-escena__halo,
+.ol-escena--noche .ol-escena__foco-luz { opacity: 1; }
+.ol-escena--noche .ol-escena__cono-led { opacity: .9; }
+.ol-escena--noche .ol-escena__cono-lampara { opacity: .75; }
+.ol-escena--noche .ol-escena__cono-sol,
+.ol-escena--noche .ol-escena__rayo,
+.ol-escena--noche .ol-escena__brillo { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cambio suave entre día y noche (con el botón: 1.2 s) */
+  .ol-escena__cielo-noche, .ol-escena__sombra, .ol-escena__sol, .ol-escena__luna, .ol-escena__estrellas,
+  .ol-escena__cono-sol, .ol-escena__cono-led, .ol-escena__cono-lampara, .ol-escena__halo,
+  .ol-escena__foco-luz, .ol-escena__rayo, .ol-escena__brillo,
+  .ol-escena__perilla, .ol-escena__interruptor {
+    transition: opacity 1.2s ease, translate 1.2s ease, left .3s ease, background-color .3s ease;
+  }
+  /* La primera vez (automática) el atardecer es más lento y las lámparas encienden al final */
+  .ol-escena--lento .ol-escena__cielo-noche, .ol-escena--lento .ol-escena__sombra,
+  .ol-escena--lento .ol-escena__sol, .ol-escena--lento .ol-escena__cono-sol,
+  .ol-escena--lento .ol-escena__rayo, .ol-escena--lento .ol-escena__brillo { transition-duration: 2.4s; }
+  .ol-escena--lento .ol-escena__luna, .ol-escena--lento .ol-escena__estrellas,
+  .ol-escena--lento .ol-escena__cono-led, .ol-escena--lento .ol-escena__cono-lampara,
+  .ol-escena--lento .ol-escena__halo, .ol-escena--lento .ol-escena__foco-luz { transition-duration: 1.2s; transition-delay: 1.8s; }
+
+  /* De día, ya en pantalla: la luz baja por el tubo y los paneles brillan (pocas veces, no sin fin) */
+  .ol-escena.en-pantalla:not(.ol-escena--noche) .ol-escena__rayo { animation: ol-rayo 1.2s linear 4; }
+  .ol-escena.en-pantalla:not(.ol-escena--noche) .ol-escena__brillo { animation: ol-brillo 1.2s ease-in-out 4; }
+}
+@keyframes ol-rayo { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }   /* los puntos avanzan hacia abajo */
+@keyframes ol-brillo { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
+
+/* Lo mismo en texto: "De día" y "De noche" */
+.ol-escena__listas { display: grid; gap: 20px; }
+@media (min-width: 640px) { .ol-escena__listas { grid-template-columns: repeat(2, 1fr); } }
+.ol-escena__lista { padding: 20px 24px; background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); }
+.ol-escena__lista h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: var(--verde-noche); }
+.ol-escena__lista h3 .icono { width: 26px; height: 26px; color: var(--menta-oscuro); }
+.ol-escena__lista ul { margin: 0; }
+
+/* --- OWNLIGHT: "DÓNDE SE USA" ---
+   Tarjetas con el ícono dentro de un "foco" que tiene un brillo ámbar alrededor
+   (decorativo), y etiquetas con la solución que aplica en cada lugar. */
+.ol-usos { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+@media (min-width: 640px) { .ol-usos { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .ol-usos { grid-template-columns: repeat(4, 1fr); } }
+.ol-uso {
+  display: flex; flex-direction: column; gap: 8px; padding: 24px 20px 20px;
+  background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio);
+  isolation: isolate;   /* así el brillo (z-index: -1) queda sobre el fondo blanco de la tarjeta */
+}
+.ol-uso__foco {
+  position: relative; display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 6px;
+  color: var(--verde-noche); background: var(--menta-pastel); border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--menta-oscuro);
+}
+.ol-uso__foco::before {   /* brillo ámbar de "lámpara encendida" */
+  content: ""; position: absolute; inset: -16px; z-index: -1; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--luz) 55%, transparent) 0%, transparent 70%);
+}
+.ol-uso__foco .icono { width: 28px; height: 28px; }
+.ol-uso h3 { margin: 0; font-size: 1.15rem; color: var(--verde-noche); }
+.ol-uso p { margin: 0; }
+.ol-chips { list-style: none; margin: auto 0 0; padding: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ol-chip {
+  padding: 3px 10px; font-size: .85rem; font-weight: 700; color: var(--verde-noche);
+  background: var(--menta-suave); border: 1px solid var(--menta-oscuro); border-radius: 999px;
+}
 
 /* --- Aparición al hacer scroll ---
    Solo si JavaScript funciona (clase "js" en <html>): sin JS, todo se ve.
