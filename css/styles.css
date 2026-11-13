@@ -59,6 +59,7 @@
   --menta-hover: #82d8a3;        /* fondo de botones menta al pasar el mouse (texto oscuro encima: 8.4:1) */
   --menta-suave: #dff6e8;        /* menta muy pálido para fondos grandes */
   --sol: #FFAA01;                /* naranja del logo de SolarStrom (assets/empresas/solarstrom.png). SOLO para los dos soles, que son decorativos (aria-hidden): sobre blanco da 1.9:1, por eso NUNCA se usa como color de texto ni en elementos que haya que distinguir */
+  --calor: #FC9A0A;              /* naranja del logo de SolarHeat (assets/empresas/solarheat.png). SOLO gráficos decorativos de agua caliente (aria-hidden); NUNCA texto */
   --azul-claro: #dcecfb;         /* fondo azul muy claro, derivado de --azul (#2582c5) */
 
   /* --- Tonos "más claros" para el efecto al pasar el mouse (ver sección 5) ---
@@ -899,6 +900,14 @@ a:hover { color: var(--verde-boton-hover); }
 .ss-solucion__detalle { margin-top: 16px; color: var(--texto-suave); }
 .ss-solucion__detalle p { margin: 0 0 8px; }
 .ss-solucion__detalle ul { margin: 0; padding-left: 20px; }
+/* Tarjeta de ancho completo (por ejemplo, minisplits en SolarHeat): ocupa toda la fila.
+   Desde tableta: foto a la izquierda y texto a la derecha. */
+.ss-solucion--ancha { grid-column: 1 / -1; }
+@media (min-width: 768px) {
+  .ss-solucion--ancha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 32px; align-items: start; }
+  .ss-solucion--ancha .ss-solucion__foto { grid-row: 1 / span 4; margin-bottom: 0; }
+  .ss-solucion--ancha > :not(.ss-solucion__foto) { grid-column: 2; }
+}
 
 /* --- 3. Cómo funciona: ilustración con línea de energía --- */
 .ss-flujo__dibujo { display: block; width: 100%; max-width: 900px; height: auto; margin: 0 auto 32px; }
@@ -914,6 +923,9 @@ a:hover { color: var(--verde-boton-hover); }
 @keyframes ss-brillar { 0%, 100% { scale: 1; } 50% { scale: 1.25; } }
 .ss-flujo.en-pantalla .ss-flujo__energia { animation: ss-energia 2.4s ease-in-out 2; }
 .ss-flujo.en-pantalla .ss-flujo__brillo { animation: ss-brillar 1.2s ease-in-out 3; }
+/* Agua caliente (SolarHeat): mismo recorrido de puntos, en el naranja del logo de SolarHeat */
+.ss-flujo__energia--calor { stroke: var(--calor); }
+.ss-flujo__nodo .ss-flujo__calor { stroke: var(--calor); }   /* ondas de calor y gota de agua */
 .ss-pasos { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: ss-paso; }
 @media (min-width: 768px) { .ss-pasos { grid-template-columns: repeat(4, 1fr); text-align: center; } }
 .ss-pasos li { counter-increment: ss-paso; }
@@ -934,6 +946,11 @@ a:hover { color: var(--verde-boton-hover); }
   color: var(--verde-noche); background: var(--menta-pastel); border-radius: 50%;
   box-shadow: inset 0 0 0 1px var(--menta-oscuro);   /* borde fino: el pastel sobre el azul claro casi no se ve */
 }
+/* Variantes (SolarHeat): 3 columnas en escritorio, tarjeta blanca para fondos azules, y con título + texto */
+@media (min-width: 1024px) { .ss-ventajas--3 { grid-template-columns: repeat(3, 1fr); } }
+.ss-ventaja--blanca { background: var(--blanco); border: 1px solid var(--borde); }
+.ss-ventaja h3 { margin: 0; font-size: 1.2rem; }
+.ss-ventaja p { margin: 0; color: var(--texto-suave); }
 
 /* --- 6. Cierre: banda menta pastel con texto oscuro --- */
 .ss-cierre { padding-block: 64px; background: var(--menta-pastel); color: var(--verde-noche); text-align: center;
