@@ -145,32 +145,14 @@
   <main id="contenido" class="ss">
 
     <!-- =================================================================
-         1. PORTADA (estilo claro)
-         PENDIENTE: no existe assets/video/greatlife-hero.mp4. Cuando exista,
-         ver README ("Video de la portada de SolarStrom") para cambiar la
-         ilustración por el video.
+         1. PORTADA (estilo claro, con foto de fondo)
          ================================================================= -->
     <section class="ss-portada" aria-labelledby="solarstrom-titulo">
-      <!-- Ilustración original de sol y paneles (decorativa: aria-hidden).
-           El sol gira muy despacio; con "reducir movimiento" se queda quieto. -->
-      <svg class="ss-portada__ilustracion" viewBox="0 0 600 420" aria-hidden="true" focusable="false">
-        <g class="ss-sol">
-          <g class="ss-sol__rayos">
-            <path d="M420 40v-34M420 214v34M507 127h34M299 127h34M482 65l24-24M334 213l24-24M482 189l24 24M334 41l24 24"/>
-          </g>
-          <circle class="ss-sol__disco" cx="420" cy="127" r="62"/>
-        </g>
-        <!-- Paneles: rectángulos inclinados con su cuadrícula -->
-        <g class="ss-panel" transform="translate(250 270) skewX(-18)">
-          <rect width="160" height="92" rx="6"/>
-          <path d="M40 0v92M80 0v92M120 0v92M0 31h160M0 61h160"/>
-        </g>
-        <g class="ss-panel" transform="translate(420 270) skewX(-18)">
-          <rect width="160" height="92" rx="6"/>
-          <path d="M40 0v92M80 0v92M120 0v92M0 31h160M0 61h160"/>
-        </g>
-        <path class="ss-suelo" d="M180 392h420"/>
-      </svg>
+      <!-- FONDO DE LA PORTADA — REEMPLAZAR con foto real. Cambia este <div> por:
+           <img class="ss-portada__fondo" src="assets/fotos/solarstrom-portada.jpg" alt="" fetchpriority="high">
+           (alt vacío porque es decorativa; NO lleva loading="lazy" porque es lo primero que se ve).
+           Encima hay un velo blanco (CSS ".ss-portada::before") para que el texto oscuro siempre se lea. -->
+      <div class="ss-portada__fondo ss-portada__fondo--marcador" aria-hidden="true"></div>
 
       <div class="contenedor ss-portada__contenido">
         <img class="ss-portada__logo" src="assets/empresas/solarstrom.png" alt="SolarStrom" width="420" height="360">
@@ -190,6 +172,8 @@
           <a class="boton boton--borde" href="index.html#empresas">Regresar</a>
         </div>
       </div>
+
+      <span class="foto__leyenda ss-portada__leyenda">FOTO: paneles solares instalados en un techo</span>
     </section>
 
     <!-- =================================================================

@@ -232,11 +232,8 @@ Los logos de empresas, certificaciones, clientes y marcas se tomaron de la prese
 - [ ] **Logo de la línea de insumos médicos y veterinarios**: la presentación no trae uno; por ahora la tarjeta del carrusel usa el logo de GreatLife.
 - [x] **Dirección unificada**: la única dirección es "Av. Independencia #124 Int 1, Loc. Miravalle, Jesús María, Aguascalientes, México". Aparece en el JSON-LD y el contacto de `index.html`, en el pie de todas las páginas y en el bloque de contacto final de cada división. Cada lugar lleva el comentario `DIRECCIÓN: si cambia, actualizar en todo el sitio`: si cambia, busca ese texto y actualízala en todos.
 - [ ] **Imágenes de las divisiones**: por ahora cada página solo tiene el logo de la división. Agregar fotos reales de los productos cuando las haya.
-- [ ] **Video de la portada de SolarStrom**: no existe `assets/video/greatlife-hero.mp4`, así que la portada usa una ilustración SVG de sol y paneles. Cuando tengas el video (corto, sin audio, comprimido) y una imagen de póster:
-  1. Guárdalos en `assets/video/greatlife-hero.mp4` y `assets/video/greatlife-hero.jpg`.
-  2. En `solarstrom.html`, dentro de `<section class="ss-portada">`, cambia el `<svg class="ss-portada__ilustracion">…</svg>` por:
-     `<video class="ss-portada__ilustracion" autoplay muted loop playsinline preload="metadata" poster="assets/video/greatlife-hero.jpg" aria-hidden="true"><source src="assets/video/greatlife-hero.mp4" type="video/mp4"></video>`
-  3. Con "reducir movimiento" el video debe quedarse en el póster: avísale a quien mantenga el sitio para agregar esa parte en `main.js`.
+- [ ] **Foto de la portada de SolarStrom**: por ahora hay un marcador (bloque menta con rayas y la leyenda "FOTO: paneles solares instalados en un techo").
+  Guarda la foto como `assets/fotos/solarstrom-portada.jpg` (horizontal, unos 1920 × 1080 px) y en `solarstrom.html` cambia el `<div class="ss-portada__fondo ss-portada__fondo--marcador" …>` por `<img class="ss-portada__fondo" src="assets/fotos/solarstrom-portada.jpg" alt="" fetchpriority="high">` y borra el `<span class="foto__leyenda ss-portada__leyenda">`. El velo blanco que mantiene legible el texto ya está en el CSS.
 - [ ] **CONFIRMAR con el dueño (datos de solarstrom.mx usados en `solarstrom.html`)**. Cada uno está marcado en el HTML con el comentario "CONFIRMAR con el dueño":
   - Sistemas fotovoltaicos: celdas de alta eficiencia, cajas de conexión resistentes a lluvia y calor extremo, vida útil de 20 a 25 años y mantenimiento mínimo.
   - Inversores: tecnología MPPT y garantía inicial de 60 meses, ampliable hasta 120.
