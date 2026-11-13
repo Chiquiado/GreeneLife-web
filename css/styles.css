@@ -962,11 +962,8 @@ a:hover { color: var(--verde-boton-hover); }
   color: var(--verde-noche); background: var(--menta-pastel); border-radius: 50%;
   box-shadow: inset 0 0 0 1px var(--menta-oscuro);   /* borde fino: el pastel sobre el azul claro casi no se ve */
 }
-/* Variantes (SolarHeat): 3 columnas en escritorio, tarjeta blanca para fondos azules, y con título + texto */
+/* Variante (SolarHeat): 3 columnas en escritorio */
 @media (min-width: 1024px) { .ss-ventajas--3 { grid-template-columns: repeat(3, 1fr); } }
-.ss-ventaja--blanca { background: var(--blanco); border: 1px solid var(--borde); }
-.ss-ventaja h3 { margin: 0; font-size: 1.2rem; }
-.ss-ventaja p { margin: 0; color: var(--texto-suave); }
 
 /* --- 6. Cierre: banda menta pastel con texto oscuro --- */
 .ss-cierre { padding-block: 64px; background: var(--menta-pastel); color: var(--verde-noche); text-align: center;
@@ -1084,7 +1081,9 @@ a:hover { color: var(--verde-boton-hover); }
 .sh-viaje__stop-caliente { stop-color: var(--calor); stop-opacity: .8; }      /* …a caliente */
 .sh-viaje__casco { fill: none; stroke: var(--verde-noche); stroke-width: 3; }
 .sh-viaje__nivel { fill: var(--calor); opacity: .45; transform-box: fill-box; transform-origin: bottom; }
-.sh-viaje__destino path { fill: none; stroke: var(--verde-noche); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+/* Destinos: insignia redonda como las de "Lo que la energía solar te aporta" */
+.sh-viaje__destino circle { fill: var(--menta-pastel); stroke: var(--menta-oscuro); stroke-width: 1.5; }
+.sh-viaje__destino use { fill: none; stroke: var(--verde-noche); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .sh-viaje__vapor { fill: none; stroke: var(--calor); stroke-width: 3; stroke-linecap: round; }
 .sh-viaje__gota-fria { fill: var(--agua-fria); opacity: 0; }   /* estado final: la gota ya está caliente */
 .sh-viaje__gota-caliente, .sh-viaje__gotita { fill: var(--calor); }
