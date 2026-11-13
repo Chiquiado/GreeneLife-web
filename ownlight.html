@@ -1,3 +1,4 @@
+estrellas quitadas: 4
 <!doctype html>
 <html lang="es-MX">
 <head>
@@ -250,6 +251,8 @@
          - El dibujo es decorativo (aria-hidden): lo importante está escrito en las
            listas "De día" y "De noche" de abajo.
          - Hay DOS dibujos: horizontal (640 px o más) y vertical (celular). El CSS muestra uno.
+           En celular el dibujo vertical solo tiene la bodega y el patio (sin el camino,
+           para que no quede tan largo).
          - SIN JavaScript, sin IntersectionObserver o con "reducir movimiento" se ve la
            escena de DÍA, quieta. Con JavaScript, al entrar en pantalla empieza de día y
            pasa a noche UNA vez (unos 6 s); después el botón cambia entre día y noche.
@@ -409,14 +412,12 @@
           </svg>
 
           <!-- ===== Versión VERTICAL (celular, menos de 640 px) ===== -->
-          <svg class="ol-escena__dibujo ol-escena__dibujo--vertical" viewBox="0 0 360 700" aria-hidden="true" focusable="false">
+          <svg class="ol-escena__dibujo ol-escena__dibujo--vertical" viewBox="0 0 360 500" aria-hidden="true" focusable="false">
             <rect class="ol-escena__cielo" width="360" height="700"/>
             <rect class="ol-escena__cielo-noche" width="360" height="700"/>
             <rect class="ol-escena__suelo" y="230" width="360" height="22"/>
             <rect class="ol-escena__patio" y="450" width="360" height="24"/>
-            <rect class="ol-escena__suelo" y="636" width="360" height="64"/>
-            <rect class="ol-escena__camino" y="644" width="360" height="34"/>
-            <path class="ol-escena__raya" d="M8 661H360"/>
+            <rect class="ol-escena__suelo" y="474" width="360" height="26"/>
             <!-- Objetos: edificio en corte, postes, camión -->
             <g transform="translate(20 50) scale(0.9)">
               <polygon class="ol-escena__techo" points="0,72 130,20 260,72"/>
@@ -444,16 +445,6 @@
               <polygon class="ol-escena__panel" points="-18,-128 12,-140 16,-132 -14,-120"/>
               <path class="ol-escena__foco" d="M12 -108h18l-4 7h-10z"/>
             </g>
-            <g transform="translate(92 644)">
-              <path class="ol-escena__poste" d="M0 0V-88M-9 0h18M0 -70h14"/>
-              <polygon class="ol-escena__panel" points="-18,-90 12,-102 16,-94 -14,-82"/>
-              <path class="ol-escena__foco" d="M12 -70h18l-4 7h-10z"/>
-            </g>
-            <g transform="translate(262 644)">
-              <path class="ol-escena__poste" d="M0 0V-88M-9 0h18M0 -70h14"/>
-              <polygon class="ol-escena__panel" points="-18,-90 12,-102 16,-94 -14,-82"/>
-              <path class="ol-escena__foco" d="M12 -70h18l-4 7h-10z"/>
-            </g>
             <!-- Sombra de la noche: oscurece todo lo de atrás -->
             <rect class="ol-escena__sombra" width="360" height="700"/>
             <g class="ol-escena__estrellas">
@@ -465,10 +456,6 @@
               <circle cx="120" cy="300" r="2"/>
               <circle cx="250" cy="290" r="1.6"/>
               <circle cx="340" cy="320" r="1.6"/>
-              <circle cx="40" cy="500" r="1.6"/>
-              <circle cx="160" cy="486" r="2"/>
-              <circle cx="330" cy="520" r="1.6"/>
-              <circle cx="220" cy="530" r="1.6"/>
             </g>
             <g class="ol-escena__sol">
               <path class="ol-escena__sol-rayos" d="M300 30v10M300 100v10M260 70h10M330 70h10M272 42l7 7M321 91l7 7M272 98l7-7M321 49l7-7"/>
@@ -496,24 +483,12 @@
               <circle class="ol-escena__halo" cx="21" cy="-102" r="36"/>
               <path class="ol-escena__foco-luz" d="M12 -108h18l-4 7h-10z"/>
             </g>
-            <g transform="translate(92 644)">
-              <polygon class="ol-escena__cono-lampara" points="16,-63 26,-63 59.6,0 -17.6,0"/>
-              <circle class="ol-escena__halo" cx="21" cy="-64" r="26"/>
-              <path class="ol-escena__foco-luz" d="M12 -70h18l-4 7h-10z"/>
-            </g>
-            <g transform="translate(262 644)">
-              <polygon class="ol-escena__cono-lampara" points="16,-63 26,-63 59.6,0 -17.6,0"/>
-              <circle class="ol-escena__halo" cx="21" cy="-64" r="26"/>
-              <path class="ol-escena__foco-luz" d="M12 -70h18l-4 7h-10z"/>
-            </g>
             <!-- De día: rayos de sol que bajan por el tubo y brillos de los paneles cargando -->
             <path class="ol-escena__rayo" transform="translate(20 50) scale(0.9)" d="M90 38C90 58 72 60 72 80"/>
             <path class="ol-escena__rayo" d="M280 86L108 84"/>
             <path class="ol-escena__brillo" d="M84 297l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
             <path class="ol-escena__brillo" d="M194 297l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
             <path class="ol-escena__brillo" d="M304 297l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
-            <path class="ol-escena__brillo" d="M114 529l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
-            <path class="ol-escena__brillo" d="M284 529l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
           </svg>
 
           <!-- Lo mismo, en texto (esto sí lo leen todos) -->
