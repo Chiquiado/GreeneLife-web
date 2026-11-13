@@ -60,8 +60,11 @@
   </script>
 
   <!-- Mejora progresiva: avisa al CSS que JavaScript sí funciona (clase "js" en <html>).
-       Las animaciones de aparición solo se activan con esa clase; sin JavaScript todo se ve normal. -->
-  <script>document.documentElement.classList.add('js');</script>
+       Las animaciones de aparición solo se activan con esa clase; sin JavaScript todo se ve normal.
+       "io": el navegador puede avisar cuándo algo entra en pantalla (IntersectionObserver).
+       La animación de "El viaje de una gota" solo prepara su escena inicial si existe "io";
+       si no, se ve directamente el estado final. -->
+  <script>document.documentElement.classList.add('js'); if ('IntersectionObserver' in window) document.documentElement.classList.add('io');</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -236,55 +239,146 @@
     </section>
 
     <!-- =================================================================
-         3. CÓMO FUNCIONA
-         Sol → Colectores solares → Tanque de agua → Agua caliente.
-         Igual que en SolarStrom: main.js le pone "en-pantalla" al aparecer y se
-         anima UNA vez; con "reducir movimiento" queda quieto. El dibujo es
-         decorativo (aria-hidden): los pasos están escritos en la lista.
-         Colores: el sol con --sol; el agua caliente con --calor (naranja del logo de SolarHeat).
+         3. CÓMO FUNCIONA — "El viaje de una gota"
+         Ilustración propia de SolarHeat (distinta al esquema de SolarStrom).
+         - El dibujo es decorativo (aria-hidden): los pasos están escritos en la lista de abajo.
+         - Hay DOS dibujos del mismo recorrido: horizontal (tableta y escritorio) y vertical
+           (celular, menos de 640 px). El CSS muestra solo uno.
+         - Cada cosa que se mueve (la gota, las 3 gotitas) sigue un camino escrito en su
+           atributo style: "offset-path: path('…')". El CSS solo dice cuándo y cuánto avanza.
+         - SIN animación se ve el estado final (gota caliente en el tanque, tanque lleno y
+           gotitas en su destino). La animación solo arranca cuando main.js agrega la clase
+           "en-pantalla" (con data-flujo, igual que en SolarStrom). Ver CSS "El viaje de una gota".
+         Colores: agua fría = azul de la marca (--agua-fria); agua caliente = --calor;
+         sol = --sol. Ningún texto usa esos colores.
          ================================================================= -->
     <section class="seccion ss-seccion ss-seccion--azul" id="como-funciona" aria-labelledby="como-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
           <span class="etiqueta">Cómo funciona</span>
-          <h2 id="como-titulo">Del sol a tu <span class="ss-marcador">agua caliente</span></h2>
+          <h2 id="como-titulo">El viaje de <span class="ss-marcador">una gota</span></h2>
         </div>
 
-        <div class="ss-flujo ss-aparece" data-flujo>
-          <svg class="ss-flujo__dibujo" viewBox="0 0 800 160" aria-hidden="true" focusable="false">
-            <path class="ss-flujo__linea" d="M100 80H700"/>
-            <!-- Del sol a los colectores: energía (verde menta); de ahí en adelante: agua caliente (naranja) -->
-            <path class="ss-flujo__energia" d="M100 80H300"/>
-            <path class="ss-flujo__energia ss-flujo__energia--calor" d="M300 80H700"/>
-            <!-- 1. Sol -->
-            <g class="ss-flujo__sol">
-              <circle class="ss-flujo__brillo" cx="100" cy="80" r="52"/>
-              <circle class="ss-flujo__disco" cx="100" cy="80" r="34"/>
+        <div class="sh-viaje ss-aparece" data-flujo>
+          <!-- Degradado del colector: de agua fría (azul) a agua caliente (naranja) -->
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="sh-degradado-colector" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" class="sh-viaje__stop-fria"/>
+                <stop offset="1" class="sh-viaje__stop-caliente"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <!-- ===== Versión HORIZONTAL (640 px o más) ===== -->
+          <svg class="sh-viaje__dibujo sh-viaje__dibujo--horizontal" viewBox="0 0 960 320" aria-hidden="true" focusable="false">
+            <!-- Tubería: agua fría → colector → tanque → bifurcación a 3 destinos -->
+            <path class="sh-viaje__tubo sh-viaje__tubo--fria" d="M30 250C90 250 120 258 170 259"/>
+            <path class="sh-viaje__tubo sh-viaje__tubo--caliente" d="M310 119C350 85 420 80 495 100"/>
+            <path class="sh-viaje__tubo sh-viaje__tubo--caliente" d="M548 222C590 222 610 212 640 210"/>
+            <path class="sh-viaje__tubo sh-viaje__tubo--caliente" d="M640 210C700 210 700 92 790 88"/>
+            <path class="sh-viaje__tubo sh-viaje__tubo--caliente" d="M640 210C700 210 720 176 798 176"/>
+            <path class="sh-viaje__tubo sh-viaje__tubo--caliente" d="M640 210C690 220 720 268 790 268"/>
+
+            <!-- Sol (arriba del colector) -->
+            <g class="sh-viaje__sol">
+              <path class="sh-viaje__rayos" d="M392 8v14M392 92v14M346 57h14M424 57h14M359 24l10 10M415 80l10 10M359 90l10-10M415 34l10-10"/>
+              <circle cx="392" cy="57" r="26"/>
             </g>
-            <!-- 2. Colectores solares: placa inclinada con tubos -->
-            <g class="ss-flujo__nodo" transform="translate(300 80)">
-              <circle r="46"/>
-              <g transform="translate(-26 -18) skewX(-12)"><rect width="52" height="34" rx="3"/><path d="M10 0v34M20 0v34M30 0v34M40 0v34"/></g>
+
+            <!-- Colector solar inclinado (en diagonal), con sus tubos -->
+            <g class="sh-viaje__colector">
+              <polygon points="135,250 205,268 345,128 275,110"/>
+              <path d="M152 254L292 114M170 259L310 119M188 263L328 123"/>
             </g>
-            <!-- 3. Tanque de agua, con ondas de calor -->
-            <g class="ss-flujo__nodo" transform="translate(500 80)">
-              <circle r="46"/>
-              <rect x="-24" y="-14" width="48" height="30" rx="14"/>
-              <path class="ss-flujo__calor" d="M-10-22c-4-5 4-8 0-13M0-22c-4-5 4-8 0-13M10-22c-4-5 4-8 0-13"/>
+
+            <!-- Tanque con su nivel de agua caliente -->
+            <g class="sh-viaje__tanque">
+              <rect class="sh-viaje__nivel" x="446" y="106" width="98" height="138" rx="26"/>
+              <rect class="sh-viaje__casco" x="440" y="100" width="110" height="150" rx="32"/>
             </g>
-            <!-- 4. Casa o negocio, con una gota de agua -->
-            <g class="ss-flujo__nodo" transform="translate(700 80)">
-              <circle r="46"/>
-              <path d="M-24 2L0-20 24 2M-17-4v26h34V-4"/>
-              <path class="ss-flujo__calor" d="M0 2c-5 6-7 9-7 12a7 7 0 0 0 14 0c0-3-2-6-7-12z"/>
+
+            <!-- Destinos: regadera, cocina (llave) y alberca -->
+            <g class="sh-viaje__destino">
+              <path d="M800 60h40M820 60v-16h24v10M806 64l-4 10M820 64v10M834 64l4 10"/>
             </g>
+            <g class="sh-viaje__destino">
+              <path d="M806 166h26v-12h-12M832 160h14v16M846 176v8M812 198h44"/>
+            </g>
+            <g class="sh-viaje__destino">
+              <path d="M802 286c10-6 20 6 30 0s20 6 30 0M802 298c10-6 20 6 30 0s20 6 30 0M852 240v40M866 240v40M852 252h14M852 266h14"/>
+            </g>
+
+            <!-- Vapor / brillo cálido en cada destino -->
+            <path class="sh-viaje__vapor" d="M872 54c-4-6 4-10 0-16M884 54c-4-6 4-10 0-16"/>
+            <path class="sh-viaje__vapor" d="M872 160c-4-6 4-10 0-16M884 160c-4-6 4-10 0-16"/>
+            <path class="sh-viaje__vapor" d="M886 286c-4-6 4-10 0-16M898 286c-4-6 4-10 0-16"/>
+
+            <!-- La gota: entra fría (azul), se calienta en el colector (naranja) y cae al tanque -->
+            <g class="sh-viaje__gota" style="offset-path: path('M30 250C90 250 120 258 170 259L310 119C350 85 420 80 495 100L495 178')">
+              <path class="sh-viaje__gota-fria" d="M0-16C-6-6-10-1-10 4a10 10 0 0 0 20 0C10-1 6-6 0-16z"/>
+              <path class="sh-viaje__gota-caliente" d="M0-16C-6-6-10-1-10 4a10 10 0 0 0 20 0C10-1 6-6 0-16z"/>
+            </g>
+
+            <!-- Tres gotitas calientes: del tanque a cada destino -->
+            <path class="sh-viaje__gotita sh-viaje__gotita--1" style="offset-path: path('M548 222C590 222 610 212 640 210C700 210 700 92 790 88')" d="M0-10C-4-4-6-1-6 2a6 6 0 0 0 12 0C6-1 4-4 0-10z"/>
+            <path class="sh-viaje__gotita sh-viaje__gotita--2" style="offset-path: path('M548 222C590 222 610 212 640 210C700 210 720 176 798 176')" d="M0-10C-4-4-6-1-6 2a6 6 0 0 0 12 0C6-1 4-4 0-10z"/>
+            <path class="sh-viaje__gotita sh-viaje__gotita--3" style="offset-path: path('M548 222C590 222 610 212 640 210C690 220 720 268 790 268')" d="M0-10C-4-4-6-1-6 2a6 6 0 0 0 12 0C6-1 4-4 0-10z"/>
+          </svg>
+
+          <!-- ===== Versión VERTICAL (celular, menos de 640 px) ===== -->
+          <svg class="sh-viaje__dibujo sh-viaje__dibujo--vertical" viewBox="0 0 360 660" aria-hidden="true" focusable="false">
+            <path class="sh-viaje__tubo sh-viaje__tubo--fria" d="M40 30C40 80 50 110 78 132"/>
+            <path class="sh-viaje__tubo sh-viaje__tubo--caliente" d="M206 258C240 280 252 300 252 330"/>
+            <path class="sh-viaje__tubo sh-viaje__tubo--caliente" d="M252 470C252 500 220 510 180 516"/>
+            <path class="sh-viaje__tubo sh-viaje__tubo--caliente" d="M180 516C120 524 70 540 62 576"/>
+            <path class="sh-viaje__tubo sh-viaje__tubo--caliente" d="M180 516L180 580"/>
+            <path class="sh-viaje__tubo sh-viaje__tubo--caliente" d="M180 516C240 524 290 540 298 576"/>
+
+            <g class="sh-viaje__sol">
+              <path class="sh-viaje__rayos" d="M296 28v14M296 112v14M250 77h14M328 77h14M263 44l10 10M319 100l10 10M263 110l10-10M319 54l10-10"/>
+              <circle cx="296" cy="77" r="26"/>
+            </g>
+
+            <g class="sh-viaje__colector">
+              <polygon points="58,148 98,116 226,244 186,276"/>
+              <path d="M66 140L194 268M78 132L206 258M90 124L218 252"/>
+            </g>
+
+            <g class="sh-viaje__tanque">
+              <rect class="sh-viaje__nivel" x="203" y="336" width="98" height="128" rx="26"/>
+              <rect class="sh-viaje__casco" x="197" y="330" width="110" height="140" rx="32"/>
+            </g>
+
+            <g class="sh-viaje__destino">
+              <path d="M40 600h40M60 600v-16h24v10M46 604l-4 10M60 604v10M74 604l4 10"/>
+            </g>
+            <g class="sh-viaje__destino">
+              <path d="M162 600h26v-12h-12M188 594h14v16M202 610v8M168 632h44"/>
+            </g>
+            <g class="sh-viaje__destino">
+              <path d="M270 622c10-6 20 6 30 0s20 6 30 0M270 634c10-6 20 6 30 0s20 6 30 0M316 586v32M328 586v32M316 596h12M316 608h12"/>
+            </g>
+
+            <path class="sh-viaje__vapor" d="M94 594c-4-6 4-10 0-16M106 594c-4-6 4-10 0-16"/>
+            <path class="sh-viaje__vapor" d="M216 588c-4-6 4-10 0-16M228 588c-4-6 4-10 0-16"/>
+            <path class="sh-viaje__vapor" d="M342 614c-4-6 4-10 0-16M352 614c-4-6 4-10 0-16"/>
+
+            <g class="sh-viaje__gota" style="offset-path: path('M40 30C40 80 50 110 78 132L206 258C240 280 252 300 252 330L252 404')">
+              <path class="sh-viaje__gota-fria" d="M0-16C-6-6-10-1-10 4a10 10 0 0 0 20 0C10-1 6-6 0-16z"/>
+              <path class="sh-viaje__gota-caliente" d="M0-16C-6-6-10-1-10 4a10 10 0 0 0 20 0C10-1 6-6 0-16z"/>
+            </g>
+
+            <path class="sh-viaje__gotita sh-viaje__gotita--1" style="offset-path: path('M252 470C252 500 220 510 180 516C120 524 70 540 62 576')" d="M0-10C-4-4-6-1-6 2a6 6 0 0 0 12 0C6-1 4-4 0-10z"/>
+            <path class="sh-viaje__gotita sh-viaje__gotita--2" style="offset-path: path('M252 470C252 500 220 510 180 516L180 580')" d="M0-10C-4-4-6-1-6 2a6 6 0 0 0 12 0C6-1 4-4 0-10z"/>
+            <path class="sh-viaje__gotita sh-viaje__gotita--3" style="offset-path: path('M252 470C252 500 220 510 180 516C240 524 290 540 298 576')" d="M0-10C-4-4-6-1-6 2a6 6 0 0 0 12 0C6-1 4-4 0-10z"/>
           </svg>
 
           <ol class="ss-pasos">
-            <li><strong>Sol</strong> <span>La radiación del sol llega a los colectores.</span></li>
-            <li><strong>Colectores solares</strong> <span>Absorben el calor del sol y calientan el agua que pasa por ellos.</span></li>
-            <li><strong>Tanque de agua</strong> <span>Guarda el agua caliente hasta que la necesitas.</span></li>
-            <li><strong>Agua caliente en tu casa o negocio</strong> <span>Llega a regaderas, cocina o procesos, lista para usarse.</span></li>
+            <li><strong>Agua fría</strong> <span>El agua fría llega al sistema.</span></li>
+            <li><strong>Colector solar</strong> <span>El colector solar capta el sol y calienta el agua.</span></li>
+            <li><strong>Tanque</strong> <span>El tanque la guarda para que la tengas cuando la necesites.</span></li>
+            <li><strong>Agua caliente</strong> <span>El agua caliente sale a la regadera, la cocina o la alberca.</span></li>
           </ol>
         </div>
       </div>
@@ -318,6 +412,12 @@
             </button>
             <div class="ss-solucion__detalle" id="sh-gravedad-detalle">
               <p>El agua caliente pesa menos que la fría: al calentarse en los colectores, sube por sí sola al tanque que está arriba. Este principio se llama termosifón y permite que el sistema funcione sin bomba. Es una opción común para casas.</p>
+              <!-- Abre WhatsApp con un mensaje sobre este equipo (main.js arma el enlace con data-whatsapp) -->
+              <a class="boton boton--principal ss-solucion__preguntar" href="https://wa.me/524491835772"
+                 data-whatsapp="Hola GreatLife, quiero información sobre el calentador solar por gravedad de SolarHeat." target="_blank" rel="noopener">
+                <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                Preguntar por este equipo
+              </a>
             </div>
           </article>
 
@@ -336,6 +436,12 @@
             </button>
             <div class="ss-solucion__detalle" id="sh-presion-detalle">
               <p>A diferencia del calentador por gravedad, este sistema trabaja presurizado: el agua caliente sale con la misma presión de tu instalación. Es útil donde la instalación necesita presión para funcionar bien.</p>
+              <!-- Abre WhatsApp con un mensaje sobre este equipo (main.js arma el enlace con data-whatsapp) -->
+              <a class="boton boton--principal ss-solucion__preguntar" href="https://wa.me/524491835772"
+                 data-whatsapp="Hola GreatLife, quiero información sobre el calentador solar de alta presión de SolarHeat." target="_blank" rel="noopener">
+                <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                Preguntar por este equipo
+              </a>
             </div>
           </article>
 
@@ -354,6 +460,12 @@
             </button>
             <div class="ss-solucion__detalle" id="sh-alberca-detalle">
               <p>El agua de la alberca pasa por colectores que la calientan con la energía del sol. Así puedes disfrutarla más meses del año sin depender solo de gas o electricidad para calentarla.</p>
+              <!-- Abre WhatsApp con un mensaje sobre este equipo (main.js arma el enlace con data-whatsapp) -->
+              <a class="boton boton--principal ss-solucion__preguntar" href="https://wa.me/524491835772"
+                 data-whatsapp="Hola GreatLife, quiero información sobre el calentador solar para albercas de SolarHeat." target="_blank" rel="noopener">
+                <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                Preguntar por este equipo
+              </a>
             </div>
           </article>
 
@@ -372,6 +484,12 @@
             </button>
             <div class="ss-solucion__detalle" id="sh-camaras-detalle">
               <p>Unidades para el control de cámaras frías, pensadas para comercios e industrias que conservan productos refrigerados. Escríbenos y te explicamos cuál conviene a tu instalación.</p>
+              <!-- Abre WhatsApp con un mensaje sobre este equipo (main.js arma el enlace con data-whatsapp) -->
+              <a class="boton boton--principal ss-solucion__preguntar" href="https://wa.me/524491835772"
+                 data-whatsapp="Hola GreatLife, quiero información sobre las unidades controladoras para cámaras frías de SolarHeat." target="_blank" rel="noopener">
+                <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                Preguntar por este equipo
+              </a>
             </div>
           </article>
 
@@ -390,6 +508,12 @@
             </button>
             <div class="ss-solucion__detalle" id="sh-condensadores-detalle">
               <p>Una solución solar para comercios e industrias. Escríbenos y te explicamos si es adecuada para tu instalación.</p>
+              <!-- Abre WhatsApp con un mensaje sobre este equipo (main.js arma el enlace con data-whatsapp) -->
+              <a class="boton boton--principal ss-solucion__preguntar" href="https://wa.me/524491835772"
+                 data-whatsapp="Hola GreatLife, quiero información sobre los condensadores solares de SolarHeat." target="_blank" rel="noopener">
+                <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                Preguntar por este equipo
+              </a>
             </div>
           </article>
 
@@ -408,6 +532,12 @@
             </button>
             <div class="ss-solucion__detalle" id="sh-hornos-detalle">
               <p>Un horno solar concentra la radiación del sol para producir calor. Cuéntanos qué necesitas calentar y te decimos si es la opción adecuada.</p>
+              <!-- Abre WhatsApp con un mensaje sobre este equipo (main.js arma el enlace con data-whatsapp) -->
+              <a class="boton boton--principal ss-solucion__preguntar" href="https://wa.me/524491835772"
+                 data-whatsapp="Hola GreatLife, quiero información sobre los hornos solares de SolarHeat." target="_blank" rel="noopener">
+                <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                Preguntar por este equipo
+              </a>
             </div>
           </article>
 
@@ -427,6 +557,12 @@
             </button>
             <div class="ss-solucion__detalle" id="sh-minisplits-detalle">
               <p>Manejamos una marca líder en aires acondicionados ahorradores de energía: minisplits de alta tecnología para casas y oficinas, que puedes controlar con Alexa o Google.</p>
+              <!-- Abre WhatsApp con un mensaje sobre este equipo (main.js arma el enlace con data-whatsapp) -->
+              <a class="boton boton--principal ss-solucion__preguntar" href="https://wa.me/524491835772"
+                 data-whatsapp="Hola GreatLife, quiero información sobre los aires acondicionados (minisplits) de SolarHeat." target="_blank" rel="noopener">
+                <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                Preguntar por este equipo
+              </a>
             </div>
           </article>
         </div>
