@@ -94,6 +94,21 @@
   --ol-fondo: #F1F7FC;          /* fondo de secciones "suaves" (en lugar del gris) */
   --luz: #F6AA00;               /* ámbar del logo de Ownlight. SOLO luz decorativa en dibujos (aria-hidden); NUNCA texto */
 
+  /* --- Página SolarWatch (paleta gris acero; ver ".sw-pagina" en la sección 4.4-F) ---
+       --sw-noche sobre blanco ................. 16.8:1 ✓   sobre --sw-pastel ... 12.6:1 ✓
+       --sw-texto sobre blanco ................. 8.2:1 ✓    sobre --sw-pastel ... 6.2:1 ✓ (texto chico y hover)
+       --sw-medio sobre blanco ................. 5.6:1 ✓ íconos, líneas y bordes finos */
+  --sw-pastel: #D7E0EA;         /* acero pastel: botones, insignias, marcador, banda de cierre */
+  --sw-hover: #BFCDDB;          /* fondo de botones al pasar el mouse (texto casi negro encima: 10.4:1) */
+  --sw-medio: #4F6A85;          /* azul acero medio: íconos y bordes finos */
+  --sw-texto: #3A5168;          /* acero oscuro para TEXTO chico y hover */
+  --sw-noche: #141E2A;          /* casi negro azulado: texto principal y fondo del pie */
+  --sw-oscuro: #24364A;         /* texto y borde de los botones con borde */
+  --sw-claro: #EEF2F6;          /* fondo gris azulado muy pálido */
+  --sw-suave: #E3E9F0;          /* gris azulado pálido para el contacto y las etiquetas */
+  --sw-fondo: #F3F5F8;          /* fondo de secciones "suaves" */
+  --sw-estado: #8FD05A;         /* verde lima del logo de SolarWatch. SOLO luces de estado decorativas (aria-hidden); NUNCA texto ni botones */
+
   /* --- Tonos "más claros" para el efecto al pasar el mouse (ver sección 5) ---
      Contraste medido:
        --hover-sobre-claro (#2f7a55) sobre blanco 5.20:1 ✓ · sobre --fondo-suave 4.81:1 ✓
@@ -1321,6 +1336,160 @@ a:hover { color: var(--verde-boton-hover); }
   padding: 3px 10px; font-size: .85rem; font-weight: 700; color: var(--verde-noche);
   background: var(--menta-suave); border: 1px solid var(--menta-oscuro); border-radius: 999px;
 }
+
+/* --- SOLARWATCH: PALETA GRIS ACERO ---
+   Igual que SolarHeat y Ownlight: usa las clases de SolarStrom (ss-…) y aquí solo
+   CAMBIAMOS EL VALOR de las variables de color para esta página. */
+.sw-pagina {
+  --menta-pastel: var(--sw-pastel);
+  --menta-hover: var(--sw-hover);
+  --menta-oscuro: var(--sw-medio);
+  --menta-texto: var(--sw-texto);
+  --menta-suave: var(--sw-suave);
+  --azul-claro: var(--sw-claro);
+  --azul: var(--sw-medio);               /* borde superior de tarjetas y contorno de foco */
+  --verde-noche: var(--sw-noche);        /* texto principal y fondo del pie */
+  --verde-oscuro: var(--sw-oscuro);
+  --fondo-suave: var(--sw-fondo);        /* fondo de la sección de marcas */
+  --luz: var(--sw-estado);               /* el brillo de las tarjetas "Dónde se usa" (de Ownlight) aquí es lima, de "activo" */
+  background: #F8FAFC;
+}
+.sw-pagina .ss-portada::before { background: rgba(248, 250, 252, .86); }   /* velo de la portada */
+@media (min-width: 900px) {
+  .sw-pagina .ss-portada::before { background: linear-gradient(90deg, rgba(248,250,252,.92) 0%, rgba(248,250,252,.88) 55%, rgba(248,250,252,.35) 100%); }
+}
+.sw-pagina .foto__leyenda { background: rgba(20, 30, 42, .85); }       /* leyenda "FOTO: …" */
+.sw-pagina .pie { color: #D3DDE8; }                                    /* texto del pie (sobre casi negro: 12.2:1) */
+/* El logo de SolarWatch es horizontal: se ve mejor un poco más ancho */
+.ss-portada__logo--ancho { width: 220px; }
+@media (min-width: 768px) { .ss-portada__logo--ancho { width: 260px; } }
+
+/* --- SOLARWATCH: "LA TORRE POR DENTRO" ---
+   Dibujo decorativo + 6 botones reales colocados encima con porcentajes.
+   Sin JavaScript los botones no se muestran (no harían nada) y queda la lista de texto. */
+.sw-torre__lienzo { position: relative; max-width: 960px; margin: 0 auto; }
+.sw-torre__dibujo {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--radio); box-shadow: 0 0 0 1px var(--menta-oscuro);
+}
+.sw-torre__dibujo--vertical { display: none; }
+@media (max-width: 639px) {   /* celular: el mismo dibujo, recortado alrededor de la torre */
+  .sw-torre__lienzo { max-width: 380px; }
+  .sw-torre__dibujo--horizontal { display: none; }
+  .sw-torre__dibujo--vertical { display: block; }
+}
+.sw-torre__cielo { fill: #E9EFF5; }
+.sw-torre__nube { fill: #fff; }
+.sw-torre__colina--lejos { fill: #D6DFE9; }
+.sw-torre__colina { fill: #C7D3DF; }
+.sw-torre__suelo { fill: #B5C3D1; }
+.sw-torre__cerca { fill: none; stroke: var(--sw-medio); stroke-width: 3; stroke-linecap: round; }
+.sw-torre__poste, .sw-torre__pata, .sw-torre__brazo { fill: none; stroke: var(--sw-oscuro); stroke-width: 4; stroke-linecap: round; }
+.sw-torre__celosia, .sw-torre__brazo-fino { fill: none; stroke: var(--sw-oscuro); stroke-width: 2.5; stroke-linecap: round; }
+.sw-torre__teclado, .sw-torre__sirena { fill: var(--sw-pastel); stroke: var(--sw-noche); stroke-width: 2.5; stroke-linejoin: round; }
+.sw-torre__teclas { fill: none; stroke: var(--sw-noche); stroke-width: 2.5; stroke-linecap: round; }
+.sw-torre__panel { fill: var(--sw-medio); stroke: var(--sw-noche); stroke-width: 2.5; stroke-linejoin: round; }
+.sw-torre__panel-lineas { fill: none; stroke: rgba(255, 255, 255, .6); stroke-width: 2; }
+.sw-torre__antena, .sw-torre__camara, .sw-torre__gabinete { fill: #fff; stroke: var(--sw-noche); stroke-width: 2.5; }
+.sw-torre__lente, .sw-torre__punta { fill: var(--sw-noche); }
+.sw-torre__onda { fill: none; stroke: var(--sw-medio); stroke-width: 2.5; stroke-linecap: round; }
+.sw-torre__bateria { fill: var(--sw-pastel); stroke: var(--sw-medio); stroke-width: 2; stroke-linecap: round; }
+.sw-torre__led { fill: var(--sw-estado); stroke: var(--sw-noche); stroke-width: 1; }
+.sw-torre__led-brillo { fill: var(--sw-estado); opacity: .35; }
+
+/* Los 6 puntos: botones redondos de 44 px (tamaño mínimo para tocar con el dedo) */
+.sw-punto {
+  position: absolute; left: var(--x); top: var(--y); translate: -50% -50%;
+  display: none; place-items: center; width: 44px; height: 44px; padding: 0;
+  font: inherit; font-weight: 800; color: var(--verde-noche);
+  background: var(--menta-pastel); border: 2px solid var(--verde-noche); border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(20, 30, 42, .3); cursor: pointer;
+}
+.js .sw-punto { display: grid; }
+@media (max-width: 639px) { .sw-punto { left: var(--xm); top: var(--ym); } }
+.sw-punto:focus-visible { outline-offset: 3px; }
+.sw-punto[aria-expanded="true"] {   /* punto activo: relleno oscuro y número blanco (16.8:1) */
+  color: var(--blanco); background: var(--verde-noche);
+  box-shadow: 0 0 0 4px var(--menta-pastel), 0 3px 10px rgba(20, 30, 42, .3);
+}
+@media (hover: hover) { .sw-punto:hover { background: var(--menta-hover); } .sw-punto[aria-expanded="true"]:hover { background: var(--verde-noche); } }
+
+.sw-torre__tarjetas { max-width: 640px; margin: 20px auto 0; }
+.sw-torre__pista { margin: 0; text-align: center; color: var(--verde-noche); }
+.sw-torre__tarjeta {
+  padding: 20px 24px; background: var(--blanco);
+  border: 1px solid var(--borde); border-left: 4px solid var(--menta-oscuro); border-radius: var(--radio);
+}
+.sw-torre__tarjeta h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; color: var(--verde-noche); }
+.sw-torre__tarjeta p { margin: 0; }
+.sw-torre__numero {   /* número en círculo (en las tarjetas y en la lista) */
+  display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%;
+  font-size: .95rem; font-weight: 800; color: var(--verde-noche); background: var(--menta-pastel);
+  box-shadow: inset 0 0 0 1.5px var(--menta-oscuro);
+}
+.sw-torre__lista { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 16px; }
+@media (min-width: 640px) { .sw-torre__lista { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .sw-torre__lista { grid-template-columns: repeat(3, 1fr); } }
+.sw-torre__lista li { display: flex; gap: 12px; padding: 16px; background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); }
+.sw-torre__lista strong { display: block; color: var(--verde-noche); }
+
+/* Luz lima del gabinete: parpadea 3 veces al entrar en pantalla (no sin fin) */
+@media (prefers-reduced-motion: no-preference) {
+  .sw-torre.en-pantalla .sw-torre__led-brillo { animation: sw-parpadeo 1.6s ease-in-out 3; }
+}
+@keyframes sw-parpadeo { 0%, 100% { opacity: .35; } 50% { opacity: 0; } }
+
+/* --- SOLARWATCH: "¿QUÉ TE INFORMA EL SISTEMA?" ---
+   Teléfono hecho con HTML y CSS. Por DEFECTO se ven todos los avisos (así se ve sin
+   JavaScript, sin IntersectionObserver o con "reducir movimiento"). Si hay "io" y se
+   permite el movimiento, los avisos 2 a 5 esperan ocultos y aparecen uno a uno al
+   recibir "en-pantalla". El primero siempre se ve: el teléfono nunca queda vacío. */
+.sw-informa { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 900px) { .sw-informa { grid-template-columns: 340px 1fr; gap: 64px; } }
+.sw-telefono-caja { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.sw-ejemplo {   /* etiqueta "Ejemplo ilustrativo" */
+  padding: 4px 12px; font-size: .85rem; font-weight: 700; color: var(--verde-noche);
+  background: var(--menta-suave); border: 1px dashed var(--menta-oscuro); border-radius: 999px;
+}
+.sw-telefono {
+  width: 290px; max-width: 100%; padding: 12px;
+  background: var(--verde-noche); border-radius: 40px;
+  box-shadow: 0 18px 40px rgba(20, 30, 42, .25);
+}
+.sw-telefono__pantalla { position: relative; min-height: 440px; padding: 34px 14px 20px; background: var(--blanco); border-radius: 30px; }
+.sw-telefono__bocina { position: absolute; top: 12px; left: 50%; translate: -50% 0; width: 70px; height: 8px; border-radius: 999px; background: var(--verde-noche); }
+.sw-telefono__app { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-weight: 800; color: var(--verde-noche); }
+.sw-luz {   /* luz lima de "activo" (decorativa) */
+  display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--sw-estado); box-shadow: 0 0 0 3px rgba(143, 208, 90, .3);
+}
+.sw-avisos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sw-aviso {
+  display: flex; align-items: center; gap: 10px; padding: 12px;
+  font-size: .95rem; font-weight: 700; color: var(--verde-noche);
+  background: var(--azul-claro); border: 1px solid var(--borde); border-radius: 14px;
+}
+.sw-aviso .icono { flex: none; width: 22px; height: 22px; color: var(--menta-oscuro); }
+.sw-aviso .sw-luz { margin-left: auto; }
+.sw-informa__texto h3 { margin: 0 0 12px; color: var(--verde-noche); }
+.sw-informa__nota { margin: 20px 0 0; padding: 16px 20px; background: var(--azul-claro); border-left: 4px solid var(--menta-oscuro); border-radius: 8px; color: var(--verde-noche); }
+@media (prefers-reduced-motion: no-preference) {
+  .io .sw-telefono:not(.en-pantalla) .sw-aviso:not(:first-child) { opacity: 0; translate: 0 12px; }
+  .sw-telefono.en-pantalla .sw-aviso:not(:first-child) { animation: sw-aviso .5s ease-out both; }
+  .sw-telefono.en-pantalla .sw-aviso:nth-child(2) { animation-delay: .5s; }
+  .sw-telefono.en-pantalla .sw-aviso:nth-child(3) { animation-delay: 1.2s; }
+  .sw-telefono.en-pantalla .sw-aviso:nth-child(4) { animation-delay: 1.9s; }
+  .sw-telefono.en-pantalla .sw-aviso:nth-child(5) { animation-delay: 2.6s; }
+}
+@keyframes sw-aviso { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+
+/* "Dónde se usa" tiene 6 tarjetas: en escritorio van en 3 columnas (2 filas parejas) */
+@media (min-width: 1024px) { .sw-usos { grid-template-columns: repeat(3, 1fr); } }
+
+/* --- SOLARWATCH: respaldo (RENIECYT) en tarjeta blanca con borde fino --- */
+.sw-respaldo { padding: 24px; background: var(--azul-claro); border-radius: var(--radio); }
+.sw-respaldo img { box-shadow: 0 0 0 1px var(--borde); }
+.sw-respaldo p { color: var(--verde-noche); }
 
 /* --- Aparición al hacer scroll ---
    Solo si JavaScript funciona (clase "js" en <html>): sin JS, todo se ve.
