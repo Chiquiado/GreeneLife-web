@@ -453,6 +453,77 @@ if (paginaSolar) {
       observadorEscena.observe(escena);
     }
   }
+
+  // --- The Best Force: "Panel de consumo" (cada barra es un botón) ---
+  // Al tocar una barra se marca con aria-pressed="true", las demás se atenúan (CSS)
+  // y su frase aparece debajo. Un segundo toque la desmarca y vuelve el mensaje inicial.
+  // (Que las barras crezcan al entrar en pantalla lo hace el observador "data-flujo" de arriba.)
+  const panel = document.querySelector('.tbf-panel');
+  if (panel) {
+    const barras = panel.querySelectorAll('.tbf-barra');
+    const frase = panel.querySelector('.tbf-panel__frase');
+    const fraseInicial = frase.textContent;
+    barras.forEach(function (barra) {
+      barra.addEventListener('click', function () {
+        const yaElegida = barra.getAttribute('aria-pressed') === 'true';
+        barras.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        if (yaElegida) {
+          panel.classList.remove('tbf-panel--elegido');
+          frase.textContent = fraseInicial;
+        } else {
+          barra.setAttribute('aria-pressed', 'true');
+          panel.classList.add('tbf-panel--elegido');
+          frase.textContent = barra.dataset.frase;   // la frase ya menciona el área
+        }
+      });
+    });
+  }
+
+  // --- The Best Force: escena "Sin Cooledge / Con Cooledge" ---
+  // Sin JavaScript se ve "Con Cooledge" (puerta abierta, compresor en reposo) y el botón queda oculto.
+  // Con JavaScript: si el navegador avisa cuándo algo entra en pantalla y la persona no pidió
+  // reducir movimiento, la escena empieza SIN Cooledge con la puerta cerrada y, al entrar en
+  // pantalla, corre UNA vez: se abre la puerta (el compresor se enciende) y después se pone
+  // Cooledge (el compresor se queda en reposo). Después, el botón cambia entre los dos.
+  const cooledge = document.querySelector('.tbf-cooledge');
+  if (cooledge) {
+    const botonCon = cooledge.querySelector('.tbf-cooledge__boton');
+    const sinMovimientoTbf = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let esperas = [];
+    let tocadoTbf = false;   // true en cuanto la persona usa el botón: se cancela la demostración
+
+    function mostrarCon(con) {
+      cooledge.classList.toggle('tbf-cooledge--con', con);
+      botonCon.setAttribute('aria-pressed', con ? 'true' : 'false');   // "true" = se ve "Con Cooledge"
+    }
+
+    botonCon.hidden = false;
+    // Un <button> ya funciona con clic, toque, Enter y Espacio
+    botonCon.addEventListener('click', function () {
+      tocadoTbf = true;
+      esperas.forEach(clearTimeout);
+      cooledge.classList.add('tbf-cooledge--abierta');   // el botón siempre compara con la puerta abierta
+      mostrarCon(!cooledge.classList.contains('tbf-cooledge--con'));
+    });
+
+    if ('IntersectionObserver' in window && !sinMovimientoTbf.matches) {
+      // Punto de partida de la demostración (la sección todavía no se ve)
+      cooledge.classList.remove('tbf-cooledge--abierta');
+      mostrarCon(false);
+      const observadorCooledge = new IntersectionObserver(function (entradas, obs) {
+        if (!entradas[0].isIntersecting) return;
+        obs.disconnect();
+        if (tocadoTbf) return;
+        esperas.push(setTimeout(function () {          // 1) se abre la puerta: entra aire caliente
+          cooledge.classList.add('tbf-cooledge--abierta');
+        }, 700));
+        esperas.push(setTimeout(function () {          // 2) con Cooledge: el compresor descansa
+          mostrarCon(true);
+        }, 6200));
+      }, { threshold: 0.4 });
+      observadorCooledge.observe(cooledge);
+    }
+  }
 }
 
 

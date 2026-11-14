@@ -109,6 +109,23 @@
   --sw-fondo: #F3F5F8;          /* fondo de secciones "suaves" */
   --sw-estado: #8FD05A;         /* verde lima del logo de SolarWatch. SOLO luces de estado decorativas (aria-hidden); NUNCA texto ni botones */
 
+  /* --- Página The Best Force (paleta índigo claro; ver ".tbf-pagina" en la sección 4.4-G) ---
+       Tomada del logo: índigo #32458C y verde #93C549.
+       --tbf-noche sobre blanco ................ 17.6:1 ✓   sobre --tbf-pastel ... 13.2:1 ✓
+       --tbf-texto sobre blanco ................ 8.9:1 ✓    sobre --tbf-pastel ... 6.6:1 ✓ (texto chico y hover)
+       --tbf-medio sobre blanco ................ 6.5:1 ✓ íconos, líneas y bordes finos */
+  --tbf-pastel: #D9DEF5;        /* lavanda pastel: botones, insignias, marcador, banda de cierre */
+  --tbf-hover: #C2CAEE;         /* fondo de botones al pasar el mouse (texto casi negro encima) */
+  --tbf-medio: #4A58A8;         /* índigo medio: íconos y bordes finos */
+  --tbf-texto: #32458C;         /* índigo del logo: TEXTO chico y hover */
+  --tbf-noche: #171533;         /* casi negro índigo morado: texto principal y fondo del pie */
+  --tbf-oscuro: #262B5E;        /* texto y borde de los botones con borde */
+  --tbf-claro: #EEF0FA;         /* fondo lavanda muy pálido */
+  --tbf-suave: #E4E7F7;         /* lavanda pálido para el contacto y las etiquetas */
+  --tbf-fondo: #F4F5FB;         /* fondo de secciones "suaves" */
+  --tbf-hoja: #93C549;          /* verde del logo. SOLO acentos decorativos (hoja, luz de "reposo", "activo"); NUNCA texto ni botones */
+  --tbf-calor: #E8833A;         /* naranja del aire caliente en el dibujo de Cooledge (decorativo, aria-hidden); NUNCA texto */
+
   /* --- Tonos "más claros" para el efecto al pasar el mouse (ver sección 5) ---
      Contraste medido:
        --hover-sobre-claro (#2f7a55) sobre blanco 5.20:1 ✓ · sobre --fondo-suave 4.81:1 ✓
@@ -1490,6 +1507,190 @@ a:hover { color: var(--verde-boton-hover); }
 .sw-respaldo { padding: 24px; background: var(--azul-claro); border-radius: var(--radio); }
 .sw-respaldo img { box-shadow: 0 0 0 1px var(--borde); }
 .sw-respaldo p { color: var(--verde-noche); }
+
+/* --- THE BEST FORCE: PALETA ÍNDIGO CLARO (sección 4.4-G) ---
+   Igual que SolarHeat, Ownlight y SolarWatch: usa las clases de SolarStrom (ss-…) y aquí
+   solo CAMBIAMOS EL VALOR de las variables de color para esta página. */
+.tbf-pagina {
+  --menta-pastel: var(--tbf-pastel);
+  --menta-hover: var(--tbf-hover);
+  --menta-oscuro: var(--tbf-medio);
+  --menta-texto: var(--tbf-texto);
+  --menta-suave: var(--tbf-suave);
+  --azul-claro: var(--tbf-claro);
+  --azul: var(--tbf-medio);              /* borde superior de tarjetas y contorno de foco */
+  --verde-noche: var(--tbf-noche);       /* texto principal y fondo del pie */
+  --verde-oscuro: var(--tbf-oscuro);
+  --fondo-suave: var(--tbf-fondo);
+  --luz: var(--tbf-hoja);                /* el brillo de las tarjetas "Dónde se usa" (de Ownlight) aquí es el verde del logo */
+  background: #F9F9FD;
+}
+.tbf-pagina .ss-portada::before { background: rgba(249, 249, 253, .86); }   /* velo de la portada */
+@media (min-width: 900px) {
+  .tbf-pagina .ss-portada::before { background: linear-gradient(90deg, rgba(249,249,253,.92) 0%, rgba(249,249,253,.88) 55%, rgba(249,249,253,.35) 100%); }
+}
+.tbf-pagina .foto__leyenda { background: rgba(23, 21, 51, .85); }     /* leyenda "FOTO: …" */
+.tbf-pagina .pie { color: #DADDF2; }                                  /* texto del pie (sobre casi negro: 13.1:1) */
+/* La hoja (ícono de "menos impacto ambiental" y de "Con Cooledge") va en el verde del logo: es solo dibujo */
+.tbf-pagina .icono:has(use[href="#i-hoja"]) { color: #5E8F1F; }
+/* "Dónde se usa" tiene 6 tarjetas: en escritorio van en 3 columnas (2 filas parejas) */
+@media (min-width: 1024px) { .tbf-usos { grid-template-columns: repeat(3, 1fr); } }
+
+/* --- THE BEST FORCE: PANEL DE CONSUMO (ejemplo ilustrativo, sin cifras) ---
+   Por DEFECTO las barras se ven llenas (así se ve sin JavaScript, sin IntersectionObserver
+   o con "reducir movimiento"). Si hay "io" y se permite el movimiento, empiezan vacías y
+   crecen UNA vez al recibir "en-pantalla". Cada barra es un botón: al tocarla (main.js pone
+   aria-pressed="true") se resalta y las demás se atenúan. En escritorio las barras son
+   verticales; en celular, horizontales (así caben los nombres). */
+.tbf-panel {
+  max-width: 860px; margin-inline: auto; padding: 20px;
+  background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio);
+  box-shadow: 0 14px 36px rgba(23, 21, 51, .08);
+}
+@media (min-width: 640px) { .tbf-panel { padding: 28px; } }
+.tbf-panel__cabeza { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+.tbf-panel__titulo { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 800; color: var(--verde-noche); }
+.tbf-panel__luz {   /* luz verde de "activo" (decorativa) */
+  display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--tbf-hoja); box-shadow: 0 0 0 3px rgba(147, 197, 73, .3);
+}
+.tbf-ejemplo {   /* etiqueta "Ejemplo ilustrativo" */
+  padding: 4px 12px; font-size: .85rem; font-weight: 700; color: var(--verde-noche);
+  background: var(--menta-suave); border: 1px dashed var(--menta-oscuro); border-radius: 999px;
+}
+.tbf-panel__grafica { position: relative; padding: 12px; background: var(--azul-claro); border-radius: 12px; }
+.tbf-panel__tendencia { display: none; }   /* en celular no se dibuja la tendencia */
+.tbf-panel__rejilla { fill: none; stroke: var(--tbf-pastel); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.tbf-panel__linea {
+  fill: none; stroke: var(--tbf-texto); stroke-width: 3; stroke-linecap: round;
+  vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0;
+}
+/* Celular: barras horizontales, una debajo de otra */
+.tbf-panel__barras { position: relative; display: grid; gap: 8px; }
+.tbf-barra {
+  display: flex; flex-direction: column; gap: 6px; width: 100%; min-height: 44px; padding: 8px 10px;
+  font: inherit; text-align: left; color: var(--verde-noche);
+  background: transparent; border: 0; border-radius: 10px; cursor: pointer;
+}
+.tbf-barra__nombre { font-weight: 700; font-size: .95rem; }
+.tbf-barra__pista { display: block; height: 18px; }
+.tbf-barra__relleno {
+  display: block; width: var(--alto); height: 100%;
+  background: var(--tbf-pastel); border: 1.5px solid var(--tbf-medio); border-radius: 4px 10px 10px 4px;
+  transform-origin: left center;
+}
+.tbf-barra:focus-visible { outline: 3px solid var(--tbf-medio); outline-offset: 2px; }
+@media (hover: hover) { .tbf-barra:hover { background: var(--blanco); } }
+/* Barra elegida: fondo blanco, relleno índigo; las demás se atenúan (solo el relleno, no el texto) */
+.tbf-barra[aria-pressed="true"] { background: var(--blanco); box-shadow: inset 0 0 0 2px var(--tbf-medio); }
+.tbf-barra[aria-pressed="true"] .tbf-barra__relleno { background: var(--tbf-texto); border-color: var(--tbf-texto); }
+.tbf-panel--elegido .tbf-barra[aria-pressed="false"] .tbf-barra__relleno { opacity: .45; }
+/* Tableta y escritorio: barras verticales con la línea de tendencia detrás */
+@media (min-width: 640px) {
+  .tbf-panel__grafica { height: 300px; padding: 16px 16px 8px; }
+  .tbf-panel__tendencia { display: block; position: absolute; inset: 16px 16px 56px; width: calc(100% - 32px); height: calc(100% - 72px); }
+  .tbf-panel__barras { grid-template-columns: repeat(4, 1fr); gap: 16px; height: 100%; }
+  .tbf-barra { align-items: center; justify-content: flex-end; height: 100%; padding: 8px 6px; text-align: center; }
+  .tbf-barra__pista { display: flex; align-items: flex-end; justify-content: center; flex: 1; width: 100%; height: auto; }
+  .tbf-barra__relleno { width: min(64px, 70%); height: var(--alto); border-radius: 10px 10px 4px 4px; transform-origin: center bottom; }
+}
+.tbf-panel__frase {
+  min-height: 3.2em; margin: 16px 0 0; padding: 12px 16px;
+  color: var(--verde-noche); background: var(--azul-claro);
+  border-left: 4px solid var(--tbf-medio); border-radius: 8px;
+}
+.tbf-panel__lista { list-style: none; max-width: 860px; margin: 24px auto 0; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 640px) { .tbf-panel__lista { grid-template-columns: repeat(2, 1fr); } }
+.tbf-panel__lista li { padding: 14px 16px; background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); }
+.tbf-panel__lista strong { color: var(--verde-noche); }
+@media (prefers-reduced-motion: no-preference) {
+  .tbf-barra__relleno { transition: background-color .25s ease, opacity .25s ease; }
+  .io .tbf-panel:not(.en-pantalla) .tbf-barra__relleno { scale: 0 1; }
+  .tbf-panel.en-pantalla .tbf-barra__relleno { animation: tbf-crecer-x .9s ease-out both; }
+  .tbf-panel.en-pantalla .tbf-barra:nth-child(2) .tbf-barra__relleno { animation-delay: .15s; }
+  .tbf-panel.en-pantalla .tbf-barra:nth-child(3) .tbf-barra__relleno { animation-delay: .3s; }
+  .tbf-panel.en-pantalla .tbf-barra:nth-child(4) .tbf-barra__relleno { animation-delay: .45s; }
+  .io .tbf-panel:not(.en-pantalla) .tbf-panel__linea { stroke-dashoffset: 1; }
+  .tbf-panel.en-pantalla .tbf-panel__linea { animation: tbf-trazo 1.4s ease-out .5s both; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
+  .io .tbf-panel:not(.en-pantalla) .tbf-barra__relleno { scale: 1 0; }
+  .tbf-panel.en-pantalla .tbf-barra__relleno { animation-name: tbf-crecer-y; }
+}
+@keyframes tbf-crecer-x { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes tbf-crecer-y { from { scale: 1 0; } to { scale: 1 1; } }
+@keyframes tbf-trazo { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* --- THE BEST FORCE: SIN / CON COOLEDGE (corte de una cámara fría) ---
+   Clases del contenedor ".tbf-cooledge":
+     --abierta → la puerta está abierta y entra aire caliente.
+     --con     → Cooledge está puesto: el dispositivo cubre el sensor y el compresor queda en reposo.
+   Por DEFECTO (sin JavaScript, sin IntersectionObserver o con "reducir movimiento") el HTML
+   trae las dos clases: CON Cooledge y puerta abierta, quieto.
+   Sin "--con" y con la puerta abierta: el sensor se calienta, el termostato manda la señal
+   y el compresor se enciende (luz naranja y vibración).
+   El naranja del aire y el verde de reposo son SOLO del dibujo (aria-hidden), nunca texto. */
+.tbf-cooledge__boton { width: 340px; }   /* "Sin Cooledge" y "Con Cooledge" necesitan más espacio que "Día"/"Noche" */
+.tbf-cooledge__dibujo {
+  display: block; width: 100%; height: auto; margin: 0 auto 32px;
+  border-radius: var(--radio); overflow: hidden; box-shadow: 0 0 0 1px var(--menta-oscuro);
+}
+.tbf-cooledge__dibujo--horizontal { max-width: 960px; }
+.tbf-cooledge__dibujo--vertical { display: none; max-width: 360px; }
+@media (max-width: 639px) {   /* celular: el mismo corte, en vertical */
+  .tbf-cooledge__dibujo--horizontal { display: none; }
+  .tbf-cooledge__dibujo--vertical { display: block; }
+}
+.tbf-cooledge__exterior { fill: #FBF6F0; }                  /* afuera: tibio */
+.tbf-cooledge__interior { fill: #E3E9FA; }                  /* adentro: frío */
+.tbf-cooledge__piso { fill: none; stroke: var(--tbf-noche); stroke-width: 3; }
+.tbf-cooledge__muro { fill: none; stroke: var(--tbf-noche); stroke-width: 8; stroke-linejoin: round; }
+.tbf-cooledge__estante { fill: none; stroke: var(--tbf-medio); stroke-width: 3; stroke-linecap: round; }
+.tbf-cooledge__producto { fill: var(--tbf-pastel); stroke: var(--tbf-texto); stroke-width: 1.5; }
+.tbf-cooledge__producto--b { fill: #C6CDEF; }
+.tbf-cooledge__equipo, .tbf-cooledge__termostato { fill: #fff; stroke: var(--tbf-noche); stroke-width: 3; }
+.tbf-cooledge__ventilador { fill: none; stroke: var(--tbf-medio); stroke-width: 2.5; stroke-linecap: round; }
+.tbf-cooledge__perilla { fill: var(--tbf-pastel); stroke: var(--tbf-medio); stroke-width: 2; }
+.tbf-cooledge__cable { fill: none; stroke: var(--tbf-noche); stroke-width: 2; }
+.tbf-cooledge__sensor { fill: var(--tbf-medio); }
+.tbf-cooledge__tubo { fill: none; stroke: var(--tbf-medio); stroke-width: 4; stroke-linejoin: round; }
+.tbf-cooledge__senal { fill: none; stroke: var(--tbf-calor); stroke-width: 3; stroke-dasharray: 8 7; opacity: 0; }
+.tbf-cooledge__dispositivo rect { fill: var(--tbf-pastel); stroke: var(--tbf-texto); stroke-width: 2.5; }
+.tbf-cooledge__dispositivo-luz { fill: var(--tbf-hoja); }
+.tbf-cooledge__dispositivo { opacity: 0; }
+.tbf-cooledge__puerta-cerrada { fill: var(--tbf-pastel); stroke: var(--tbf-noche); stroke-width: 2; }
+.tbf-cooledge__puerta-abierta { fill: var(--tbf-pastel); stroke: var(--tbf-noche); stroke-width: 3; stroke-linejoin: round; opacity: 0; }
+.tbf-cooledge__manija { fill: none; stroke: var(--tbf-noche); stroke-width: 4; stroke-linecap: round; opacity: 0; }
+.tbf-cooledge__aire { fill: none; stroke: var(--tbf-calor); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.tbf-cooledge__vibra { fill: none; stroke: var(--tbf-calor); stroke-width: 3; stroke-linecap: round; opacity: 0; }
+.tbf-cooledge__indicador { fill: var(--tbf-hoja); }                         /* reposo: verde */
+.tbf-cooledge__indicador-brillo { fill: var(--tbf-hoja); opacity: .3; }
+.tbf-cooledge__rotulo { font: 700 17px/1 var(--fuente); fill: var(--tbf-noche); }
+.tbf-cooledge__dibujo--vertical .tbf-cooledge__rotulo { font-size: 15px; }
+.tbf-cooledge__motor { transform-box: fill-box; transform-origin: center; }
+/* Puerta abierta: se ve la hoja abierta y el aire caliente entrando */
+.tbf-cooledge--abierta .tbf-cooledge__puerta-cerrada { opacity: 0; }
+.tbf-cooledge--abierta :is(.tbf-cooledge__puerta-abierta, .tbf-cooledge__manija, .tbf-cooledge__aire) { opacity: 1; }
+/* Con Cooledge: el dispositivo aparece sobre el sensor */
+.tbf-cooledge--con .tbf-cooledge__dispositivo { opacity: 1; }
+/* Sin Cooledge y puerta abierta: el sensor se calienta y el compresor se enciende */
+.tbf-cooledge--abierta:not(.tbf-cooledge--con) .tbf-cooledge__sensor { fill: var(--tbf-calor); }
+.tbf-cooledge--abierta:not(.tbf-cooledge--con) :is(.tbf-cooledge__senal, .tbf-cooledge__vibra) { opacity: 1; }
+.tbf-cooledge--abierta:not(.tbf-cooledge--con) :is(.tbf-cooledge__indicador, .tbf-cooledge__indicador-brillo) { fill: var(--tbf-calor); }
+/* Movimiento (solo si la persona no pidió reducirlo): todo cambia suave y en orden.
+   Al pasar a "compresor encendido", cada parte espera un poco (transition-delay):
+   primero el aire, luego el sensor, la señal y al final el compresor (gira 3 vueltas). */
+@media (prefers-reduced-motion: no-preference) {
+  .tbf-cooledge__aire { translate: -40px 0; transition: opacity .6s ease, translate 1s ease-out; }
+  .tbf-cooledge--abierta .tbf-cooledge__aire { translate: 0 0; }
+  :is(.tbf-cooledge__puerta-cerrada, .tbf-cooledge__puerta-abierta, .tbf-cooledge__manija, .tbf-cooledge__dispositivo, .tbf-cooledge__senal, .tbf-cooledge__vibra) { transition: opacity .5s ease; }
+  :is(.tbf-cooledge__sensor, .tbf-cooledge__indicador, .tbf-cooledge__indicador-brillo) { transition: fill .5s ease; }
+  .tbf-cooledge--abierta:not(.tbf-cooledge--con) .tbf-cooledge__sensor { transition-delay: .8s; }
+  .tbf-cooledge--abierta:not(.tbf-cooledge--con) .tbf-cooledge__senal { transition-delay: 1.3s; }
+  .tbf-cooledge--abierta:not(.tbf-cooledge--con) :is(.tbf-cooledge__vibra, .tbf-cooledge__indicador, .tbf-cooledge__indicador-brillo) { transition-delay: 1.8s; }
+  .tbf-cooledge--abierta:not(.tbf-cooledge--con) .tbf-cooledge__motor { animation: tbf-girar 1s linear 1.8s 3; }
+}
+@keyframes tbf-girar { to { rotate: 1turn; } }
 
 /* --- Aparición al hacer scroll ---
    Solo si JavaScript funciona (clase "js" en <html>): sin JS, todo se ve.
