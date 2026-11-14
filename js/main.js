@@ -524,6 +524,48 @@ if (paginaSolar) {
       observadorCooledge.observe(cooledge);
     }
   }
+
+  // --- Geodrill: "De la roca al mineral" (5 etapas que abren su tarjeta) ---
+  // Cada etapa es un <button>: funciona con clic, toque, Enter y Espacio sin código extra.
+  // Solo una abierta a la vez; un segundo toque o la tecla Escape la cierra.
+  // "data-activa" en el contenedor le dice al CSS qué escalón resaltar (brillo verde).
+  // (Que las piedras bajen al entrar en pantalla lo hace el observador "data-flujo" de arriba.)
+  const procesoGd = document.querySelector('.gd-proceso');
+  if (procesoGd) {
+    const etapasGd = procesoGd.querySelectorAll('.gd-etapa');
+    const pistaGd = procesoGd.querySelector('.gd-proceso__pista');
+    pistaGd.hidden = false;                                          // sin JavaScript no hay botones ni pista
+    etapasGd.forEach(function (etapa) { etapa.hidden = false; });
+
+    function cerrarEtapas() {
+      etapasGd.forEach(function (e) {
+        e.setAttribute('aria-expanded', 'false');
+        document.getElementById(e.getAttribute('aria-controls')).hidden = true;
+      });
+      delete procesoGd.dataset.activa;
+      pistaGd.hidden = false;
+    }
+
+    etapasGd.forEach(function (etapa) {
+      etapa.addEventListener('click', function () {
+        const estabaAbierta = etapa.getAttribute('aria-expanded') === 'true';
+        cerrarEtapas();
+        if (estabaAbierta) return;   // segundo toque: solo cerrar
+        etapa.setAttribute('aria-expanded', 'true');
+        document.getElementById(etapa.getAttribute('aria-controls')).hidden = false;
+        procesoGd.dataset.activa = etapa.dataset.etapa;
+        pistaGd.hidden = true;
+      });
+    });
+
+    document.addEventListener('keydown', function (evento) {
+      if (evento.key !== 'Escape') return;
+      const abierta = procesoGd.querySelector('.gd-etapa[aria-expanded="true"]');
+      if (!abierta) return;
+      cerrarEtapas();
+      abierta.focus();   // el foco regresa a la etapa que abrió la tarjeta
+    });
+  }
 }
 
 

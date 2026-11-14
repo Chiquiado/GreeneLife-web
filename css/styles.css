@@ -126,6 +126,22 @@
   --tbf-hoja: #93C549;          /* verde del logo. SOLO acentos decorativos (hoja, luz de "reposo", "activo"); NUNCA texto ni botones */
   --tbf-calor: #E8833A;         /* naranja del aire caliente en el dibujo de Cooledge (decorativo, aria-hidden); NUNCA texto */
 
+  /* --- Página Geodrill (paleta arena y ocre con grafito; ver ".gd-pagina" en la sección 4.4-H) ---
+       Más amarilla que el terracota de SolarHeat (menos rojiza).
+       --gd-noche sobre blanco ................. 17.0:1 ✓   sobre --gd-pastel ... 13.3:1 ✓
+       --gd-texto sobre blanco ................. 7.9:1 ✓    sobre --gd-pastel ... 6.2:1 ✓ (texto chico y hover)
+       --gd-medio sobre blanco ................. 5.4:1 ✓ íconos, líneas y bordes finos */
+  --gd-pastel: #EFE3C2;         /* arena pastel: botones, insignias, marcador, banda de cierre */
+  --gd-hover: #E4D3A4;          /* fondo de botones al pasar el mouse (texto grafito encima: 11.5:1) */
+  --gd-medio: #8A6420;          /* ocre medio: íconos y bordes finos */
+  --gd-texto: #6B4C14;          /* ocre oscuro / marrón para TEXTO chico y hover */
+  --gd-noche: #1E1C19;          /* grafito casi negro: texto principal y fondo del pie */
+  --gd-oscuro: #3A3226;         /* texto y borde de los botones con borde */
+  --gd-claro: #F8F3E6;          /* fondo arena muy pálido */
+  --gd-suave: #F3EAD3;          /* arena pálido para el contacto y las etiquetas */
+  --gd-fondo: #FAF7EF;          /* fondo de secciones "suaves" */
+  --gd-hoja: #187830;           /* verde del logo de Geodrill. SOLO acentos decorativos (etapa activa); NUNCA texto ni botones */
+
   /* --- Tonos "más claros" para el efecto al pasar el mouse (ver sección 5) ---
      Contraste medido:
        --hover-sobre-claro (#2f7a55) sobre blanco 5.20:1 ✓ · sobre --fondo-suave 4.81:1 ✓
@@ -1691,6 +1707,315 @@ a:hover { color: var(--verde-boton-hover); }
   .tbf-cooledge--abierta:not(.tbf-cooledge--con) .tbf-cooledge__motor { animation: tbf-girar 1s linear 1.8s 3; }
 }
 @keyframes tbf-girar { to { rotate: 1turn; } }
+
+/* --- GEODRILL: PALETA ARENA Y OCRE (sección 4.4-H) ---
+   Igual que las otras empresas: usa las clases de SolarStrom (ss-…) y aquí solo
+   CAMBIAMOS EL VALOR de las variables de color para esta página. */
+.gd-pagina {
+  --menta-pastel: var(--gd-pastel);
+  --menta-hover: var(--gd-hover);
+  --menta-oscuro: var(--gd-medio);
+  --menta-texto: var(--gd-texto);
+  --menta-suave: var(--gd-suave);
+  --azul-claro: var(--gd-claro);
+  --azul: var(--gd-medio);               /* borde superior de tarjetas y contorno de foco */
+  --verde-noche: var(--gd-noche);        /* texto principal y fondo del pie */
+  --verde-oscuro: var(--gd-oscuro);
+  --fondo-suave: var(--gd-fondo);        /* fondo de la sección de marcas */
+  --luz: #E2B65C;                        /* brillo ocre (decorativo) detrás de los íconos de las tarjetas de productos */
+  background: #FCFAF5;
+}
+.gd-pagina .ss-portada::before { background: rgba(252, 250, 245, .86); }   /* velo de la portada */
+@media (min-width: 900px) {
+  .gd-pagina .ss-portada::before { background: linear-gradient(90deg, rgba(252,250,245,.92) 0%, rgba(252,250,245,.88) 55%, rgba(252,250,245,.35) 100%); }
+}
+.gd-pagina .foto__leyenda { background: rgba(30, 28, 25, .85); }      /* leyenda "FOTO: …" */
+.gd-pagina .pie { color: #E9E1CF; }                                   /* texto del pie (sobre grafito: 13.1:1) */
+
+/* --- GEODRILL: "SEGURA, CÓMODA Y EFECTIVA" (3 tarjetas grandes) --- */
+.gd-promesa { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+@media (min-width: 768px) { .gd-promesa { grid-template-columns: repeat(3, 1fr); } }
+.gd-promesa__tarjeta {
+  display: flex; flex-direction: column; gap: 10px; padding: 32px 28px;
+  background: var(--azul-claro); border-top: 4px solid var(--gd-medio); border-radius: var(--radio);
+}
+.gd-promesa__icono {
+  display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 4px;
+  color: var(--verde-noche); background: var(--menta-pastel); border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--gd-medio);   /* borde fino: el pastel casi no se ve sobre el arena claro */
+}
+.gd-promesa__icono .icono { width: 32px; height: 32px; }
+.gd-promesa__tarjeta h3 { margin: 0; font-size: 1.4rem; color: var(--verde-noche); }
+.gd-promesa__tarjeta p { margin: 0; color: var(--verde-noche); }
+
+/* --- GEODRILL: "DE LA ROCA AL MINERAL" (mina a cielo abierto en escalones) ---
+   Por DEFECTO todo se ve en su lugar final y quieto (sin JavaScript, sin IntersectionObserver
+   o con "reducir movimiento"). Las piedras solo se mueven dentro de
+   "prefers-reduced-motion: no-preference" (sus recorridos están al final de este bloque). */
+.gd-proceso__lienzo { position: relative; max-width: 960px; margin: 0 auto; }
+.gd-proceso__dibujo {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--radio); box-shadow: 0 0 0 1px var(--gd-medio);
+}
+.gd-proceso__dibujo--vertical { display: none; }
+@media (max-width: 639px) {   /* celular: terrazas en zigzag */
+  .gd-proceso__lienzo { max-width: 400px; }
+  .gd-proceso__dibujo--horizontal { display: none; }
+  .gd-proceso__dibujo--vertical { display: block; }
+}
+.gd-proceso__cielo { fill: #FBF6EA; }
+.gd-proceso__fondo { fill: #EEE2C6; }                  /* pared lejana del tajo */
+.gd-proceso__roca { fill: #DCC394; }
+.gd-proceso__veta { fill: none; stroke: rgba(107, 76, 20, .25); stroke-width: 3; stroke-dasharray: 14 12; stroke-linecap: round; }
+.gd-proceso__borde { fill: none; stroke: var(--gd-noche); stroke-width: 3; stroke-linejoin: round; }
+.gd-proceso__terraza { fill: #B8935A; stroke: var(--gd-noche); stroke-width: 2; }
+.gd-proceso__monton { fill: #A88B5E; stroke: var(--gd-noche); stroke-width: 2; stroke-linejoin: round; }
+.gd-piedra { fill: #8E7550; stroke: var(--gd-noche); stroke-width: 1.5; }
+/* Máquinas (dibujos simples) */
+.gd-m__cuerpo, .gd-m__tolva { fill: var(--gd-pastel); stroke: var(--gd-noche); stroke-width: 2.5; stroke-linejoin: round; }
+.gd-m__cabina { fill: #fff; stroke: var(--gd-noche); stroke-width: 2.5; }
+.gd-m__vidrio { fill: #D8E3E6; }
+.gd-m__oruga, .gd-m__llanta, .gd-m__punta { fill: var(--gd-noche); }
+.gd-m__rueda { fill: none; stroke: var(--gd-pastel); stroke-width: 7; stroke-linecap: round; }
+.gd-m__rin { fill: var(--gd-pastel); }
+.gd-m__mastil, .gd-m__cucharon, .gd-m__motor { fill: var(--gd-medio); stroke: var(--gd-noche); stroke-width: 2.5; stroke-linejoin: round; }
+.gd-m__linea { fill: none; stroke: var(--gd-noche); stroke-width: 2; }
+.gd-m__barra, .gd-m__pata, .gd-m__canal { fill: none; stroke: var(--gd-noche); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.gd-m__brazo { fill: none; stroke: var(--gd-noche); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.gd-m__roca, .gd-m__monton { fill: #8E7550; stroke: var(--gd-noche); stroke-width: 2; stroke-linejoin: round; }
+.gd-m__banda { fill: none; stroke: var(--gd-noche); stroke-width: 7; stroke-linecap: round; }
+.gd-m__rodillos { fill: none; stroke: var(--gd-pastel); stroke-width: 4; stroke-linecap: round; }
+/* Brillo verde de la etapa activa (verde del logo, decorativo) */
+.gd-proceso__halo { fill: rgba(24, 120, 48, .14); stroke: var(--gd-hoja); stroke-width: 3; stroke-dasharray: 10 8; opacity: 0; }
+.gd-proceso[data-activa="1"] .gd-proceso__etapa--1 .gd-proceso__halo,
+.gd-proceso[data-activa="2"] .gd-proceso__etapa--2 .gd-proceso__halo,
+.gd-proceso[data-activa="3"] .gd-proceso__etapa--3 .gd-proceso__halo,
+.gd-proceso[data-activa="4"] .gd-proceso__etapa--4 .gd-proceso__halo,
+.gd-proceso[data-activa="5"] .gd-proceso__etapa--5 .gd-proceso__halo { opacity: 1; }
+/* Nombres escritos en el dibujo: solo sin JavaScript (con JavaScript están los botones) */
+.gd-proceso__rotulo {
+  font: 800 18px/1 var(--fuente); fill: var(--gd-noche);
+  paint-order: stroke; stroke: #FBF6EA; stroke-width: 5px; stroke-linejoin: round;
+}
+.gd-proceso__dibujo--vertical .gd-proceso__rotulo { font-size: 16px; }
+.js .gd-proceso__rotulo { display: none; }
+
+/* Las 5 etapas: botones tipo pastilla de 44 px de alto, colocados sobre su escalón */
+.gd-etapa {
+  position: absolute; left: var(--x); top: var(--y); translate: var(--ax, -50%) -50%;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 5px 16px 5px 6px;
+  font: inherit; font-weight: 800; white-space: nowrap; color: var(--verde-noche);
+  background: var(--menta-pastel); border: 2px solid var(--verde-noche); border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(30, 28, 25, .25); cursor: pointer;
+}
+.gd-etapa[hidden] { display: none; }
+@media (max-width: 639px) { .gd-etapa { left: var(--xm); top: var(--ym); translate: -50% -50%; font-size: .95rem; } }
+.gd-etapa:focus-visible { outline: 3px solid var(--gd-medio); outline-offset: 3px; }
+.gd-etapa__numero {   /* número en círculo (botones, tarjetas y lista) */
+  display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%;
+  font-size: .95rem; font-weight: 800; color: var(--verde-noche); background: var(--blanco);
+  box-shadow: inset 0 0 0 1.5px var(--gd-medio);
+}
+/* Etapa activa: relleno grafito, texto blanco (17:1) y una luz verde de "activa" (decorativa) */
+.gd-etapa[aria-expanded="true"] { color: var(--blanco); background: var(--verde-noche); box-shadow: 0 0 0 4px var(--menta-pastel), 0 3px 10px rgba(30, 28, 25, .3); }
+.gd-etapa[aria-expanded="true"]::after {
+  content: ""; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--gd-hoja); box-shadow: 0 0 0 3px rgba(255, 255, 255, .5);
+}
+@media (hover: hover) { .gd-etapa:hover { background: var(--menta-hover); } .gd-etapa[aria-expanded="true"]:hover { background: var(--verde-noche); } }
+
+.gd-proceso__tarjetas { max-width: 640px; margin: 20px auto 0; }
+.gd-proceso__pista { margin: 0; text-align: center; color: var(--verde-noche); }
+.gd-proceso__tarjeta {
+  padding: 20px 24px; background: var(--blanco);
+  border: 1px solid var(--borde); border-left: 4px solid var(--gd-medio); border-radius: var(--radio);
+}
+.gd-proceso__tarjeta h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; color: var(--verde-noche); }
+.gd-proceso__tarjeta .ol-chips { margin: 0 0 10px; padding: 0; }
+.gd-proceso__tarjeta p { margin: 0; }
+
+/* Franja "En todo el proceso" */
+.gd-transversal { max-width: 960px; margin: 28px auto 0; padding: 20px 24px; background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); }
+.gd-transversal h3 { margin: 0 0 12px; font-size: 1.1rem; color: var(--verde-noche); }
+.gd-transversal__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+@media (min-width: 640px) { .gd-transversal__lista { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .gd-transversal__lista { grid-template-columns: repeat(4, 1fr); } }
+.gd-transversal__lista li {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; font-weight: 700; color: var(--verde-noche);
+  background: var(--menta-suave); border: 1px solid var(--gd-medio); border-radius: 12px;
+}
+.gd-transversal__lista .icono { flex: none; width: 24px; height: 24px; color: var(--gd-medio); }
+
+/* Lista de texto con las mismas relaciones */
+.gd-proceso__lista { list-style: none; max-width: 960px; margin: 32px auto 0; padding: 0; display: grid; gap: 16px; }
+@media (min-width: 640px) { .gd-proceso__lista { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .gd-proceso__lista { grid-template-columns: repeat(3, 1fr); } }
+.gd-proceso__lista li { display: flex; gap: 12px; padding: 16px; background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); }
+.gd-proceso__lista strong { color: var(--verde-noche); }
+.gd-proceso__lista span:not(.gd-etapa__numero) { display: block; margin-top: 4px; }
+
+/* --- GEODRILL: PRODUCTOS (8 tarjetas del mismo alto; el botón va al fondo) --- */
+.gd-categoria__boton { margin-top: auto; justify-content: center; font-size: .95rem; }
+.gd-categoria p { margin-bottom: 8px; }
+/* Banda de las brocas: foto + texto */
+.gd-brocas {
+  display: grid; gap: 24px; align-items: center; margin-top: 40px; padding: 24px;
+  background: var(--azul-claro); border-radius: var(--radio);
+}
+@media (min-width: 768px) { .gd-brocas { grid-template-columns: 1fr 1fr; gap: 40px; padding: 32px; } }
+.gd-brocas__foto { aspect-ratio: 4 / 3; border-radius: var(--radio); }
+.gd-brocas__texto h3 { margin: 10px 0 8px; font-size: 1.5rem; color: var(--verde-noche); }
+.gd-brocas__texto p { color: var(--verde-noche); }
+
+/* Recorrido de las piedras (generado): de escalón en escalón, UNA vez, unos 5 s.
+   Antes de entrar en pantalla esperan arriba, en el primer escalón (nunca hay escena vacía). */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes gd-piedra-h1 {
+    0.0% { translate: -766px -304px; }
+    17.5% { translate: -602px -304px; }
+    21.8% { translate: -602px -224px; }
+    42.4% { translate: -410px -224px; }
+    46.6% { translate: -410px -144px; }
+    67.2% { translate: -218px -144px; }
+    71.5% { translate: -218px -64px; }
+    92.0% { translate: -26px -64px; }
+    96.3% { translate: -26px 16px; }
+    98.0% { translate: -10px 16px; }
+    100.0% { translate: 0px 0px; }
+  }
+  .gd-proceso.en-pantalla .gd-piedra--h1 { animation: gd-piedra-h1 4.4s ease-in-out 0s both; }
+  .io .gd-proceso:not(.en-pantalla) .gd-piedra--h1 { translate: -766px -304px; }
+  @keyframes gd-piedra-h2 {
+    0.0% { translate: -766px -299px; }
+    16.1% { translate: -616px -299px; }
+    20.3% { translate: -616px -219px; }
+    40.9% { translate: -424px -219px; }
+    45.2% { translate: -424px -139px; }
+    65.7% { translate: -232px -139px; }
+    70.0% { translate: -232px -59px; }
+    90.6% { translate: -40px -59px; }
+    94.9% { translate: -40px 21px; }
+    96.6% { translate: -24px 21px; }
+    100.0% { translate: 0px 0px; }
+  }
+  .gd-proceso.en-pantalla .gd-piedra--h2 { animation: gd-piedra-h2 4.4s ease-in-out 0.35s both; }
+  .io .gd-proceso:not(.en-pantalla) .gd-piedra--h2 { translate: -766px -299px; }
+  @keyframes gd-piedra-h3 {
+    0.0% { translate: -766px -293px; }
+    14.6% { translate: -630px -293px; }
+    18.8% { translate: -630px -213px; }
+    39.4% { translate: -438px -213px; }
+    43.7% { translate: -438px -133px; }
+    64.2% { translate: -246px -133px; }
+    68.5% { translate: -246px -53px; }
+    89.0% { translate: -54px -53px; }
+    93.3% { translate: -54px 27px; }
+    95.0% { translate: -38px 27px; }
+    100.0% { translate: 0px 0px; }
+  }
+  .gd-proceso.en-pantalla .gd-piedra--h3 { animation: gd-piedra-h3 4.4s ease-in-out 0.7s both; }
+  .io .gd-proceso:not(.en-pantalla) .gd-piedra--h3 { translate: -766px -293px; }
+  @keyframes gd-piedra-h4 {
+    0.0% { translate: -766px -288px; }
+    13.0% { translate: -644px -288px; }
+    17.3% { translate: -644px -208px; }
+    37.9% { translate: -452px -208px; }
+    42.1% { translate: -452px -128px; }
+    62.7% { translate: -260px -128px; }
+    66.9% { translate: -260px -48px; }
+    87.5% { translate: -68px -48px; }
+    91.8% { translate: -68px 32px; }
+    93.5% { translate: -52px 32px; }
+    100.0% { translate: 0px 0px; }
+  }
+  .gd-proceso.en-pantalla .gd-piedra--h4 { animation: gd-piedra-h4 4.4s ease-in-out 1.05s both; }
+  .io .gd-proceso:not(.en-pantalla) .gd-piedra--h4 { translate: -766px -288px; }
+  @keyframes gd-piedra-h5 {
+    0.0% { translate: -766px -282px; }
+    11.5% { translate: -658px -282px; }
+    15.8% { translate: -658px -202px; }
+    36.3% { translate: -466px -202px; }
+    40.6% { translate: -466px -122px; }
+    61.1% { translate: -274px -122px; }
+    65.4% { translate: -274px -42px; }
+    85.9% { translate: -82px -42px; }
+    90.2% { translate: -82px 38px; }
+    91.9% { translate: -66px 38px; }
+    100.0% { translate: 0px 0px; }
+  }
+  .gd-proceso.en-pantalla .gd-piedra--h5 { animation: gd-piedra-h5 4.4s ease-in-out 1.4s both; }
+  .io .gd-proceso:not(.en-pantalla) .gd-piedra--h5 { translate: -766px -282px; }
+  @keyframes gd-piedra-v1 {
+    0.0% { translate: -46px -460px; }
+    21.9% { translate: 240px -460px; }
+    26.5% { translate: 240px -340px; }
+    45.8% { translate: -12px -340px; }
+    50.4% { translate: -12px -220px; }
+    69.7% { translate: 240px -220px; }
+    74.3% { translate: 240px -100px; }
+    93.6% { translate: -12px -100px; }
+    98.2% { translate: -12px 20px; }
+    100.0% { translate: 0px 0px; }
+  }
+  .gd-proceso.en-pantalla .gd-piedra--v1 { animation: gd-piedra-v1 4.4s ease-in-out 0s both; }
+  .io .gd-proceso:not(.en-pantalla) .gd-piedra--v1 { translate: -46px -460px; }
+  @keyframes gd-piedra-v2 {
+    0.0% { translate: -48px -455px; }
+    21.0% { translate: 226px -455px; }
+    25.6% { translate: 226px -335px; }
+    44.9% { translate: -26px -335px; }
+    49.5% { translate: -26px -215px; }
+    68.8% { translate: 226px -215px; }
+    73.3% { translate: 226px -95px; }
+    92.6% { translate: -26px -95px; }
+    97.2% { translate: -26px 25px; }
+    100.0% { translate: 0px 0px; }
+  }
+  .gd-proceso.en-pantalla .gd-piedra--v2 { animation: gd-piedra-v2 4.4s ease-in-out 0.35s both; }
+  .io .gd-proceso:not(.en-pantalla) .gd-piedra--v2 { translate: -48px -455px; }
+  @keyframes gd-piedra-v3 {
+    0.0% { translate: -50px -449px; }
+    20.0% { translate: 212px -449px; }
+    24.6% { translate: 212px -329px; }
+    43.9% { translate: -40px -329px; }
+    48.4% { translate: -40px -209px; }
+    67.7% { translate: 212px -209px; }
+    72.3% { translate: 212px -89px; }
+    91.5% { translate: -40px -89px; }
+    96.1% { translate: -40px 31px; }
+    100.0% { translate: 0px 0px; }
+  }
+  .gd-proceso.en-pantalla .gd-piedra--v3 { animation: gd-piedra-v3 4.4s ease-in-out 0.7s both; }
+  .io .gd-proceso:not(.en-pantalla) .gd-piedra--v3 { translate: -50px -449px; }
+  @keyframes gd-piedra-v4 {
+    0.0% { translate: -52px -444px; }
+    19.1% { translate: 198px -444px; }
+    23.6% { translate: 198px -324px; }
+    42.9% { translate: -54px -324px; }
+    47.4% { translate: -54px -204px; }
+    66.7% { translate: 198px -204px; }
+    71.2% { translate: 198px -84px; }
+    90.5% { translate: -54px -84px; }
+    95.0% { translate: -54px 36px; }
+    100.0% { translate: 0px 0px; }
+  }
+  .gd-proceso.en-pantalla .gd-piedra--v4 { animation: gd-piedra-v4 4.4s ease-in-out 1.05s both; }
+  .io .gd-proceso:not(.en-pantalla) .gd-piedra--v4 { translate: -52px -444px; }
+  @keyframes gd-piedra-v5 {
+    0.0% { translate: -54px -438px; }
+    18.1% { translate: 184px -438px; }
+    22.7% { translate: 184px -318px; }
+    41.9% { translate: -68px -318px; }
+    46.4% { translate: -68px -198px; }
+    65.6% { translate: 184px -198px; }
+    70.2% { translate: 184px -78px; }
+    89.4% { translate: -68px -78px; }
+    93.9% { translate: -68px 42px; }
+    100.0% { translate: 0px 0px; }
+  }
+  .gd-proceso.en-pantalla .gd-piedra--v5 { animation: gd-piedra-v5 4.4s ease-in-out 1.4s both; }
+  .io .gd-proceso:not(.en-pantalla) .gd-piedra--v5 { translate: -54px -438px; }
+}
 
 /* --- Aparición al hacer scroll ---
    Solo si JavaScript funciona (clase "js" en <html>): sin JS, todo se ve.
