@@ -350,14 +350,14 @@ if (paginaSolar) {
 
   // --- Animaciones que se activan al entrar en pantalla (una sola vez) ---
   if ('IntersectionObserver' in window) {
-    // Cómo funciona: los puntos de energía recorren la línea
-    const flujo = document.querySelector('[data-flujo]');
-    if (flujo) {
-      const observadorFlujo = new IntersectionObserver(function (entradas, obs) {
-        if (entradas[0].isIntersecting) { flujo.classList.add('en-pantalla'); obs.disconnect(); }
-      }, { threshold: 0.4 });
-      observadorFlujo.observe(flujo);
-    }
+    // Esquemas animados (Cómo funciona, la torre, el teléfono…): cada elemento con
+    // "data-flujo" recibe la clase "en-pantalla" UNA vez, cuando se ve en pantalla.
+    const observadorFlujo = new IntersectionObserver(function (entradas, obs) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('en-pantalla'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('[data-flujo]').forEach(function (el) { observadorFlujo.observe(el); });
 
     // Aparición suave de cada bloque. Al terminar quitamos las clases para que
     // no estorben al efecto de mouse encima (que también usa "translate").
@@ -374,6 +374,42 @@ if (paginaSolar) {
   } else {
     // Navegador muy viejo: mostramos todo sin animación
     document.querySelectorAll('.ss-aparece').forEach(function (el) { el.classList.remove('ss-aparece'); });
+  }
+
+  // --- SolarWatch: "La torre por dentro" (6 puntos que abren su tarjeta) ---
+  // Cada punto es un <button>: funciona con clic, toque, Enter y Espacio sin código extra.
+  // Solo una tarjeta abierta a la vez. Un segundo toque o la tecla Escape la cierra.
+  const puntosTorre = document.querySelectorAll('.sw-punto');
+  if (puntosTorre.length) {
+    const pistaTorre = document.querySelector('.sw-torre__pista');
+    pistaTorre.hidden = false;   // sin JavaScript no hay botones, así que la pista tampoco
+
+    function cerrarPuntos() {
+      puntosTorre.forEach(function (p) {
+        p.setAttribute('aria-expanded', 'false');
+        document.getElementById(p.getAttribute('aria-controls')).hidden = true;
+      });
+      pistaTorre.hidden = false;
+    }
+
+    puntosTorre.forEach(function (punto) {
+      punto.addEventListener('click', function () {
+        const estabaAbierto = punto.getAttribute('aria-expanded') === 'true';
+        cerrarPuntos();
+        if (estabaAbierto) return;   // segundo toque: solo cerrar
+        punto.setAttribute('aria-expanded', 'true');
+        document.getElementById(punto.getAttribute('aria-controls')).hidden = false;
+        pistaTorre.hidden = true;
+      });
+    });
+
+    document.addEventListener('keydown', function (evento) {
+      if (evento.key !== 'Escape') return;
+      const abierto = document.querySelector('.sw-punto[aria-expanded="true"]');
+      if (!abierto) return;
+      cerrarPuntos();
+      abierto.focus();   // el foco regresa al punto que abrió la tarjeta
+    });
   }
 
   // --- Ownlight: escena "Un día con Ownlight" (botón Día / Noche) ---
