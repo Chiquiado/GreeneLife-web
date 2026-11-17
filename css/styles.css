@@ -142,6 +142,21 @@
   --gd-fondo: #FAF7EF;          /* fondo de secciones "suaves" */
   --gd-hoja: #187830;           /* verde del logo de Geodrill. SOLO acentos decorativos (etapa activa); NUNCA texto ni botones */
 
+  /* --- Página médica y veterinaria (paleta rosa pastel con vino; ver ".im-pagina" en la sección 4.4-I) ---
+       --im-noche sobre blanco ................. 18.2:1 ✓   sobre --im-pastel ... 13.3:1 ✓
+       --im-texto sobre blanco ................. 9.4:1 ✓    sobre --im-pastel ... 6.9:1 ✓ (texto chico y hover)
+       --im-medio sobre blanco ................. 7.2:1 ✓ íconos, líneas y bordes finos */
+  --im-pastel: #F6D3DD;         /* rosa pastel: botones, insignias, marcador, banda de cierre */
+  --im-hover: #EFBACA;          /* fondo de botones al pasar el mouse (texto casi negro encima: 10.9:1) */
+  --im-medio: #8E3A5E;          /* rosa ciruela medio: íconos y bordes finos */
+  --im-texto: #7A2848;          /* vino oscuro para TEXTO chico y hover */
+  --im-noche: #240E18;          /* casi negro vino: texto principal y fondo del pie */
+  --im-oscuro: #3D1A2A;         /* texto y borde de los botones con borde */
+  --im-claro: #FCF0F3;          /* fondo rosa muy pálido */
+  --im-suave: #F9E3EA;          /* rosa pálido para el contacto y las etiquetas */
+  --im-fondo: #FDF6F8;          /* fondo de secciones "suaves" */
+  --im-gota: #2582C5;           /* azul de la marca: SOLO la gota del dibujo (decorativo, aria-hidden); NUNCA texto */
+
   /* --- Tonos "más claros" para el efecto al pasar el mouse (ver sección 5) ---
      Contraste medido:
        --hover-sobre-claro (#2f7a55) sobre blanco 5.20:1 ✓ · sobre --fondo-suave 4.81:1 ✓
@@ -2016,6 +2031,129 @@ a:hover { color: var(--verde-boton-hover); }
   .gd-proceso.en-pantalla .gd-piedra--v5 { animation: gd-piedra-v5 4.4s ease-in-out 1.4s both; }
   .io .gd-proceso:not(.en-pantalla) .gd-piedra--v5 { translate: -54px -438px; }
 }
+
+/* --- MÉDICA Y VETERINARIA: PALETA ROSA Y VINO (sección 4.4-I) ---
+   Igual que las otras empresas: usa las clases de SolarStrom (ss-…) y aquí solo
+   CAMBIAMOS EL VALOR de las variables de color para esta página. */
+.im-pagina {
+  --menta-pastel: var(--im-pastel);
+  --menta-hover: var(--im-hover);
+  --menta-oscuro: var(--im-medio);
+  --menta-texto: var(--im-texto);
+  --menta-suave: var(--im-suave);
+  --azul-claro: var(--im-claro);
+  --azul: var(--im-medio);               /* borde superior de tarjetas y contorno de foco */
+  --verde-noche: var(--im-noche);        /* texto principal y fondo del pie */
+  --verde-oscuro: var(--im-oscuro);
+  --fondo-suave: var(--im-fondo);
+  --luz: #F2A7BD;                        /* brillo rosa (decorativo) detrás de los íconos de "Qué ofrecemos" */
+  background: #FEFAFB;
+}
+.im-pagina .ss-portada::before { background: rgba(254, 250, 251, .86); }   /* velo de la portada */
+@media (min-width: 900px) {
+  .im-pagina .ss-portada::before { background: linear-gradient(90deg, rgba(254,250,251,.92) 0%, rgba(254,250,251,.88) 55%, rgba(254,250,251,.35) 100%); }
+}
+.im-pagina .foto__leyenda { background: rgba(36, 14, 24, .85); }      /* leyenda "FOTO: …" */
+.im-pagina .pie { color: #F3DCE4; }                                   /* texto del pie (sobre casi negro vino: 14:1) */
+.im-pagina .ss-ventaja span { color: var(--verde-noche); }            /* texto debajo del título de cada tarjeta */
+
+/* "Qué ofrecemos": 2 tarjetas grandes (2 columnas desde tableta) con el botón al fondo */
+@media (min-width: 1024px) { .im-ofrecemos { grid-template-columns: repeat(2, 1fr); } }
+.im-ofrecemos .ol-uso { padding: 32px 28px 28px; }
+.im-ofrecemos h3 { font-size: 1.35rem; }
+.im-ofrecemos p { margin-bottom: 8px; }
+.im-tarjeta__boton { margin-top: auto; align-self: flex-start; }
+
+/* --- Bloque del inyector: foto + texto --- */
+.im-inyector {
+  display: grid; gap: 28px; align-items: center; padding: 24px;
+  background: var(--azul-claro); border-radius: var(--radio);
+}
+@media (min-width: 768px) { .im-inyector { grid-template-columns: 1fr 1fr; gap: 44px; padding: 36px; } }
+.im-inyector__foto { aspect-ratio: 4 / 3; border-radius: var(--radio); }
+.im-inyector__texto h2 { margin: 10px 0 12px; }
+.im-inyector__texto p { color: var(--verde-noche); }
+.im-inyector__texto .lista-check { margin-bottom: 24px; }
+
+/* --- Aviso médico: nota con ícono, siempre visible (texto casi negro sobre blanco: 18:1) --- */
+.im-aviso {
+  display: flex; align-items: flex-start; gap: 12px; margin: 24px 0 0; padding: 16px 18px;
+  font-size: 1rem; line-height: 1.5; color: var(--verde-noche);
+  background: var(--blanco); border: 1px solid var(--im-medio); border-left: 5px solid var(--im-medio); border-radius: 10px;
+}
+.im-aviso .icono { flex: none; width: 26px; height: 26px; margin-top: 1px; color: var(--im-medio); }
+#principio .im-aviso { max-width: 960px; margin-inline: auto; }
+
+/* --- MÉDICA Y VETERINARIA: "PRINCIPIO GENERAL" (pluma junto a un corte de la piel) ---
+   Por DEFECTO el dibujo está completo y quieto: gota abajo, chorro y mancha visibles
+   (así se ve sin JavaScript, sin IntersectionObserver o con "reducir movimiento").
+   Si hay "io" y se permite el movimiento, la gota espera en la boquilla y baja UNA vez
+   al recibir "en-pantalla". */
+.im-principio { max-width: 960px; margin: 0 auto; text-align: center; }
+.im-ilustracion {   /* etiqueta "Ilustración general, no es un producto específico" */
+  display: inline-block; margin: 0 0 14px; padding: 4px 12px; font-size: .9rem; font-weight: 700; color: var(--verde-noche);
+  background: var(--menta-suave); border: 1px dashed var(--im-medio); border-radius: 999px;
+}
+.im-principio__dibujo {
+  display: block; width: 100%; height: auto; margin: 0 auto;
+  border-radius: var(--radio); box-shadow: 0 0 0 1px var(--im-medio);
+}
+.im-principio__dibujo--vertical { display: none; max-width: 380px; }
+@media (max-width: 639px) {
+  .im-principio__dibujo--horizontal { display: none; }
+  .im-principio__dibujo--vertical { display: block; }
+}
+.im-principio__fondo { fill: #FFFBFC; }
+.im-principio__capa--externa { fill: #F4C9D5; }
+.im-principio__capa--media { fill: #EDB3C4; }
+.im-principio__capa--baja { fill: #FBE6EC; }
+.im-principio__onda { fill: none; stroke: var(--im-medio); stroke-width: 2; }
+.im-principio__linea { fill: none; stroke: var(--im-medio); stroke-width: 1.5; stroke-dasharray: 8 6; }
+.im-principio__celula { fill: #FFF6F8; stroke: #D99AAE; stroke-width: 2; }
+.im-principio__cuerpo { fill: #fff; stroke: var(--im-noche); stroke-width: 3; }
+.im-principio__boton { fill: var(--im-pastel); stroke: var(--im-noche); stroke-width: 3; }
+.im-principio__ventana { fill: var(--im-pastel); stroke: var(--im-medio); stroke-width: 2; }
+.im-principio__boquilla { fill: var(--im-medio); stroke: var(--im-noche); stroke-width: 2.5; stroke-linejoin: round; }
+.im-principio__chorro { fill: none; stroke: var(--im-gota); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: .7; }
+.im-principio__mancha { fill: var(--im-gota); opacity: .18; transform-box: fill-box; transform-origin: center; }
+.im-principio__gota { fill: var(--im-gota); stroke: #12507C; stroke-width: 1.5; }
+.im-principio__rotulo { font: 700 17px/1 var(--fuente); fill: var(--im-noche); }
+.im-principio__dibujo--vertical .im-principio__rotulo { font-size: 15px; }
+@media (prefers-reduced-motion: no-preference) {
+  .io .im-principio:not(.en-pantalla) .im-principio__gota { translate: 0 var(--subida); }
+  .io .im-principio:not(.en-pantalla) .im-principio__chorro { stroke-dashoffset: 1; }
+  .io .im-principio:not(.en-pantalla) .im-principio__mancha { scale: 0; }
+  .im-principio.en-pantalla .im-principio__gota { animation: im-gota 2.4s cubic-bezier(.5, 0, .3, 1) .3s both; }
+  .im-principio.en-pantalla .im-principio__chorro { animation: im-chorro 2.4s cubic-bezier(.5, 0, .3, 1) .3s both; }
+  .im-principio.en-pantalla .im-principio__mancha { animation: im-mancha .8s ease-out 2.6s both; }
+}
+@keyframes im-gota { from { translate: 0 var(--subida); } to { translate: 0 0; } }
+@keyframes im-chorro { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes im-mancha { from { scale: 0; } to { scale: 1; } }
+
+/* Las 3 frases del principio */
+.im-principio__frases { list-style: none; max-width: 960px; margin: 28px auto 0; padding: 0; display: grid; gap: 16px; }
+@media (min-width: 768px) { .im-principio__frases { grid-template-columns: repeat(3, 1fr); } }
+.im-principio__frases li { display: flex; gap: 12px; padding: 16px; background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); }
+.im-principio__frases p { margin: 0; color: var(--verde-noche); }
+.im-principio__numero {
+  display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%;
+  font-weight: 800; color: var(--verde-noche); background: var(--menta-pastel); box-shadow: inset 0 0 0 1.5px var(--im-medio);
+}
+
+/* --- "Más productos": bloque con ícono grande --- */
+.im-mas {
+  display: grid; gap: 20px; align-items: start; max-width: 860px; margin: 0 auto; padding: 28px;
+  background: var(--blanco); border: 1px solid var(--borde); border-top: 4px solid var(--im-medio); border-radius: var(--radio);
+}
+@media (min-width: 640px) { .im-mas { grid-template-columns: auto 1fr; gap: 28px; padding: 36px; } }
+.im-mas__icono {
+  display: grid; place-items: center; width: 72px; height: 72px; color: var(--verde-noche);
+  background: var(--menta-pastel); border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--im-medio);
+}
+.im-mas__icono .icono { width: 36px; height: 36px; }
+.im-mas h2 { margin: 10px 0 10px; }
+.im-mas p { color: var(--verde-noche); }
 
 /* --- Aparición al hacer scroll ---
    Solo si JavaScript funciona (clase "js" en <html>): sin JS, todo se ve.
