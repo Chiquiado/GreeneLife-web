@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Distribuidora médica y veterinaria | GreatLife</title>
-  <meta name="description" content="GreatLife también es distribuidora de productos e insumos para la industria médica y veterinaria.">
+  <meta name="description" content="GreatLife distribuye productos e insumos para la industria médica y veterinaria, y ofrece inyectores sin aguja para personas con diabetes.">
   <link rel="canonical" href="https://greenlife.mx/insumos-medicos.html">
 
   <link rel="icon" href="assets/favicon.ico" sizes="any">
@@ -18,9 +18,47 @@
   <meta property="og:site_name" content="GreatLife">
   <meta property="og:url" content="https://greenlife.mx/insumos-medicos.html">
   <meta property="og:title" content="Distribuidora médica y veterinaria | GreatLife">
-  <meta property="og:description" content="GreatLife también es distribuidora de productos e insumos para la industria médica y veterinaria.">
+  <meta property="og:description" content="GreatLife distribuye productos e insumos para la industria médica y veterinaria, y ofrece inyectores sin aguja para personas con diabetes.">
   <meta property="og:image" content="https://greenlife.mx/assets/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image:alt" content="Línea médica y veterinaria de GreatLife">
+
+  <!-- Datos estructurados (JSON-LD): la línea médica y veterinaria como parte de GreatLife.
+       Solo "Organization" y "Service" (NO se usan tipos médicos como MedicalDevice, que sugieren
+       afirmaciones médicas). -->
+  <!-- DIRECCIÓN: si cambia, actualizar en todo el sitio -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Línea médica y veterinaria de GreatLife",
+    "description": "Distribución de productos e insumos para la industria médica y veterinaria, e inyectores sin aguja para personas con diabetes.",
+    "url": "https://greenlife.mx/insumos-medicos.html",
+    "logo": "https://greenlife.mx/assets/logo.png",
+    "telephone": "+52 449 183 5772",
+    "parentOrganization": { "@type": "Organization", "name": "GreatLife", "url": "https://greenlife.mx/" },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Independencia #124 Int 1, Loc. Miravalle",
+      "addressLocality": "Jesús María",
+      "addressRegion": "Aguascalientes",
+      "addressCountry": "MX"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Línea médica y veterinaria",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Distribución de productos e insumos médicos y veterinarios" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Venta de inyectores sin aguja para personas con diabetes" } }
+      ]
+    }
+  }
+  </script>
+
+  <!-- Mejora progresiva: avisa al CSS que JavaScript sí funciona (clase "js" en <html>).
+       Las animaciones de aparición solo se activan con esa clase; sin JavaScript todo se ve normal.
+       "io": el navegador puede avisar cuándo algo entra en pantalla (IntersectionObserver). -->
+  <script>document.documentElement.classList.add('js'); if ('IntersectionObserver' in window) document.documentElement.classList.add('io');</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +66,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 </head>
-<body>
+<body class="ss-pagina im-pagina">  <!-- "ss-pagina": estilo claro de SolarStrom; "im-pagina": paleta rosa y vino de la línea médica y veterinaria (ver CSS 4.4-I) -->
   <a class="salto" href="#contenido">Saltar al contenido</a>
   <!-- =====================================================================
        ÍCONOS
@@ -62,6 +100,13 @@
       <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
       <symbol id="i-ganado" viewBox="0 0 24 24"><path d="M3 21V10l9-6 9 6v11H3zM9 21v-6h6v6M3 10h18M9 15l6 6M15 15l-6 6"/></symbol>
+      <symbol id="i-inyector" viewBox="0 0 24 24"><rect x="8" y="5" width="8" height="13" rx="3"/><path d="M10 2h4v3h-4zM10 18h4l-1 3h-2z"/><path d="M10 9h4"/></symbol>
+      <symbol id="i-botiquin" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/><path d="M12 10v7M8.5 13.5h7"/></symbol>
+      <symbol id="i-medico" viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/></symbol>
+      <symbol id="i-documento" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5M9 12h7M9 16h7"/></symbol>
+      <symbol id="i-registro" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9z"/><path d="M9 14l2 2 4-4"/></symbol>
+      <symbol id="i-caja" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
     </defs>
   </svg>
 
@@ -111,32 +156,302 @@
     </div>
   </header>
 
-  <main id="contenido">
+  <main id="contenido" class="ss">
+    <!-- Esta página reutiliza los estilos y el JavaScript de SolarStrom (clases "ss-…",
+         sección 4.4-F de css/styles.css y bloque "PÁGINA SOLARSTROM" de js/main.js).
+         Lo propio de la línea médica y veterinaria usa clases "im-…" (paleta rosa y vino,
+         esquema "Principio general" y aviso médico). Las tarjetas de "Qué ofrecemos"
+         reutilizan las de Ownlight ("ol-uso…").
+         LO ÚNICO QUE SE SABE: GreatLife distribuye productos e insumos para la industria médica
+         y veterinaria, y vende inyectores sin aguja para personas con diabetes.
+         REGLAS: sin productos, marcas, cifras ni promesas médicas inventadas; sin instrucciones
+         de uso ni dosis. Todo lo específico está marcado "CONFIRMAR con el dueño".
+         CONFIRMAR con el dueño (consultar con asesor legal ANTES de publicar la página):
+         registro sanitario de COFEPRIS de los inyectores y autorización de publicidad si aplica. -->
 
-    <!-- Portada de la página con el logo de la división -->
-    <section class="cabecera-pagina" aria-labelledby="insumos-titulo">
-      <div class="contenedor cabecera-pagina__con-logo">
-        <div class="cabecera-pagina__logo"><img src="assets/logo.png" alt="" width="691" height="600"></div>
-        <div>
-          <span class="etiqueta etiqueta--clara">Una empresa GreatLife</span>
-          <h1 id="insumos-titulo">Distribuidora médica y veterinaria</h1>
-          <p class="cabecera-pagina__texto">GreatLife también funciona como distribuidora de productos e insumos para la industria médica y veterinaria.</p>
-          <div class="portada__botones">
-            <a class="boton boton--claro" href="#contacto-empresa">
-              Contáctanos
-              <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
+    <!-- =================================================================
+         1. PORTADA (estilo claro, con foto de fondo)
+         ================================================================= -->
+    <section class="ss-portada" aria-labelledby="insumos-titulo">
+      <!-- FONDO DE LA PORTADA — REEMPLAZAR con foto real. Cambia este <div> por:
+           <img class="ss-portada__fondo" src="assets/fotos/insumos-portada.jpg" alt="" fetchpriority="high">
+           (alt vacío porque es decorativa; NO lleva loading="lazy" porque es lo primero que se ve).
+           Encima hay un velo rosa muy claro (CSS ".im-pagina .ss-portada::before") para que el texto oscuro siempre se lea. -->
+      <div class="ss-portada__fondo ss-portada__fondo--marcador" aria-hidden="true"></div>
+
+      <div class="contenedor ss-portada__contenido">
+        <!-- REEMPLAZAR con el logo de la línea médica y veterinaria: assets/empresas/insumos-medicos.png
+             (por ahora se usa el logo de GreatLife; al cambiarlo, ajusta width/height y el alt) -->
+        <img class="ss-portada__logo" src="assets/logo.png" alt="GreatLife" width="691" height="600">
+        <span class="ss-insignia">Una empresa GreatLife</span>
+        <h1 id="insumos-titulo">Distribuidora médica <span class="ss-marcador">y veterinaria</span></h1>
+        <p class="ss-portada__texto">GreatLife distribuye productos e insumos para la industria médica y veterinaria, y ofrece inyectores sin aguja para personas con diabetes.</p>
+        <div class="portada__botones">
+          <a class="boton boton--principal" href="#inyectores">
+            Conocer el inyector
+            <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
+          </a>
+          <a class="boton boton--borde" href="https://wa.me/524491835772"
+             data-whatsapp="Hola GreatLife, quiero información de la línea médica y veterinaria." target="_blank" rel="noopener">
+            <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            Preguntar por WhatsApp
+          </a>
+          <a class="boton boton--borde" href="index.html#empresas">Regresar</a>
+        </div>
+      </div>
+
+      <span class="foto__leyenda ss-portada__leyenda">FOTO: insumos médicos y veterinarios</span>
+    </section>
+
+    <!-- =================================================================
+         2. QUÉ OFRECEMOS (2 tarjetas grandes; mismas tarjetas que en Ownlight)
+         CONFIRMAR con el dueño: a quién se venden (pacientes, médicos, farmacias, veterinarios)
+         y qué otros productos médicos y veterinarios distribuyen.
+         ================================================================= -->
+    <section class="seccion ss-seccion" id="ofrecemos" aria-labelledby="ofrecemos-titulo">
+      <div class="contenedor">
+        <div class="encabezado encabezado--centro ss-aparece">
+          <span class="etiqueta">Qué ofrecemos</span>
+          <h2 id="ofrecemos-titulo">Qué <span class="ss-marcador">ofrecemos</span></h2>
+        </div>
+        <ul class="ol-usos im-ofrecemos">
+          <li class="ol-uso ss-aparece">
+            <span class="ol-uso__foco" aria-hidden="true"><svg class="icono"><use href="#i-inyector"/></svg></span>
+            <h3>Inyectores sin aguja para personas con diabetes</h3>
+            <p>Dispositivos para administrar medicamento sin usar aguja.</p>
+            <a class="boton boton--borde im-tarjeta__boton" href="https://wa.me/524491835772"
+               data-whatsapp="Hola GreatLife, quiero información sobre los inyectores sin aguja." target="_blank" rel="noopener">
+              <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Preguntar por los inyectores
             </a>
-            <a class="boton boton--borde-claro" href="index.html#empresas">Regresar</a>
+          </li>
+          <li class="ol-uso ss-aparece">
+            <span class="ol-uso__foco" aria-hidden="true"><svg class="icono"><use href="#i-botiquin"/></svg></span>
+            <h3>Insumos médicos y veterinarios</h3>
+            <p>Distribución de productos e insumos. Pregúntanos por el que necesitas.</p>
+            <a class="boton boton--borde im-tarjeta__boton" href="https://wa.me/524491835772"
+               data-whatsapp="Hola GreatLife, busco un insumo médico o veterinario." target="_blank" rel="noopener">
+              <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Preguntar por un insumo
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. INYECTORES SIN AGUJA
+         CONFIRMAR con el dueño: marca y modelo de los inyectores; quién los fabrica; registro
+         sanitario de COFEPRIS y autorización de publicidad si aplica (consultar con asesor legal
+         ANTES de publicar); si requieren receta; qué incluyen (kit, consumibles, garantía);
+         si hay capacitación o asesoría para elegir el modelo (por eso NO se menciona aquí).
+         ================================================================= -->
+    <section class="seccion ss-seccion" id="inyectores" aria-labelledby="inyectores-titulo">
+      <div class="contenedor">
+        <div class="im-inyector ss-aparece">
+          <!-- REEMPLAZAR: foto (assets/fotos/insumos-inyector.jpg). Cambia este <div> por:
+               <img class="foto-real im-inyector__foto" src="assets/fotos/insumos-inyector.jpg" alt="(describe la foto)" loading="lazy" width="1200" height="900"> -->
+          <div class="foto im-inyector__foto"><span class="foto__leyenda">FOTO: inyector sin aguja</span></div>
+          <div class="im-inyector__texto">
+            <span class="etiqueta">Inyectores</span>
+            <h2 id="inyectores-titulo">Inyectores <span class="ss-marcador">sin aguja</span></h2>
+            <p>Un inyector sin aguja es un dispositivo que administra medicamento sin usar aguja. Pregúntanos qué modelos distribuimos y cómo conseguirlos.</p>
+            <ul class="lista-check">
+              <li>Para personas con diabetes</li>
+              <li>Administra el medicamento sin usar aguja</li>
+              <li>Pregúntanos por los modelos que distribuimos</li>
+            </ul>
+            <a class="boton boton--principal" href="https://wa.me/524491835772"
+               data-whatsapp="Hola GreatLife, quiero información sobre el inyector sin aguja." target="_blank" rel="noopener">
+              <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Preguntar por este producto
+            </a>
+            <!-- Aviso médico (texto fijo; no quitar). role="note" lo anuncia como nota a los lectores de pantalla -->
+            <p class="im-aviso" role="note"><svg class="icono" aria-hidden="true"><use href="#i-info"/></svg><span><strong>Importante:</strong> La información de esta página es general y no sustituye la indicación de tu médico. Consulta siempre a tu médico y las instrucciones del fabricante.</span></p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACTO: cierre de la página -->
-    <section class="seccion seccion--oscura contacto-final" id="contacto-empresa" aria-labelledby="contacto-empresa-titulo">
+    <!-- =================================================================
+         4. PRINCIPIO GENERAL (esquema)
+         Ilustración propia y GENERAL: un dispositivo tipo pluma junto a un corte de la piel.
+         No representa ningún producto, marca ni modelo. Sin cifras, profundidades,
+         pasos de uso ni dosis.
+         - El dibujo es decorativo (aria-hidden); la explicación está en las 3 frases de abajo.
+         - Dos dibujos: horizontal (640 px o más) y vertical (celular). El CSS muestra uno.
+         - La gota: su lugar FINAL está en el HTML. Si hay "io" y se permite el movimiento,
+           espera en la boquilla y al recibir "en-pantalla" baja UNA vez (unos 3 s).
+           Sin JavaScript, sin IntersectionObserver o con "reducir movimiento" se ve quieta.
+         - La gota usa el azul de la marca SOLO como dibujo.
+         CONFIRMAR con el fabricante antes de dar una explicación más específica.
+         ================================================================= -->
+    <section class="seccion ss-seccion ss-seccion--azul" id="principio" aria-labelledby="principio-titulo">
+      <div class="contenedor">
+        <div class="encabezado encabezado--centro ss-aparece">
+          <span class="etiqueta">Cómo funciona, en general</span>
+          <h2 id="principio-titulo">Principio <span class="ss-marcador">general</span></h2>
+        </div>
+
+        <div class="im-principio" data-flujo>
+          <p class="im-ilustracion">Ilustración general, no es un producto específico</p>
+          <svg class="im-principio__dibujo im-principio__dibujo--horizontal" viewBox="0 0 960 440" aria-hidden="true" focusable="false">
+              <rect class="im-principio__fondo" width="960" height="440"/>
+              <!-- Corte de la piel: tres capas -->
+              <rect class="im-principio__capa im-principio__capa--externa" y="250" width="960" height="50"/>
+              <path class="im-principio__onda" d="M0 253q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0"/>
+              <rect class="im-principio__capa im-principio__capa--media" y="300" width="960" height="70"/>
+              <rect class="im-principio__capa im-principio__capa--baja" y="370" width="960" height="70"/>
+              <ellipse class="im-principio__celula" cx="30" cy="392" rx="24" ry="14"/>
+              <ellipse class="im-principio__celula" cx="94" cy="392" rx="24" ry="14"/>
+              <ellipse class="im-principio__celula" cx="158" cy="392" rx="24" ry="14"/>
+              <ellipse class="im-principio__celula" cx="222" cy="392" rx="24" ry="14"/>
+              <ellipse class="im-principio__celula" cx="286" cy="392" rx="24" ry="14"/>
+              <ellipse class="im-principio__celula" cx="414" cy="392" rx="24" ry="14"/>
+              <ellipse class="im-principio__celula" cx="478" cy="392" rx="24" ry="14"/>
+              <ellipse class="im-principio__celula" cx="542" cy="392" rx="24" ry="14"/>
+              <ellipse class="im-principio__celula" cx="606" cy="392" rx="24" ry="14"/>
+              <ellipse class="im-principio__celula" cx="670" cy="392" rx="24" ry="14"/>
+              <path class="im-principio__linea" d="M0 300H960M0 370H960"/>
+              <!-- Dispositivo tipo pluma (dibujo general, sin marca ni modelo) -->
+              <g class="im-principio__pluma">
+                <rect class="im-principio__boton" x="368" y="30" width="24" height="26" rx="6"/>
+                <rect class="im-principio__cuerpo" x="354" y="52" width="52" height="168" rx="18"/>
+                <rect class="im-principio__ventana" x="372" y="82" width="16" height="58" rx="6"/>
+                <path class="im-principio__boquilla" d="M360 220h40l-12 26h-16z"/>
+              </g>
+              <!-- Chorro fino y gota de medicamento (azul de la marca, solo dibujo) -->
+              <path class="im-principio__chorro" pathLength="1" d="M380 246V401"/>
+              <ellipse class="im-principio__mancha" cx="380" cy="401" rx="46" ry="20"/>
+              <path class="im-principio__gota" d="M380 385c7 9 11 14 11 19a11 11 0 0 1-22 0c0-5 4-10 11-19z" style="--subida: -147px"/>
+              <!-- Nombres de las capas (generales, sin profundidades) -->
+              <text class="im-principio__rotulo" x="940" y="284" text-anchor="end">Capa externa de la piel</text>
+              <text class="im-principio__rotulo" x="940" y="342" text-anchor="end">Capa media</text>
+              <text class="im-principio__rotulo" x="940" y="412" text-anchor="end">Tejido bajo la piel</text>
+              <text class="im-principio__rotulo" x="430" y="120" text-anchor="start">Dispositivo</text>
+          </svg>
+          <svg class="im-principio__dibujo im-principio__dibujo--vertical" viewBox="0 0 360 520" aria-hidden="true" focusable="false">
+              <rect class="im-principio__fondo" width="360" height="520"/>
+              <!-- Corte de la piel: tres capas -->
+              <rect class="im-principio__capa im-principio__capa--externa" y="300" width="360" height="50"/>
+              <path class="im-principio__onda" d="M0 303q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0q20 -6 40 0"/>
+              <rect class="im-principio__capa im-principio__capa--media" y="350" width="360" height="70"/>
+              <rect class="im-principio__capa im-principio__capa--baja" y="420" width="360" height="100"/>
+              <ellipse class="im-principio__celula" cx="190" cy="478" rx="24" ry="14"/>
+              <ellipse class="im-principio__celula" cx="286" cy="442" rx="24" ry="14"/>
+              <ellipse class="im-principio__celula" cx="318" cy="478" rx="24" ry="14"/>
+              <ellipse class="im-principio__celula" cx="350" cy="442" rx="24" ry="14"/>
+              <ellipse class="im-principio__celula" cx="382" cy="478" rx="24" ry="14"/>
+              <path class="im-principio__linea" d="M0 350H360M0 420H360"/>
+              <!-- Dispositivo tipo pluma (dibujo general, sin marca ni modelo) -->
+              <g class="im-principio__pluma">
+                <rect class="im-principio__boton" x="228" y="38" width="24" height="26" rx="6"/>
+                <rect class="im-principio__cuerpo" x="214" y="60" width="52" height="210" rx="18"/>
+                <rect class="im-principio__ventana" x="232" y="90" width="16" height="73" rx="6"/>
+                <path class="im-principio__boquilla" d="M220 270h40l-12 26h-16z"/>
+              </g>
+              <!-- Chorro fino y gota de medicamento (azul de la marca, solo dibujo) -->
+              <path class="im-principio__chorro" pathLength="1" d="M240 296V465"/>
+              <ellipse class="im-principio__mancha" cx="240" cy="465" rx="46" ry="20"/>
+              <path class="im-principio__gota" d="M240 449c7 9 11 14 11 19a11 11 0 0 1-22 0c0-5 4-10 11-19z" style="--subida: -161px"/>
+              <!-- Nombres de las capas (generales, sin profundidades) -->
+              <text class="im-principio__rotulo" x="14" y="333" text-anchor="start">Capa externa</text>
+              <text class="im-principio__rotulo" x="14" y="392" text-anchor="start">Capa media</text>
+              <text class="im-principio__rotulo" x="14" y="446" text-anchor="start">Tejido bajo</text>
+              <text class="im-principio__rotulo" x="14" y="466" text-anchor="start">la piel</text>
+              <text class="im-principio__rotulo" x="14" y="140" text-anchor="start">Dispositivo</text>
+          </svg>
+        </div>
+
+        <!-- CONFIRMAR con el fabricante: que esta explicación general corresponda a los modelos que se distribuyen -->
+        <ol class="im-principio__frases">
+          <li><span class="im-principio__numero" aria-hidden="true">1</span><p>El dispositivo usa presión para formar un chorro muy fino de medicamento.</p></li>
+          <li><span class="im-principio__numero" aria-hidden="true">2</span><p>Ese chorro pasa a través de la piel sin usar aguja.</p></li>
+          <li><span class="im-principio__numero" aria-hidden="true">3</span><p>El medicamento llega a las capas que están debajo de la superficie de la piel.</p></li>
+        </ol>
+        <!-- Aviso médico (texto fijo; no quitar). role="note" lo anuncia como nota a los lectores de pantalla -->
+        <p class="im-aviso" role="note"><svg class="icono" aria-hidden="true"><use href="#i-info"/></svg><span><strong>Importante:</strong> La información de esta página es general y no sustituye la indicación de tu médico. Consulta siempre a tu médico y las instrucciones del fabricante.</span></p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. ANTES DE ELEGIR UN PRODUCTO DE SALUD (mensajes generales y prudentes)
+         ================================================================= -->
+    <section class="seccion ss-seccion" id="antes" aria-labelledby="antes-titulo">
+      <div class="contenedor">
+        <div class="encabezado encabezado--centro ss-aparece">
+          <span class="etiqueta">Antes de elegir</span>
+          <h2 id="antes-titulo">Antes de elegir un <span class="ss-marcador">producto de salud</span></h2>
+        </div>
+        <ul class="ss-ventajas ss-ventajas--3">
+          <li class="ss-ventaja ss-aparece">
+            <svg class="icono" aria-hidden="true"><use href="#i-medico"/></svg>
+            <strong>Consulta a tu médico</strong>
+            <span>Tu médico o tu veterinario es quien indica qué producto usar.</span>
+          </li>
+          <li class="ss-ventaja ss-aparece">
+            <svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>
+            <strong>Revisa las instrucciones del fabricante</strong>
+            <span>Cada producto trae las suyas; léelas antes de usarlo.</span>
+          </li>
+          <li class="ss-ventaja ss-aparece">
+            <svg class="icono" aria-hidden="true"><use href="#i-registro"/></svg>
+            <strong>Pregunta por el registro y la disponibilidad</strong>
+            <span>Pregúntanos por el registro sanitario y la disponibilidad del producto que te interesa.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. MÁS PRODUCTOS (bloque honesto: sin fechas ni productos concretos)
+         CONFIRMAR con el dueño: qué otros productos médicos y veterinarios distribuyen.
+         ================================================================= -->
+    <section class="seccion ss-seccion ss-seccion--azul" id="mas-productos" aria-labelledby="mas-titulo">
+      <div class="contenedor">
+        <div class="im-mas ss-aparece">
+          <span class="im-mas__icono" aria-hidden="true"><svg class="icono"><use href="#i-caja"/></svg></span>
+          <div>
+            <span class="etiqueta">Más productos</span>
+            <h2 id="mas-titulo">Una línea <span class="ss-marcador">en crecimiento</span></h2>
+            <p>Nuestra línea médica y veterinaria está creciendo. Si buscas otro insumo médico o veterinario, pregúntanos.</p>
+            <a class="boton boton--principal" href="https://wa.me/524491835772"
+               data-whatsapp="Hola GreatLife, ¿qué otros insumos médicos y veterinarios distribuyen?" target="_blank" rel="noopener">
+              <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Preguntar por otros insumos
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         7. CIERRE: llamado a la acción (banda pastel rosa)
+         ================================================================= -->
+    <section class="ss-cierre" aria-labelledby="ss-cierre-titulo">
+      <div class="contenedor ss-cierre__interior ss-aparece">
+        <span class="ss-insignia">Línea médica y veterinaria</span>
+        <h2 id="ss-cierre-titulo">Pregunta por lo que necesitas</h2>
+        <p>Escríbenos y te decimos qué productos e insumos tenemos disponibles.</p>
+        <div class="portada__botones">
+          <a class="boton boton--claro" href="https://wa.me/524491835772"
+             data-whatsapp="Hola GreatLife, quiero información de la línea médica y veterinaria." target="_blank" rel="noopener">
+            <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            Escríbenos por WhatsApp
+          </a>
+          <a class="boton boton--borde" href="tel:+524491835772">
+            <svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg>
+            Llamar
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACTO: cierre de la página -->
+    <section class="seccion contacto-final ss-contacto" id="contacto-empresa" aria-labelledby="contacto-empresa-titulo">
       <div class="contenedor cierre__interior">
-        <span class="etiqueta etiqueta--clara">Contacto</span>
-        <h2 id="contacto-empresa-titulo">¿Buscas algún producto o insumo? <span class="acento">Hablemos</span></h2>
+        <span class="etiqueta">Contacto</span>
+        <h2 id="contacto-empresa-titulo">¿Buscas algún producto o insumo? <span class="ss-marcador">Hablemos</span></h2>
         <address class="contacto-final__datos">
           <strong>GreatLife</strong><br>
           <!-- DIRECCIÓN: si cambia, actualizar en todo el sitio -->
@@ -148,7 +463,7 @@
             <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Contáctanos por WhatsApp
           </a>
-          <a class="boton boton--borde-claro" href="tel:+524491835772">
+          <a class="boton boton--borde" href="tel:+524491835772">
             <svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg>
             Llamar
           </a>
@@ -156,7 +471,6 @@
         <p class="contacto-final__regresar"><a class="enlace-accion" href="index.html#empresas">← Regresar a nuestras empresas</a></p>
       </div>
     </section>
-
   </main>
   <!-- =====================================================================
        9. PIE DE PÁGINA
