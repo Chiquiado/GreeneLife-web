@@ -955,20 +955,22 @@ a:hover { color: var(--verde-boton-hover); }
   }
 }
 /* Portada con FOTO REAL nítida (clase "ss-portada--foto" en la <section>).
-   - Celular, tableta y laptops chicas (menos de 1100 px): la foto va arriba como una franja, SIN velo,
-     y el texto abajo sobre blanco. Así la foto se ve clara y el texto siempre se lee.
-   - Escritorio (1100 px o más): el velo blanco cubre solo la mitad izquierda (donde está el texto)
-     y se desvanece; la mitad derecha deja ver la foto limpia. */
-@media (max-width: 1099px) {
-  .ss-portada--foto { --franja: clamp(200px, 36vw, 300px); padding-top: calc(var(--franja) + 32px); }
-  .ss-portada--foto .ss-portada__fondo { height: var(--franja); bottom: auto; }
-  .ss-portada--foto::before { display: none; }
+   La foto ocupa todo el fondo y se ve limpia (sin velo). Solo el recuadro del texto
+   (".ss-portada__panel") lleva un vidrio blanco difuminado para que el texto se lea. */
+.ss-portada--foto::before { display: none; }          /* sin velo sobre toda la foto */
+.ss-portada__panel {
+  width: fit-content; max-width: 100%; padding: 24px 20px;
+  border-radius: var(--radio);
+  background: rgba(255, 255, 255, .9);                /* si el navegador no sabe difuminar: blanco casi sólido */
 }
-@media (min-width: 1100px) {
-  .ss-portada--foto::before {
-    background: linear-gradient(90deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.9) 50%, rgba(255,255,255,0) 72%);
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .ss-portada__panel {
+    background: rgba(255, 255, 255, .8);              /* blanco al 80 %: el texto oscuro pasa AA aunque la foto sea muy oscura */
+    -webkit-backdrop-filter: blur(12px);               /* difumina SOLO la foto que queda detrás del recuadro */
+    backdrop-filter: blur(12px);
   }
 }
+@media (min-width: 768px) { .ss-portada__panel { padding: 32px 36px; } }
 /* Leyenda "FOTO: …": abajo a la izquierda en celular (el botón de WhatsApp está a la derecha);
    arriba a la derecha en escritorio. Bórrala cuando pongas la foto real. */
 .ss-portada__leyenda { position: absolute; left: 0; bottom: 0; }
