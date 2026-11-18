@@ -173,7 +173,9 @@
          2. PORTADA (a ancho completo)
          ================================================================= -->
     <section class="portada" id="inicio" aria-labelledby="portada-titulo">
-
+      <!-- ESCENARIO: envuelve todo lo de la portada. Sin JavaScript no hace nada (la portada se ve normal).
+           Con la animación (main.js, bloque "Portada animada") se queda fija arriba mientras la página sube. -->
+      <div class="ss-portada__escenario">
       <!-- FONDO DE LA PORTADA: foto libre assets/fotos/portada.jpg (1920 × 1080 px; origen y licencia en assets/fotos/CREDITOS.md).
            alt vacío porque es decorativa; aquí NO se usa loading="lazy" porque es lo primero que se ve -->
       <img class="portada__fondo" src="assets/fotos/portada.jpg" alt="" width="1920" height="1080" fetchpriority="high">
@@ -188,6 +190,7 @@
           </a>
           <a class="boton boton--borde-claro" href="#contacto">Cotizar gratis</a>
         </div>
+      </div>
       </div>
     </section>
 

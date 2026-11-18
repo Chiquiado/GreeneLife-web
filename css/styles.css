@@ -452,11 +452,19 @@ a:hover { color: var(--verde-boton-hover); }
   position: relative;
   isolation: isolate;        /* crea una "capa" propia para ordenar fondo, sombra y texto */
   display: flex; align-items: center;
-  min-height: min(calc(100svh - var(--alto-barra)), 760px);
   padding-block: 80px 96px;
   color: var(--blanco);
   overflow: hidden;
+  --portada-sombra: 8, 22, 18;   /* la misma sombra neutra de las divisiones (la usa la animación) */
 }
+/* Alto: como las portadas de las divisiones. En tableta y escritorio, al menos
+   clamp(480px, 62svh, 680px), no toda la pantalla, para que se note cuando la foto se encoge
+   con la animación. En celular manda el contenido. */
+@media screen and (min-width: 768px) {
+  .portada { min-height: clamp(480px, 62vh, 680px); min-height: clamp(480px, 62svh, 680px); }
+}
+/* El escenario de la animación (ver "1-B. Portada ANIMADA") ocupa todo el ancho */
+.portada > .ss-portada__escenario { width: 100%; }
 
 /* Fondo: marcador de foto (o la foto real cuando la pongas) */
 .portada__fondo {
@@ -473,18 +481,19 @@ a:hover { color: var(--verde-boton-hover); }
 /* Capa oscura encima del fondo para que el texto blanco siempre se lea (contraste).
    Es la MISMA sombra neutra de las portadas de las divisiones (la de SolarStrom: verde casi negro
    8, 22, 18), con las mismas opacidades, para que la foto conserve sus colores y no se vea teñida:
-   66 % en celular y tableta; en escritorio, de 70 % a la izquierda (texto) a 6 % a la derecha.
+   66 % pareja hasta 1279 px; desde 1280 px, 70 % a la izquierda (texto), 66 % hasta el 60 % del ancho
+   y luego baja hasta 6 % a la derecha.
    Contraste: aunque la foto fuera blanca, el texto blanco queda en unos 6:1 (AA pide 4.5:1). */
 .portada::after {
   content: "";
   position: absolute; inset: 0; z-index: -1;
   background: rgba(8, 22, 18, .66);
 }
-@media (min-width: 900px) {
+@media (min-width: 1280px) {
   .portada::after {
     background: linear-gradient(90deg,
-      rgba(8, 22, 18, .7) 0%, rgba(8, 22, 18, .66) 50%,
-      rgba(8, 22, 18, .2) 80%, rgba(8, 22, 18, .06) 100%);
+      rgba(8, 22, 18, .7) 0%, rgba(8, 22, 18, .66) 60%,
+      rgba(8, 22, 18, .2) 85%, rgba(8, 22, 18, .06) 100%);
   }
 }
 /* Sombra suave en las letras, igual que en las divisiones, para que se lean sobre zonas claras */
@@ -1066,7 +1075,7 @@ a:hover { color: var(--verde-boton-hover); }
      --es ............. sombra (0 → pareja en toda la foto, 1 → la sombra normal)
      --o-logo, --o-insignia, --o-texto, --o-botones ... aparición de cada elemento (0 → oculto, 1 → visible) */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .ss-portada.ss-portada--anima {
+  :is(.ss-portada, .portada).ss-portada--anima {   /* divisiones e inicio */
     /* Sombra pareja del inicio: 62 % (con foto blanca, el título blanco queda en 5.2:1; AA pide 4.5:1) */
     --sombra-inicial: .62;
     /* Alto apartado: la pantalla visible (100svh − menú). svh no salta cuando aparece o se oculta la
@@ -1080,6 +1089,10 @@ a:hover { color: var(--verde-boton-hover); }
     overflow-anchor: none;      /* el navegador no intenta "anclar" el scroll a algo de aquí adentro */
   }
   .ss-pagina .ss-portada.ss-portada--anima::before { content: none; }   /* la sombra pasa al escenario */
+  .portada.ss-portada--anima::after { content: none; }                  /* inicio: igual, su sombra es ::after */
+  /* Inicio: sombra pareja de 66 %, porque su etiqueta es verde muy pálido (#d9f2c6) y con 62 % quedaría
+     en 4.3:1 mientras aparece; con 66 % queda en 5:1 (AA) y el título en 6:1. */
+  .portada.ss-portada--anima { --sombra-inicial: .66; }
 
   .ss-portada--anima .ss-portada__escenario {
     position: sticky; top: var(--portada-tope, 0px);
@@ -1093,9 +1106,9 @@ a:hover { color: var(--verde-boton-hover); }
   }
 
   /* Foto (o marcador): se aleja un poco, de 1.08 a 1 */
-  .ss-portada--anima .ss-portada__fondo { transform: scale(calc(1.08 - .08 * var(--ez, 1))); }
+  .ss-portada--anima :is(.ss-portada__fondo, .portada__fondo) { transform: scale(calc(1.08 - .08 * var(--ez, 1))); }
   /* will-change solo mientras dura la animación (main.js agrega "ss-portada--en-curso") */
-  .ss-portada--en-curso .ss-portada__fondo { will-change: transform; }
+  .ss-portada--en-curso :is(.ss-portada__fondo, .portada__fondo) { will-change: transform; }
 
   /* Sombra: siempre el mismo color neutro. Cada punto pasa de la sombra pareja (--sombra-inicial)
      a la sombra normal según --es. Se mezcla el valor (no la opacidad de dos capas) para que
@@ -1119,9 +1132,10 @@ a:hover { color: var(--verde-boton-hover); }
   .ss-portada--anima .ss-portada__logo    { --o: var(--o-logo, 1); }
   .ss-portada--anima .ss-portada__leyenda { --o: var(--o-logo, 1); }
   .ss-portada--anima .ss-insignia         { --o: var(--o-insignia, 1); }
+  .ss-portada--anima .portada__contenido > .etiqueta { --o: var(--o-insignia, 1); }   /* inicio: la etiqueta de arriba */
   .ss-portada--anima .ss-portada__texto   { --o: var(--o-texto, 1); }
   .ss-portada--anima .portada__botones    { --o: var(--o-botones, 1); }
-  .ss-portada--anima :is(.ss-portada__logo, .ss-portada__leyenda, .ss-insignia, .ss-portada__texto, .portada__botones) {
+  .ss-portada--anima :is(.ss-portada__logo, .ss-portada__leyenda, .ss-insignia, .portada__contenido > .etiqueta, .ss-portada__texto, .portada__botones) {
     opacity: var(--o);
     transform: translateY(calc((1 - var(--o)) * 24px));
   }
