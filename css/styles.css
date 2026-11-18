@@ -1014,6 +1014,93 @@ a:hover { color: var(--verde-boton-hover); }
 @media (min-width: 768px) { .ss-portada__logo { width: 170px; } }
 .ss-portada h1 { max-width: 19ch; font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -.01em; }
 .ss-portada__texto { max-width: 52ch; font-size: 1.15rem; color: var(--verde-noche); }
+/* Palabras del título envueltas por main.js (solo si hay animación). inline-block permite moverlas;
+   el texto y los renglones quedan exactamente iguales. */
+.ss-portada .ss-palabra { display: inline-block; }
+
+/* --- 1-B. Portada ANIMADA con el scroll (solo páginas de división con "ss-portada--foto") ---
+   Sin JavaScript, con "reducir movimiento" o al imprimir NO aplica nada de esto: se ve la portada normal.
+   main.js agrega la clase "ss-portada--anima" a la <section> solo cuando todo es compatible.
+
+   IDEA (escenario "sticky"):
+     • La <section> aparta en la página una altura FIJA: la pantalla visible (100svh menos el menú),
+       o el alto normal de la portada + 40 % de la pantalla si eso es más (main.js lo calcula).
+       Esa altura no cambia mientras bajas, así el resto de la página no se mueve.
+     • Adentro, el ESCENARIO (.ss-portada__escenario) se queda pegado arriba (position: sticky)
+       y su alto baja de "pantalla completa" al alto normal de la portada, EXACTAMENTE 1 px por cada
+       px de scroll. Así su borde de abajo sube igual que la sección siguiente: la página "sube y
+       cubre la foto", sin huecos ni encimados.
+     • main.js calcula el progreso p (0 = arriba del todo, 1 = portada normal) y lo escribe en
+       variables CSS. Con ellas se mueven el zoom de la foto, la sombra y la aparición del contenido.
+
+   Variables que escribe main.js en la <section> (todas valen 1 = estado final si faltan):
+     --portada-tope ... alto del menú superior (el escenario se pega justo debajo)
+     --portada-alto ... alto actual del escenario, en px (lineal con el scroll)
+     --ez ............. zoom de la foto (0 → 1.08, 1 → 1)
+     --es ............. sombra (0 → pareja en toda la foto, 1 → la sombra normal)
+     --o-logo, --o-insignia, --o-texto, --o-botones ... aparición de cada elemento (0 → oculto, 1 → visible) */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .ss-portada.ss-portada--anima {
+    /* Sombra pareja del inicio: 62 % (con foto blanca, el título blanco queda en 5.2:1; AA pide 4.5:1) */
+    --sombra-inicial: .62;
+    /* Alto apartado: la pantalla visible (100svh − menú). svh no salta cuando aparece o se oculta la
+       barra del navegador del celular. Si la portada normal no cabe en la pantalla, main.js aparta un
+       poco más (--portada-alto-inicial) para que siempre haya recorrido para la animación. */
+    height: calc(100vh - var(--portada-tope, 0px));      /* respaldo para navegadores sin "svh" */
+    height: var(--portada-alto-inicial, calc(100svh - var(--portada-tope, 0px)));
+    padding-block: 0;           /* el relleno ahora lo lleva el escenario */
+    overflow: visible;          /* "overflow: hidden" rompería el sticky */
+    overflow-anchor: none;      /* el navegador no intenta "anclar" el scroll a algo de aquí adentro */
+  }
+  .ss-pagina .ss-portada.ss-portada--anima::before { content: none; }   /* la sombra pasa al escenario */
+
+  .ss-portada--anima .ss-portada__escenario {
+    position: sticky; top: var(--portada-tope, 0px);
+    height: var(--portada-alto, auto);
+    overflow: hidden;           /* recorta la foto con zoom */
+    isolation: isolate;         /* la foto (z-index -2) y la sombra (-1) quedan dentro del escenario */
+    overflow-anchor: none;
+    padding-block: 56px 72px;   /* el mismo relleno que tiene la portada normal */
+  }
+  @media (min-width: 1024px) { .ss-portada--anima .ss-portada__escenario { padding-block: 88px 104px; } }
+
+  /* Foto (o marcador): se aleja un poco, de 1.08 a 1 */
+  .ss-portada--anima .ss-portada__fondo { transform: scale(calc(1.08 - .08 * var(--ez, 1))); }
+  /* will-change solo mientras dura la animación (main.js agrega "ss-portada--en-curso") */
+  .ss-portada--en-curso .ss-portada__fondo { will-change: transform; }
+
+  /* Sombra: siempre el mismo color neutro. Cada punto pasa de la sombra pareja (--sombra-inicial)
+     a la sombra normal según --es. Se mezcla el valor (no la opacidad de dos capas) para que
+     nunca quede más clara que las dos: así el texto blanco pasa AA en todo momento. */
+  .ss-portada--anima .ss-portada__escenario::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: rgba(var(--portada-sombra), calc(var(--sombra-inicial) + (.66 - var(--sombra-inicial)) * var(--es, 1)));
+  }
+  @media (min-width: 900px) {
+    .ss-portada--anima .ss-portada__escenario::before {
+      background: linear-gradient(90deg,
+        rgba(var(--portada-sombra), calc(var(--sombra-inicial) + (.7  - var(--sombra-inicial)) * var(--es, 1))) 0%,
+        rgba(var(--portada-sombra), calc(var(--sombra-inicial) + (.66 - var(--sombra-inicial)) * var(--es, 1))) 50%,
+        rgba(var(--portada-sombra), calc(var(--sombra-inicial) + (.2  - var(--sombra-inicial)) * var(--es, 1))) 80%,
+        rgba(var(--portada-sombra), calc(var(--sombra-inicial) + (.06 - var(--sombra-inicial)) * var(--es, 1))) 100%);
+    }
+  }
+
+  /* Aparición escalonada: fundido y 24 px hacia arriba. Solo opacity y transform:
+     siguen en el árbol de accesibilidad (un lector de pantalla los lee igual). */
+  .ss-portada--anima .ss-portada__logo    { --o: var(--o-logo, 1); }
+  .ss-portada--anima .ss-portada__leyenda { --o: var(--o-logo, 1); }
+  .ss-portada--anima .ss-insignia         { --o: var(--o-insignia, 1); }
+  .ss-portada--anima .ss-portada__texto   { --o: var(--o-texto, 1); }
+  .ss-portada--anima .portada__botones    { --o: var(--o-botones, 1); }
+  .ss-portada--anima :is(.ss-portada__logo, .ss-portada__leyenda, .ss-insignia, .ss-portada__texto, .portada__botones) {
+    opacity: var(--o);
+    transform: translateY(calc((1 - var(--o)) * 24px));
+  }
+  /* Título: main.js lo mueve y escala con transform (técnica FLIP). Cada palabra va en un
+     <span class="ss-palabra"> para poder centrar cada renglón al inicio. */
+  .ss-portada--anima h1 { transform-origin: 0 0; }
+}
 
 /* --- 2. Soluciones: tarjetas con detalle desplegable --- */
 /* 4 tarjetas: 1 columna en celular y 2×2 desde tableta.
