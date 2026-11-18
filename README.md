@@ -141,6 +141,25 @@ Algunas fotos son **fotos libres** de Wikimedia Commons (dominio público, CC0 o
 
 En `solarstrom.html`, las fotos 7 a 10 van en las tarjetas de "Soluciones": cambia cada `<div class="foto ss-solucion__foto">…</div>` por `<img class="foto-real ss-solucion__foto" src="assets/fotos/…" alt="…" loading="lazy" width="1200" height="900">`.
 
+### Animación de las portadas
+Las 7 páginas de división (no el inicio, la historia, el aviso de privacidad ni los créditos) tienen una portada que se anima al bajar con el scroll:
+
+- **Al abrir la página:** la foto ocupa toda la pantalla debajo del menú y solo se ve el título, grande y centrado.
+- **Al bajar:** la portada se encoge hasta su alto normal, el título viaja a su lugar, aparecen el logo, la insignia, el texto y los botones (uno tras otro), la foto se aleja un poco (zoom 1.08 → 1) y la sombra pareja se vuelve la sombra normal.
+- **Al subir:** todo regresa. La animación sigue al dedo o la rueda del mouse; no hay saltos ni scroll "secuestrado".
+- **El estado final es idéntico a la portada normal.** Sin JavaScript, con "reducir movimiento" activado en el sistema, al imprimir o en pantallas de menos de 420 px de alto, se ve la portada normal desde el principio.
+
+Dónde está y cómo ajustarla:
+
+| Qué | Dónde |
+|---|---|
+| Distancia de la animación (mínimo 40 % de la pantalla) | `PORTADA_RECORRIDO_MINIMO` en `js/main.js` |
+| Cuándo aparece cada cosa (de 0 = inicio a 1 = final) | `PORTADA_VENTANAS` en `js/main.js` |
+| Zoom inicial de la foto (1.08) | sección "1-B. Portada ANIMADA" en `css/styles.css` |
+| Sombra pareja del inicio (62 %) | `--sombra-inicial` en la misma sección. No la bajes de .62: con una foto blanca el título dejaría de pasar AA |
+
+En el HTML, todo el contenido de la portada va dentro de `<div class="ss-portada__escenario">`. **Para quitar la animación** borra la línea `if (portadaAnimada) iniciarPortadaAnimada(portadaAnimada);` en `js/main.js`: la portada se verá normal.
+
 ### Número de WhatsApp y mensaje
 Al inicio de `js/main.js` están `WHATSAPP_NUMERO` y `WHATSAPP_MENSAJE` ("Hola GreatLife, me gustaría recibir una cotización."). Desde ahí se actualizan todos los botones de WhatsApp.
 Los enlaces de `index.html` también traen el número escrito, para que funcionen aunque el JavaScript falle. Si cambias de número, busca `524491835772` con `Ctrl + F` y reemplázalo en todos los archivos.
