@@ -144,8 +144,8 @@ En `solarstrom.html`, las fotos 7 a 10 van en las tarjetas de "Soluciones": camb
 ### Animación de las portadas
 La página de inicio y las 7 páginas de división (no la historia, el aviso de privacidad ni los créditos) tienen una portada que se anima al bajar con el scroll. En el inicio aparecen la etiqueta de arriba y los botones (no tiene logo ni párrafo), y su sombra pareja inicial es de 66 % (no 62 %) porque su etiqueta verde pálido necesita más contraste:
 
-- **Al abrir la página:** la foto ocupa toda la pantalla debajo del menú y solo se ve el título, abajo a la izquierda: a 56 px del borde de abajo de la pantalla (36 px en celular), alineado con el margen del contenido. Tamaño: clamp(2rem, 4.5vw, 3.75rem) en tableta y escritorio, clamp(1.75rem, 8vw, 2.5rem) en celular.
-- **Al bajar:** la portada se encoge hasta su alto normal, el título sube a su lugar, aparecen el logo y la insignia (arriba del título) y después el texto y los botones (abajo), sin encimarse nunca, la foto se aleja un poco (zoom 1.08 → 1) y la sombra pareja se vuelve la sombra normal.
+- **Al abrir la página:** la foto ocupa toda la pantalla, también detrás del menú, y el menú se "camufla": fondo transparente con logo, enlaces y botón en blanco (si se abre el menú del celular, vuelve a ser blanco). Solo se ve el título, abajo a la izquierda: a 56 px del borde de abajo de la pantalla (36 px en celular), alineado con el margen del contenido. Tamaño: clamp(2rem, 4.5vw, 3.75rem) en tableta y escritorio, clamp(1.75rem, 8vw, 2.5rem) en celular.
+- **Al bajar:** la portada se encoge hasta su alto normal, el título sube a su lugar, aparecen el logo y la insignia (arriba del título) y después el texto y los botones (abajo), sin encimarse nunca; a la mitad del recorrido el menú vuelve a ser blanco con letras oscuras; la foto se aleja un poco (zoom 1.08 → 1) y la sombra pareja se vuelve la sombra normal.
 - **Al subir:** todo regresa. La animación sigue al dedo o la rueda del mouse; no hay saltos ni scroll "secuestrado".
 - **Alto final de la portada (la normal):** lo que pida el contenido, pero al menos clamp(480px, 62svh, 680px) en tableta y escritorio (unos 500–590 px en una laptop de 800 px y 670 px en 1920 × 1080). En celular manda el contenido. Para que quepa, el logo va al lado de la insignia y se limita por alto (96 px; 80 px en celular), y los rellenos son más cortos (48/56 px).
 - **El estado final es idéntico a la portada normal.** Sin JavaScript, con "reducir movimiento" activado en el sistema, al imprimir o en pantallas de menos de 420 px de alto, se ve la portada normal desde el principio.
@@ -157,6 +157,7 @@ Dónde está y cómo ajustarla:
 | Distancia de la animación D = pantalla visible − alto final, con mínimo de 25 % de la pantalla (unos 180–340 px) | `PORTADA_RECORRIDO_MINIMO` en `js/main.js` |
 | Cuándo aparece cada cosa (de 0 = inicio a 1 = final) | `PORTADA_VENTANAS` en `js/main.js` |
 | Tamaño y posición del título al inicio (clamp y margen de 56 / 36 px) | función `medirPortada()` en `js/main.js` |
+| En qué punto el menú deja de ser transparente (0.5 = a la mitad) | `PORTADA_MENU_TRANSPARENTE_HASTA` en `js/main.js`; los colores, en "MENÚ SOBRE LA FOTO" de `css/styles.css` |
 | Zoom inicial de la foto (1.08) | sección "1-B. Portada ANIMADA" en `css/styles.css` |
 | Sombra pareja del inicio (62 %) | `--sombra-inicial` en la misma sección. No la bajes de .62: con una foto blanca el título dejaría de pasar AA |
 
