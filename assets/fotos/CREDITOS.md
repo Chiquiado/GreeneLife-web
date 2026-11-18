@@ -1,0 +1,30 @@
+# Créditos de las fotos
+
+Registro de origen y licencia de cada foto de `assets/fotos/`. Todas son libres para uso comercial:
+dominio público, CC0 o CC BY (sin "NC", "ND" ni "SA"). La licencia se revisó en la página del archivo
+en Wikimedia Commons el día de la descarga.
+
+- **CC0 y dominio público**: no exigen dar crédito (aquí se registran igual).
+- **CC BY**: exigen dar crédito visible al autor, con el título, la licencia y un enlace. Esos créditos
+  están en la página `creditos-imagenes.html` (enlazada en el pie de todas las páginas). Si quitas o
+  cambias una foto CC BY, actualiza también esa página.
+- Las fotos se recortaron y se comprimieron para el sitio (eso es una adaptación; CC BY lo permite
+  siempre que se indique).
+
+| Archivo | Título original | Autor | Sitio | Página de la foto | Licencia | Descargada |
+|---|---|---|---|---|---|---|
+| `geodrill-catalogo.jpg` | 2mm diamond drill bits macro.jpg | Junkyardsparkle | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:2mm_diamond_drill_bits_macro.jpg) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | 2026-11-18 |
+| `geodrill-portada.jpg` | Kittilla, Finland; Open Pit Mine.jpg | Agnico-Eagle | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Kittilla,_Finland;_Open_Pit_Mine.jpg) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | 2026-11-18 |
+| `ownlight-portada.jpg` | Sedlec, Sedlčanská, solární lampy u hřbitova.jpg | ŠJů | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Sedlec,_Sedl%C4%8Dansk%C3%A1,_sol%C3%A1rn%C3%AD_lampy_u_h%C5%99bitova.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | 2026-11-18 |
+| `portada.jpg` | Solar panels - 4 July 2025.jpg | Aethonatic | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Solar_panels_-_4_July_2025.jpg) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | 2026-11-18 |
+| `solarheat-hornos.jpg` | Solar cooker 1.jpg | Nadya Peek | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Solar_cooker_1.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | 2026-11-18 |
+| `solarheat-portada.jpg` | Solar Water Heater (5751093072).jpg | Eugene Kim from San Francisco, USA | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Solar_Water_Heater_(5751093072).jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | 2026-11-18 |
+| `solarstrom-paneles.jpg` | Solar panel installation at Grange farm.jpg | Kristian Buus / 1010 Climate Action | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Solar_panel_installation_at_Grange_farm.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | 2026-11-18 |
+| `solarstrom-portada.jpg` | Mount Majura Solar Farm August 2024.jpg | MrMosely | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Mount_Majura_Solar_Farm_August_2024.jpg) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | 2026-11-18 |
+| `solarwatch-portada.jpg` | CCTV cameras in The New Bulwary Park 2019 at Wolbórka River, Tomaszów Mazowiecki, Łódź Voivodeship, Poland.jpg | WrS.tm.pl | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:CCTV_cameras_in_The_New_Bulwary_Park_2019_at_Wolb%C3%B3rka_River,_Tomasz%C3%B3w_Mazowiecki,_%C5%81%C3%B3d%C5%BA_Voivodeship,_Poland.jpg) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | 2026-11-18 |
+
+## Fotos que NO son libres de este registro
+
+| Archivo | Origen |
+|---|---|
+| `solarstrom-inversor.png` | Foto de producto (inversor Solis) que dio el dueño. CONFIRMAR con el dueño que se tiene permiso para usarla. |

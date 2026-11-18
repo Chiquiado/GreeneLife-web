@@ -15,19 +15,23 @@ Sitio web de **GreatLife**, empresa con sede en Aguascalientes que instala panel
 ```
 index.html              Página principal (todas las secciones)
 aviso-privacidad.html   Página del aviso de privacidad (PENDIENTE)
+creditos-imagenes.html  Autores y licencias de las fotos libres (enlazada en el pie)
 css/styles.css          Estilos: colores, tipografía y diseño de cada sección
 js/main.js              Comportamiento: menú, calculadora, carrusel, formulario
 site.webmanifest        Íconos grandes para Android
 assets/
   logo.png              Logo con fondo transparente (barra superior)
   logo-fondo-blanco.png Logo con fondo blanco (pie de página)
+  logo-claro.png        Logo para fondo oscuro (solo en la portada de insumos médicos)
+  empresas/*-claro.png  Logos de cada división para fondo oscuro (solo en su portada)
   favicon.ico           Ícono de la pestaña (16, 32 y 48 px)
   favicon-32.png        Ícono de la pestaña en PNG
   favicon-192.png       Ícono para Android
   favicon-512.png       Ícono grande para Android
   apple-touch-icon.png  Ícono para iPhone (180 px)
   og-image.jpg          Imagen que aparece al compartir el enlace
-  fotos/                ← aquí van las fotos reales cuando las tengas
+  fotos/                Fotos del sitio
+  fotos/CREDITOS.md     Origen y licencia de cada foto libre
 sitemap.xml             Lista de páginas para Google
 robots.txt              Instrucciones para buscadores
 ```
@@ -117,16 +121,23 @@ Las fotos son bloques de color con la leyenda **"FOTO: …"**. Para cambiar una:
 
 | # | Dónde | Foto sugerida | Tamaño |
 |---|---|---|---|
-| 1 | Portada (fondo) | Paneles solares instalados en un techo, foto horizontal | 1920 × 1080 px |
+| 1 | Portada (fondo) | ✅ Ya está: foto libre `assets/fotos/portada.jpg` (paneles en un techo) | 1920 × 1080 px |
 | 2 | Servicios: Sistemas fotovoltaicos | Paneles en techo o terreno | 1600 × 900 px |
 | 3 | Servicios: Inversores | Inversor instalado en muro | 1600 × 900 px |
 | 4 | Servicios: Aires acondicionados | Equipo de aire acondicionado | 1600 × 900 px |
 | 5 | Servicios: Ingeniería y auditoría | Revisión de tablero eléctrico | 1600 × 900 px |
 | 6 | Redes sociales (`assets/og-image.jpg`) | Ya tiene el logo; opcionalmente rehacerla con una foto real | 1200 × 630 px |
-| 7 | SolarStrom → Soluciones: Sistemas fotovoltaicos (`assets/fotos/solarstrom-paneles.jpg`) | Paneles solares instalados | 1200 × 900 px |
+| 7 | SolarStrom → Soluciones: Sistemas fotovoltaicos (`assets/fotos/solarstrom-paneles.jpg`) | ✅ Ya está: foto libre ilustrativa (instalador en un techo). Cámbiala por una de un trabajo real cuando la tengan | 1200 × 900 px |
 | 8 | SolarStrom → Soluciones: Inversores (`assets/fotos/solarstrom-inversor.png`) | ✅ Ya está: inversor Solis sobre fondo blanco (350 × 350 px). Si consiguen una más grande, reemplázala con el mismo nombre | 1200 × 900 px |
 | 9 | SolarStrom → Soluciones: Ingeniería y auditoría (`assets/fotos/solarstrom-ingenieria.jpg`) | Revisión de una instalación eléctrica | 1200 × 900 px |
 | 10 | SolarStrom → Soluciones: Baterías de almacenamiento (`assets/fotos/solarstrom-baterias.jpg`) | Batería de almacenamiento solar | 1200 × 900 px |
+
+### Fotos libres, "Imagen ilustrativa" y créditos
+Algunas fotos son **fotos libres** de Wikimedia Commons (dominio público, CC0 o CC BY; nunca NC, ND ni SA). Reglas:
+- Cada foto libre está anotada en `assets/fotos/CREDITOS.md` (archivo, título, autor, enlace, licencia y fecha). Si agregas, cambias o quitas una, actualiza ese registro.
+- Las fotos **CC BY** exigen dar crédito visible: está en `creditos-imagenes.html` (enlace "Créditos de imágenes" en el pie de todas las páginas). Si quitas o cambias una foto CC BY, actualiza también esa página.
+- Las fotos de las tarjetas llevan la etiqueta visible **"Imagen ilustrativa"** (clase `foto-ilustrativa`) porque no son trabajos de GreatLife. Cuando tengan fotos propias, quita la etiqueta.
+- Portadas de las divisiones: la foto va a todo lo ancho con una sombra oscura (clase `ss-portada--foto`) y el texto en blanco. El color de la sombra es el más oscuro de cada página (variable `--portada-sombra` en `css/styles.css`); con 66 % de opacidad el texto blanco pasa AA aunque la foto sea blanca. Medidas: 1920 × 1080 px, JPG, idealmente menos de 350 KB.
 
 En `solarstrom.html`, las fotos 7 a 10 van en las tarjetas de "Soluciones": cambia cada `<div class="foto ss-solucion__foto">…</div>` por `<img class="foto-real ss-solucion__foto" src="assets/fotos/…" alt="…" loading="lazy" width="1200" height="900">`.
 
@@ -238,24 +249,27 @@ Los logos de empresas, certificaciones, clientes y marcas se tomaron de la prese
 - [ ] **Logo de la línea de insumos médicos y veterinarios**: la presentación no trae uno; por ahora la tarjeta del carrusel usa el logo de GreatLife.
 - [x] **Dirección unificada**: la única dirección es "Av. Independencia #124 Int 1, Loc. Miravalle, Jesús María, Aguascalientes, México". Aparece en el JSON-LD y el contacto de `index.html`, en el pie de todas las páginas y en el bloque de contacto final de cada división. Cada lugar lleva el comentario `DIRECCIÓN: si cambia, actualizar en todo el sitio`: si cambia, busca ese texto y actualízala en todos.
 - [ ] **Imágenes de las divisiones**: por ahora cada página solo tiene el logo de la división. Agregar fotos reales de los productos cuando las haya.
-- [x] **Foto de la portada de SolarStrom**: ya está `assets/fotos/solarstrom-portada.jpg` (granja de paneles solares, 800 × 531 px). Si consigues una versión más grande (unos 1920 × 1080 px), reemplaza el archivo con el mismo nombre. El velo blanco que mantiene legible el texto está en el CSS.
+- [x] **Fotos de portada**: SolarStrom, SolarHeat, Ownlight, SolarWatch, Geodrill y el inicio ya tienen foto libre de 1920 × 1080 px (ver `assets/fotos/CREDITOS.md`). La foto anterior de SolarStrom (800 × 531 px, de origen desconocido) se reemplazó por una CC0. Faltan The Best Force e insumos médicos (se ven con su marcador, ya con la sombra oscura y el texto blanco).
+- [ ] **Pesos de foto arriba de lo ideal**: `geodrill-portada.jpg` (~405 KB) y `solarwatch-portada.jpg` (~584 KB) tienen mucho detalle y no bajan de 350 KB sin perder nitidez. Si consigues otras fotos, cámbialas.
+- [ ] **Logo original de SolarHeat con marca de agua**: `assets/empresas/solarheat.png` trae la marca "Paint X Lite" (abajo a la derecha). En `solarheat-claro.png` (portada) ya se borró. Pedir al dueño el logo original limpio.
+- [ ] **Foto del inversor** (`assets/fotos/solarstrom-inversor.png`): la dio el dueño. CONFIRMAR que se tiene permiso para usarla.
 - [ ] **SolarHeat (`solarheat.html`)**: página en el mismo estilo claro que SolarStrom (reutiliza sus clases `ss-` del CSS y su JavaScript; no tiene CSS propio salvo 3 variantes pequeñas en la sección 4.4-F). Los textos salen de la página anterior y del resto del sitio: **solarstrom.mx no se pudo consultar** porque su certificado de seguridad no es válido (conviene que lo revise quien administra ese sitio).
   - **Fotos que faltan** (cada una tiene un marcador con la leyenda "FOTO: …" y un comentario REEMPLAZAR en el HTML). Guárdalas en `assets/fotos/` con estos nombres:
-    `solarheat-portada.jpg` (horizontal, unos 1920 × 1080 px), `solarheat-gravedad.jpg`, `solarheat-alta-presion.jpg`, `solarheat-albercas.jpg`, `solarheat-camaras-frias.jpg`, `solarheat-condensadores.jpg`, `solarheat-hornos.jpg` y `solarheat-minisplits.jpg` (unos 1200 × 900 px).
+    `solarheat-gravedad.jpg`, `solarheat-alta-presion.jpg`, `solarheat-albercas.jpg`, `solarheat-camaras-frias.jpg`, `solarheat-condensadores.jpg` y `solarheat-minisplits.jpg` (unos 1200 × 900 px). Ya están (fotos libres): `solarheat-portada.jpg` y `solarheat-hornos.jpg`.
   - **Cómo cambiar un marcador por la foto**: en la portada, cambia el `<div class="ss-portada__fondo ss-portada__fondo--marcador" …>` por `<img class="ss-portada__fondo" src="assets/fotos/solarheat-portada.jpg" alt="" fetchpriority="high">` y borra el `<span class="foto__leyenda ss-portada__leyenda">`. En las tarjetas, cambia cada `<div class="foto ss-solucion__foto">…</div>` por `<img class="foto-real ss-solucion__foto" src="assets/fotos/solarheat-….jpg" alt="(describe la foto)" loading="lazy" width="1200" height="900">` (si es un producto sobre fondo blanco, agrega también la clase `ss-solucion__foto--producto` para que se vea completo).
   - **CONFIRMAR con el dueño** (marcado en el HTML): que el mantenimiento de sus equipos sea sencillo; modelos, capacidades y garantía del calentador por gravedad; modelos, capacidades, garantía y presiones del calentador de alta presión; modelos y tamaños de alberca; qué hacen exactamente las unidades controladoras para cámaras frías; qué son y para qué equipos sirven los condensadores solares; tipos de hornos solares, usos y para quién; cuál es la "marca líder" de minisplits y sus modelos.
   - **Paleta terracota**: SolarHeat no usa la menta de SolarStrom. La clase `sh-pagina` del `<body>` cambia el valor de las variables de color solo en esta página (terracota `#C2582B`, terracota pastel `#F6C3A0`, cremas y café oscuro `#3B1E10`). Están en `:root` (variables `--terracota-*`, `--cafe-*` y `--crema-*`) y en el bloque ".sh-pagina" de la sección 4.4-F de `css/styles.css`.
   - Colores: el agua caliente del esquema "Cómo funciona" usa `--calor` (#FC9A0A, el naranja del logo de SolarHeat) y el sol usa `--sol`. Los dos son solo para dibujos decorativos, nunca para texto.
 - [ ] **Ownlight (`ownlight.html`)**: página en el mismo estilo claro que SolarStrom (reutiliza sus clases `ss-` y su JavaScript). Lo propio de Ownlight usa clases `ol-` en la sección 4.4-F de `css/styles.css` y el bloque "Ownlight" de `js/main.js`. Los datos salen solo de la página anterior de Ownlight; las explicaciones de cómo funciona cada tecnología son generales.
   - **Fotos que faltan** (cada una tiene un marcador "FOTO: …" y un comentario REEMPLAZAR en el HTML). Guárdalas en `assets/fotos/` con estos nombres:
-    `ownlight-portada.jpg` (iluminación solar en un patio de maniobras, horizontal, unos 1920 × 1080 px), `ownlight-led.jpg`, `ownlight-lamparas-solares.jpg` y `ownlight-tubos-solares.jpg` (unos 1200 × 900 px).
+    `ownlight-led.jpg`, `ownlight-lamparas-solares.jpg` y `ownlight-tubos-solares.jpg` (unos 1200 × 900 px). Ya está (foto libre CC BY): `ownlight-portada.jpg`.
   - **Cómo cambiar un marcador por la foto**: igual que en SolarHeat. En la portada cambia el `<div class="ss-portada__fondo ss-portada__fondo--marcador" …>` por `<img class="ss-portada__fondo" src="assets/fotos/ownlight-portada.jpg" alt="" fetchpriority="high">` y borra el `<span class="foto__leyenda ss-portada__leyenda">`. En las tarjetas cambia cada `<div class="foto ss-solucion__foto">…</div>` por `<img class="foto-real ss-solucion__foto" src="assets/fotos/ownlight-….jpg" alt="(describe la foto)" loading="lazy" width="1200" height="900">`.
   - **CONFIRMAR con el dueño** (marcado en el HTML): que el mantenimiento sea sencillo; modelos, potencias y garantía de los focos LED; modelos, potencias, autonomía y garantía de las lámparas solares; modelos, medidas y garantía de los tubos solares; ejemplos concretos de instalaciones en cada lugar de "Dónde se usa", y en qué lugares instalan iluminación LED (la página anterior no lo decía; por ahora aparece en hogares, industria y comercio).
   - **Paleta azul cielo**: la clase `ol-pagina` del `<body>` cambia el valor de las variables de color solo en esta página (azul del logo `#2C85C9`, pastel `#BFE0F7`, azul oscuro `#1A5C92` para texto chico y casi marino `#0E2A47` para texto principal y pie). Están en `:root` (variables `--ol-*`). El ámbar del logo (`--luz`, `#F6AA00`) es solo para la luz de los dibujos, nunca para texto.
   - **Escena "Un día con Ownlight"**: sin JavaScript, sin IntersectionObserver o con "reducir movimiento" se ve de día y quieta. Con JavaScript, al llegar a ella empieza de día y pasa a noche una sola vez (unos 6 s); después el interruptor "Día | Noche" (todo el botón; la perilla se desliza al lado elegido) cambia entre día y noche.
 - [ ] **SolarWatch (`solarwatch.html`)**: página en el mismo estilo claro que SolarStrom (reutiliza sus clases `ss-` y su JavaScript; "Dónde se usa" reutiliza las tarjetas `ol-uso` de Ownlight). Lo propio usa clases `sw-` en la sección 4.4-F de `css/styles.css` y el bloque "SolarWatch" de `js/main.js`. Los datos salen solo de la página anterior; las explicaciones de cada componente son generales.
   - **Fotos que faltan** (cada una tiene un marcador "FOTO: …" y un comentario REEMPLAZAR en el HTML). Guárdalas en `assets/fotos/` con estos nombres:
-    `solarwatch-portada.jpg` (torre de vigilancia solar en el campo, horizontal, unos 1920 × 1080 px), `solarwatch-normal.jpg` y `solarwatch-explosivos.jpg` (unos 1200 × 900 px).
+    `solarwatch-normal.jpg` y `solarwatch-explosivos.jpg` (unos 1200 × 900 px). Ya está (foto libre): `solarwatch-portada.jpg` (cámaras en un parque; cámbiala por una de la torre SolarWatch cuando la tengan).
   - **Cómo cambiar un marcador por la foto**: igual que en SolarHeat y Ownlight. En la portada cambia el `<div class="ss-portada__fondo ss-portada__fondo--marcador" …>` por `<img class="ss-portada__fondo" src="assets/fotos/solarwatch-portada.jpg" alt="" fetchpriority="high">` y borra el `<span class="foto__leyenda ss-portada__leyenda">`. En las tarjetas cambia cada `<div class="foto ss-solucion__foto">…</div>` por `<img class="foto-real ss-solucion__foto" src="assets/fotos/solarwatch-….jpg" alt="(describe la foto)" loading="lazy" width="1200" height="900">`.
   - **CONFIRMAR con el dueño** (marcado en el HTML): que exista el centro de vigilancia 24/7 y que se pueda mencionar el monitoreo por SEDENA; que la patente siga en trámite (o su número si ya se otorgó); el nombre actual del organismo (Conacyt ahora se llama SECIHTI); qué normas o certificaciones cumple la versión apta para lugares explosivos (la página no menciona ninguna) y si tiene las mismas funciones que la normal; en qué lugares se instala la versión normal (por ahora: ranchos, granjas e industrias); ejemplos concretos de instalaciones en cada lugar.
   - **Paleta gris acero**: la clase `sw-pagina` del `<body>` cambia el valor de las variables de color solo en esta página (acero medio `#4F6A85`, pastel acero `#D7E0EA`, acero oscuro `#3A5168` para texto chico y casi negro azulado `#141E2A` para texto principal y pie). Están en `:root` (variables `--sw-*`). El verde lima del logo (`--sw-estado`, `#8FD05A`) es solo para luces de estado decorativas, nunca para texto ni botones.
@@ -271,7 +285,7 @@ Los logos de empresas, certificaciones, clientes y marcas se tomaron de la prese
   - **Escena Sin / Con Cooledge**: el dibujo se genera con coordenadas fijas (versión horizontal y vertical). Sin JavaScript o con "reducir movimiento" se ve "Con Cooledge" quieto; con JavaScript corre una vez (sin → con) al entrar en pantalla.
 - [ ] **Geodrill (`geodrill.html`)**: página en el mismo estilo claro que SolarStrom (reutiliza sus clases `ss-` y su JavaScript; las tarjetas de productos reutilizan las tarjetas `ol-uso` de Ownlight). Lo propio usa clases `gd-` en la sección 4.4-H de `css/styles.css` y el bloque "Geodrill" de `js/main.js`. Los datos salen solo de la página anterior (proveeduría minera, la promesa "segura, cómoda y efectiva", las brocas y las 8 categorías con sus artículos tal cual); las explicaciones de cada etapa son generales y sin cifras. No se mencionan voladuras ni explosivos.
   - **Fotos que faltan** (cada una tiene un marcador "FOTO: …" y un comentario REEMPLAZAR en el HTML). Guárdalas en `assets/fotos/` con estos nombres:
-    `geodrill-portada.jpg` (operación minera a cielo abierto, horizontal, unos 1920 × 1080 px) y `geodrill-catalogo.jpg` (catálogo de brocas y refacciones, unos 1200 × 900 px).
+    ninguna por ahora. Ya están (fotos libres): `geodrill-portada.jpg` (mina a cielo abierto) y `geodrill-catalogo.jpg` (brocas de diamante, ilustrativa; cámbiala por una del catálogo real).
   - **Cómo cambiar un marcador por la foto**: en la portada cambia el `<div class="ss-portada__fondo ss-portada__fondo--marcador" …>` por `<img class="ss-portada__fondo" src="assets/fotos/geodrill-portada.jpg" alt="" fetchpriority="high">` y borra el `<span class="foto__leyenda ss-portada__leyenda">`. En la banda de brocas cambia el `<div class="foto gd-brocas__foto">…</div>` por `<img class="foto-real gd-brocas__foto" src="assets/fotos/geodrill-catalogo.jpg" alt="(describe la foto)" loading="lazy" width="1200" height="900">`.
   - **CONFIRMAR con el dueño** (marcado en el HTML): qué marcas de brocas y refacciones manejan; si trabajan con catálogo o a pedido; si hay cotización a medida y envíos; si las brocas son de varios diámetros o tipos.
   - **Paleta arena y ocre**: la clase `gd-pagina` del `<body>` cambia el valor de las variables de color solo en esta página (arena pastel `#EFE3C2`, ocre medio `#8A6420`, ocre oscuro `#6B4C14` para texto chico y grafito `#1E1C19` para texto principal y pie). Están en `:root` (variables `--gd-*`). El verde del logo (`--gd-hoja`, `#187830`) es solo el brillo de la etapa activa, nunca texto ni botones.
@@ -284,7 +298,7 @@ Los logos de empresas, certificaciones, clientes y marcas se tomaron de la prese
   - **Fotos que faltan** (cada una tiene un marcador "FOTO: …" y un comentario REEMPLAZAR en el HTML). Guárdalas en `assets/fotos/` con estos nombres:
     `insumos-portada.jpg` (insumos médicos y veterinarios, horizontal, unos 1920 × 1080 px) y `insumos-inyector.jpg` (inyector sin aguja, unos 1200 × 900 px; solo de los modelos que realmente distribuyen).
   - **Cómo cambiar un marcador por la foto**: en la portada cambia el `<div class="ss-portada__fondo ss-portada__fondo--marcador" …>` por `<img class="ss-portada__fondo" src="assets/fotos/insumos-portada.jpg" alt="" fetchpriority="high">` y borra el `<span class="foto__leyenda ss-portada__leyenda">`. En "Inyectores" cambia el `<div class="foto im-inyector__foto">…</div>` por `<img class="foto-real im-inyector__foto" src="assets/fotos/insumos-inyector.jpg" alt="(describe la foto)" loading="lazy" width="1200" height="900">`.
-  - **Logo**: la portada usa por ahora el logo de GreatLife (`assets/logo.png`). Cuando exista el de la línea, guárdalo como `assets/empresas/insumos-medicos.png`, cambia el `src` del `<img class="ss-portada__logo">`, ajusta `width`, `height` y `alt` a la imagen nueva (hay un comentario REEMPLAZAR justo arriba).
+  - **Logo**: la portada usa por ahora el logo de GreatLife para fondo oscuro (`assets/logo-claro.png`). Cuando exista el de la línea, guárdalo como `assets/empresas/insumos-medicos.png`, cambia el `src` del `<img class="ss-portada__logo">`, ajusta `width`, `height` y `alt` a la imagen nueva (hay un comentario REEMPLAZAR justo arriba).
   - **Paleta rosa y vino**: la clase `im-pagina` del `<body>` cambia el valor de las variables de color solo en esta página (rosa pastel `#F6D3DD`, ciruela medio `#8E3A5E`, vino `#7A2848` para texto chico y casi negro vino `#240E18` para texto principal y pie). Están en `:root` (variables `--im-*`). El azul de la marca (`--im-gota`, `#2582C5`) es solo la gota del dibujo, nunca texto ni botones.
   - **Principio general**: el dibujo es una ilustración general (no es un producto) con versión horizontal y vertical. La gota baja una sola vez (unos 3 s) cuando la sección aparece en pantalla; sin JavaScript o con "reducir movimiento" se ve quieta en su lugar final.
 - [ ] **CONFIRMAR con el dueño (datos de solarstrom.mx usados en `solarstrom.html`)**. Cada uno está marcado en el HTML con el comentario "CONFIRMAR con el dueño":
