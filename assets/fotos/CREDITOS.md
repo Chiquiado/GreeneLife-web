@@ -22,6 +22,7 @@ en Wikimedia Commons el día de la descarga.
 | `solarstrom-paneles.jpg` | Solar panel installation at Grange farm.jpg | Kristian Buus / 1010 Climate Action | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Solar_panel_installation_at_Grange_farm.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | 2026-11-18 |
 | `solarstrom-portada.jpg` | Mount Majura Solar Farm August 2024.jpg | MrMosely | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Mount_Majura_Solar_Farm_August_2024.jpg) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | 2026-11-18 |
 | `solarwatch-portada.jpg` | CCTV cameras in The New Bulwary Park 2019 at Wolbórka River, Tomaszów Mazowiecki, Łódź Voivodeship, Poland.jpg | WrS.tm.pl | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:CCTV_cameras_in_The_New_Bulwary_Park_2019_at_Wolb%C3%B3rka_River,_Tomasz%C3%B3w_Mazowiecki,_%C5%81%C3%B3d%C5%BA_Voivodeship,_Poland.jpg) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | 2026-11-18 |
+| `the-best-force-portada.jpg` | Big Pipes at Stanford's New Central Energy Facility (37851013542).jpg | Steve Jurvetson from Los Altos, USA | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Big_Pipes_at_Stanford%27s_New_Central_Energy_Facility_(37851013542).jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) (recortada; se borraron dos etiquetas de marca) | 2026-11-18 |
 
 ## Fotos que NO son libres de este registro
 
