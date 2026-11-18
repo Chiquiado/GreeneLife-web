@@ -597,6 +597,7 @@ const PORTADA_VENTANAS = {
 };
 const PORTADA_RECORRIDO_MINIMO = 0.25;  // D mínima: 25 % del alto visible de la pantalla
 const PORTADA_PANTALLA_MINIMA = 420;    // con menos alto visible (px) no se anima: portada normal
+const PORTADA_MENU_TRANSPARENTE_HASTA = 0.5;   // el menú es transparente (texto blanco) hasta la mitad del recorrido
 const portadaAnimada = document.querySelector('.ss-portada--foto, .portada');
 if (portadaAnimada) iniciarPortadaAnimada(portadaAnimada);
 
@@ -621,6 +622,7 @@ function iniciarPortadaAnimada(seccion) {
   let altoInicial = 0, altoFinal = 0, altoPantalla = 0, distancia = 0, inicio = 0, ancho = 0;
   let final = null;          // medidas del título en su lugar normal
   let margenTitulo = 56;     // espacio entre el título inicial y el borde de abajo de lo visible
+  let topeMenu = 0;          // alto del menú de arriba (el escenario queda detrás de él)
   let pendiente = false;     // ¿ya hay un cuadro (frame) pedido?
   let escuchando = false;
   let ultimoAncho = window.innerWidth, ultimoAlto = window.innerHeight, espera = null;
@@ -679,12 +681,14 @@ function iniciarPortadaAnimada(seccion) {
     const contenido = titulo.parentElement.getBoundingClientRect();
     seccion.style.setProperty('--portada-relleno-arriba', (contenido.top - rs.top) + 'px');
 
-    // 2) Portada animada: el escenario se pega justo debajo del menú
+    // 2) Portada animada: el escenario se pega arriba de todo, DETRÁS del menú
     const tope = barra ? barra.getBoundingClientRect().height : 0;   // exacto (puede tener decimales)
     seccion.style.setProperty('--portada-tope', tope + 'px');
     seccion.style.removeProperty('--portada-alto-inicial');
     seccion.classList.add('ss-portada--anima');
-    altoPantalla = seccion.getBoundingClientRect().height;    // 100svh − menú (lo pone el CSS)
+    topeMenu = tope;
+    // La sección animada mide 100svh (sube detrás del menú); lo visible DEBAJO del menú es eso − el menú
+    altoPantalla = seccion.getBoundingClientRect().height - tope;
     // Pantalla muy bajita (celular acostado): no hay espacio para la foto a pantalla completa.
     if (altoPantalla < PORTADA_PANTALLA_MINIMA) { limpiar(); return false; }
     // D = lo que le sobra a la pantalla sobre la portada normal, pero nunca menos del 25 % de la
@@ -695,7 +699,8 @@ function iniciarPortadaAnimada(seccion) {
     altoInicial = altoFinal + distancia;
     seccion.style.setProperty('--portada-alto-inicial', altoInicial + 'px');
     ancho = seccion.clientWidth;
-    inicio = seccion.getBoundingClientRect().top + window.scrollY - tope;
+    // El escenario se pega arriba de todo (detrás del menú) cuando el borde de arriba de la sección llega a 0
+    inicio = seccion.getBoundingClientRect().top + window.scrollY;
 
     // Título al inicio: abajo a la IZQUIERDA de la parte visible de la pantalla.
     //   Tamaño: clamp(2rem, 4.5vw, 3.75rem) en tableta y escritorio; clamp(1.75rem, 8vw, 2.5rem) en celular.
@@ -728,6 +733,8 @@ function iniciarPortadaAnimada(seccion) {
       seccion.style.setProperty(a.variable, o.toFixed(4));
       a.el.style.pointerEvents = o < 1 ? 'none' : '';     // no se puede tocar algo que aún no se ve
     });
+    // Menú transparente sobre la foto solo en la primera parte del recorrido (ver CSS "Menú sobre la foto")
+    document.documentElement.classList.toggle('barra-sobre-foto', p < PORTADA_MENU_TRANSPARENTE_HASTA);
     // Título (FLIP): interpolamos su borde de ABAJO y su escala entre "abajo a la izquierda" y su
     // lugar normal. El borde izquierdo no se mueve (transform-origin: 0 0 en el CSS).
     const t = suave(tramo(p, PORTADA_VENTANAS.titulo));
@@ -735,15 +742,16 @@ function iniciarPortadaAnimada(seccion) {
       titulo.style.transform = '';
     } else {
       const escala = final.escala + (1 - final.escala) * t;
-      // Las medidas son desde el borde de arriba del escenario (pegado debajo del menú).
-      // Lo VISIBLE es lo menor entre el alto del escenario y la pantalla: el escenario puede ser más alto.
-      const visible = Math.min(alto, altoPantalla);
-      const abajoInicial = altoPantalla - margenTitulo;
-      const abajoFinal = final.y + final.alto;
+      // Las medidas son desde el borde de arriba del escenario, que está arriba de todo (detrás del
+      // menú): por eso se suma topeMenu. Lo VISIBLE es lo menor entre el alto del escenario y la
+      // pantalla (el escenario puede ser más alto).
+      const visible = Math.min(alto, altoPantalla) + topeMenu;
+      const abajoInicial = altoPantalla + topeMenu - margenTitulo;
+      const abajoFinal = topeMenu + final.y + final.alto;
       // Mientras la portada se encoge, el título nunca baja más allá de "margen sobre el borde visible":
       // si el borde de abajo lo alcanza, el título sube con él.
       const abajo = Math.min(abajoInicial + (abajoFinal - abajoInicial) * t, visible - margenTitulo);
-      const ty = abajo - escala * final.alto - final.y;
+      const ty = abajo - escala * final.alto - (topeMenu + final.y);
       titulo.style.transform = 'translateY(' + ty.toFixed(2) + 'px) scale(' + escala.toFixed(4) + ')';
     }
     seccion.classList.toggle('ss-portada--en-curso', p < 1);
@@ -774,6 +782,8 @@ function iniciarPortadaAnimada(seccion) {
       activa = medir();
       if (activa) pintar();     // primer cuadro de inmediato: sin parpadeo ni saltos
     }
+    // Sin animación, el menú siempre es el normal (blanco)
+    if (!activa) document.documentElement.classList.remove('barra-sobre-foto');
     if (alinearAncla) {
       const raiz = document.documentElement, antes = raiz.style.scrollBehavior;
       raiz.style.scrollBehavior = 'auto';    // de inmediato (también corta el desplazamiento suave viejo)
