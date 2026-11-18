@@ -470,18 +470,25 @@ a:hover { color: var(--verde-boton-hover); }
     linear-gradient(135deg, var(--verde) 0%, var(--azul) 100%);
 }
 
-/* Capa oscura encima del fondo para que el texto blanco siempre se lea (contraste) */
+/* Capa oscura encima del fondo para que el texto blanco siempre se lea (contraste).
+   Es la MISMA sombra neutra de las portadas de las divisiones (la de SolarStrom: verde casi negro
+   8, 22, 18), con las mismas opacidades, para que la foto conserve sus colores y no se vea teñida:
+   66 % en celular y tableta; en escritorio, de 70 % a la izquierda (texto) a 6 % a la derecha.
+   Contraste: aunque la foto fuera blanca, el texto blanco queda en unos 6:1 (AA pide 4.5:1). */
 .portada::after {
   content: "";
   position: absolute; inset: 0; z-index: -1;
-  background: rgba(18, 48, 31, .80);
+  background: rgba(8, 22, 18, .66);
 }
-@media (min-width: 768px) {
-  /* En pantallas grandes: oscuro a la izquierda (donde va el texto) y más transparente a la derecha */
+@media (min-width: 900px) {
   .portada::after {
-    background: linear-gradient(90deg, rgba(18,48,31,.94) 0%, rgba(18,48,31,.78) 45%, rgba(18,48,31,.30) 100%);
+    background: linear-gradient(90deg,
+      rgba(8, 22, 18, .7) 0%, rgba(8, 22, 18, .66) 50%,
+      rgba(8, 22, 18, .2) 80%, rgba(8, 22, 18, .06) 100%);
   }
 }
+/* Sombra suave en las letras, igual que en las divisiones, para que se lean sobre zonas claras */
+.portada :is(h1, .portada__texto) { text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
 
 .portada__contenido { position: relative; }
 .portada h1 {
@@ -491,6 +498,9 @@ a:hover { color: var(--verde-boton-hover); }
 }
 .portada__texto { max-width: 52ch; font-size: 1.2rem; color: #e6efe9; }
 .etiqueta--clara { color: var(--verde-claro); }
+/* En la portada del inicio la sombra es más ligera (para no teñir la foto): la etiqueta usa un verde
+   muy pálido para pasar AA aunque la foto sea blanca (unos 5:1; el verde claro normal quedaría en 3:1) */
+.portada .etiqueta--clara { color: #d9f2c6; }
 
 .portada__botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
