@@ -1078,11 +1078,15 @@ a:hover { color: var(--verde-boton-hover); }
   :is(.ss-portada, .portada).ss-portada--anima {   /* divisiones e inicio */
     /* Sombra pareja del inicio: 62 % (con foto blanca, el título blanco queda en 5.2:1; AA pide 4.5:1) */
     --sombra-inicial: .62;
-    /* Alto apartado: la pantalla visible (100svh − menú). svh no salta cuando aparece o se oculta la
-       barra del navegador del celular. Si la portada normal no cabe en la pantalla, main.js aparta un
-       poco más (--portada-alto-inicial) para que siempre haya recorrido para la animación. */
-    height: calc(100vh - var(--portada-tope, 0px));      /* respaldo para navegadores sin "svh" */
-    height: var(--portada-alto-inicial, calc(100svh - var(--portada-tope, 0px)));
+    /* PANTALLA COMPLETA DE VERDAD: la portada sube detrás del menú (margen negativo del alto del menú)
+       y el menú se vuelve transparente encima de la foto (ver "Menú sobre la foto", más abajo).
+       Alto apartado: la pantalla visible bajo el menú (100svh − menú; svh no salta cuando aparece o se
+       oculta la barra del navegador del celular) MÁS el alto del menú. Si la portada normal no cabe en
+       la pantalla, main.js aparta un poco más (--portada-alto-inicial). El margen negativo y el alto
+       extra se cancelan: lo que sigue en la página queda en el mismo lugar. */
+    margin-top: calc(-1 * var(--portada-tope, 0px));
+    height: 100vh;                                       /* respaldo para navegadores sin "svh" */
+    height: calc(var(--portada-alto-inicial, calc(100svh - var(--portada-tope, 0px))) + var(--portada-tope, 0px));
     padding-block: 0;           /* el relleno ahora lo lleva el escenario */
     display: block; min-height: 0;   /* sin el centrado flex de la portada normal (movería el escenario) */
     overflow: visible;          /* "overflow: hidden" rompería el sticky */
@@ -1095,14 +1099,15 @@ a:hover { color: var(--verde-boton-hover); }
   .portada.ss-portada--anima { --sombra-inicial: .66; }
 
   .ss-portada--anima .ss-portada__escenario {
-    position: sticky; top: var(--portada-tope, 0px);
-    height: var(--portada-alto, auto);
+    position: sticky; top: 0;   /* pegado arriba de todo: detrás del menú */
+    height: calc(var(--portada-alto, 100svh) + var(--portada-tope, 0px));   /* + la franja detrás del menú */
     overflow: hidden;           /* recorta la foto con zoom */
     isolation: isolate;         /* la foto (z-index -2) y la sombra (-1) quedan dentro del escenario */
     overflow-anchor: none;
     /* Arriba, el mismo espacio que tiene el contenido en la portada normal (main.js lo mide, porque
-       ahí el contenido puede ir centrado). Abajo no hace falta: el alto lo controla --portada-alto. */
-    padding-block: var(--portada-relleno-arriba, 56px) 0;
+       ahí el contenido puede ir centrado), más el alto del menú que ahora queda encima.
+       Abajo no hace falta: el alto lo controla --portada-alto. */
+    padding-block: calc(var(--portada-relleno-arriba, 56px) + var(--portada-tope, 0px)) 0;
   }
 
   /* Foto (o marcador): se aleja un poco, de 1.08 a 1 */
@@ -1143,6 +1148,26 @@ a:hover { color: var(--verde-boton-hover); }
      de lo visible y un poco más chico; el origen 0 0 (esquina de arriba a la izquierda) hace que su
      borde izquierdo no se mueva. Sin will-change, para que el texto se vea nítido en cada cuadro. */
   .ss-portada--anima h1 { transform-origin: 0 0; }
+
+  /* MENÚ SOBRE LA FOTO: mientras la portada está a pantalla completa (primera mitad del recorrido),
+     main.js pone la clase "barra-sobre-foto" en <html>. La barra se vuelve transparente y su texto,
+     logo y hamburguesa se ven en BLANCO sobre la sombra oscura de la foto (62–66 %: el blanco pasa AA,
+     unos 5:1 o más). A la mitad del recorrido vuelve a ser la barra blanca normal, ANTES de que la
+     sombra se aclare a la derecha (donde están los enlaces). El cambio dura .3 s (no va con el scroll). */
+  .barra { transition: box-shadow .2s, background-color .3s, border-color .3s; }
+  .logo__imagen { transition: filter .3s; }
+  .barra-sobre-foto .barra { background: transparent; border-bottom-color: transparent; box-shadow: none; }
+  .barra-sobre-foto .logo__imagen { filter: brightness(0) invert(1) drop-shadow(0 1px 6px rgba(0, 0, 0, .35)); }  /* logo blanco */
+  .barra-sobre-foto .logo__texto, .barra-sobre-foto .logo__texto span { color: var(--blanco); }
+  .barra-sobre-foto .barra__boton-menu { background: transparent; color: var(--blanco); border-color: rgba(255, 255, 255, .7); }
+  @media (min-width: 1100px) {   /* enlaces en línea (en celular van dentro del panel blanco) */
+    .barra-sobre-foto .menu__lista a,
+    .barra-sobre-foto .menu__lista a[aria-current="page"] { color: var(--blanco); text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }
+  }
+  /* Si se abre el menú del celular, la barra vuelve a ser blanca (el panel también lo es) */
+  .barra-sobre-foto .barra:has(.menu.abierto) { background: var(--blanco); border-bottom-color: var(--borde); }
+  .barra-sobre-foto .barra:has(.menu.abierto) .logo__imagen { filter: none; }
+  .barra-sobre-foto .barra:has(.menu.abierto) .barra__boton-menu { background: var(--blanco); color: var(--verde-oscuro); border-color: var(--borde); }
 }
 
 /* --- 2. Soluciones: tarjetas con detalle desplegable --- */
