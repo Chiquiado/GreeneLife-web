@@ -566,6 +566,231 @@ if (paginaSolar) {
       abierta.focus();   // el foco regresa a la etapa que abrió la tarjeta
     });
   }
+
+  // --- Portada animada con el scroll (escenario "sticky") ---
+  // La idea completa está en css/styles.css, sección "1-B. Portada ANIMADA". En resumen:
+  //   y = píxeles que la persona ha bajado desde que empieza la portada
+  //   PANTALLA = alto visible (100svh menos el menú)   ALTO_FINAL = alto normal de la portada
+  //   D = max(PANTALLA − ALTO_FINAL, 40 % de PANTALLA)  (distancia de la animación). El mínimo de 40 %
+  //       existe porque en muchas pantallas la portada normal es casi tan alta como la pantalla y,
+  //       sin él, la animación duraría unos pocos píxeles (o nada).
+  //   ALTO_INICIAL = ALTO_FINAL + D  (casi siempre, la pantalla visible)
+  //   p = y / D, limitado entre 0 y 1  (0 = foto a pantalla completa con solo el título, 1 = portada normal)
+  //   Alto del escenario = max(ALTO_FINAL, ALTO_INICIAL − y). Es LINEAL: cada píxel de scroll le quita
+  //   un píxel de alto, así su borde de abajo sube a la misma velocidad que la sección siguiente.
+  // Lo demás (título, zoom, sombra y aparición del contenido) se calcula con p y curvas suaves.
+  // Ajustes fáciles: cada "ventana" dice en qué parte del recorrido (de p = 0 a p = 1) ocurre cada cosa.
+  const PORTADA_VENTANAS = {
+    titulo:   [0, 0.75],     // el título viaja del centro (grande) a su lugar normal
+    zoom:     [0, 1],        // la foto se aleja de 1.08 a 1 (el 1.08 está en el CSS)
+    sombra:   [0.55, 1],     // la sombra pareja se vuelve la sombra normal (cuando el título ya llegó)
+    logo:     [0.30, 0.55],  // aparición escalonada del contenido
+    insignia: [0.40, 0.60],
+    texto:    [0.50, 0.78],
+    botones:  [0.65, 0.92]
+  };
+  const PORTADA_RECORRIDO_MINIMO = 0.4;   // D mínima: 40 % del alto de la pantalla
+  const PORTADA_PANTALLA_MINIMA = 420;    // con menos alto visible (px) no se anima: portada normal
+  const portadaAnimada = document.querySelector('.ss-portada--foto');
+  if (portadaAnimada) iniciarPortadaAnimada(portadaAnimada);
+
+  function iniciarPortadaAnimada(seccion) {
+    const escenario = seccion.querySelector('.ss-portada__escenario');
+    const titulo = seccion.querySelector('h1');
+    const barra = document.querySelector('.barra');
+    const reducir = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Si falta algo o el navegador es muy viejo, no hacemos nada: se queda la portada normal.
+    if (!escenario || !titulo || !('IntersectionObserver' in window) || !window.requestAnimationFrame) return;
+
+    // Elementos que aparecen escalonados (y la variable CSS que controla a cada uno)
+    const aparecen = [
+      ['.ss-portada__logo', '--o-logo', PORTADA_VENTANAS.logo],
+      ['.ss-insignia', '--o-insignia', PORTADA_VENTANAS.insignia],
+      ['.ss-portada__texto', '--o-texto', PORTADA_VENTANAS.texto],
+      ['.portada__botones', '--o-botones', PORTADA_VENTANAS.botones]
+    ].map(function (a) { return { el: seccion.querySelector(a[0]), variable: a[1], ventana: a[2] }; })
+     .filter(function (a) { return a.el; });
+
+    let activa = false;        // ¿la animación está encendida?
+    let altoInicial = 0, altoFinal = 0, altoPantalla = 0, distancia = 0, inicio = 0, ancho = 0;
+    let final = null;          // medidas del título en su lugar normal
+    let palabras = [];
+    let pendiente = false;     // ¿ya hay un cuadro (frame) pedido?
+    let escuchando = false;
+    let ultimoAncho = window.innerWidth, ultimoAlto = window.innerHeight, espera = null;
+
+    // Utilidades: limita un número, lo pasa a una ventana [a, b] y le da una curva suave (lento-rápido-lento)
+    function limitar(x, min, max) { return Math.min(max, Math.max(min, x)); }
+    function tramo(p, v) { return limitar((p - v[0]) / (v[1] - v[0]), 0, 1); }
+    function suave(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+    // Envuelve cada palabra del título en un <span>, para poder centrar cada renglón al inicio.
+    // El texto no cambia (un lector de pantalla lo lee igual).
+    function envolverPalabras() {
+      if (!titulo.querySelector('.ss-palabra')) {
+        const lista = titulo.textContent.trim().split(/\s+/);
+        titulo.textContent = '';
+        lista.forEach(function (palabra, i) {
+          if (i) titulo.appendChild(document.createTextNode(' '));
+          const span = document.createElement('span');
+          span.className = 'ss-palabra';
+          span.textContent = palabra;
+          titulo.appendChild(span);
+        });
+      }
+      palabras = Array.prototype.slice.call(titulo.querySelectorAll('.ss-palabra'));
+    }
+
+    // Quita todo lo que pone la animación: la portada queda normal.
+    function limpiar() {
+      seccion.classList.remove('ss-portada--anima', 'ss-portada--en-curso');
+      titulo.style.transform = '';
+      palabras.forEach(function (pal) { pal.style.transform = ''; });
+      aparecen.forEach(function (a) { a.el.style.pointerEvents = ''; });
+    }
+
+    // MEDIR (solo al iniciar y al cambiar el tamaño de la ventana; nunca durante el scroll).
+    // Devuelve false si no hay espacio para animar (por ejemplo, un celular acostado).
+    function medir() {
+      limpiar();
+      // 1) Portada normal: su alto (ALTO_FINAL) y dónde queda el título
+      const rs = seccion.getBoundingClientRect();
+      altoFinal = rs.height;                                    // exacto, con decimales
+      const rt = titulo.getBoundingClientRect();
+      // Agrupa las palabras por renglón y mide el renglón más largo
+      const renglones = [];
+      palabras.forEach(function (pal) {
+        const r = pal.getBoundingClientRect();
+        let renglon = renglones.filter(function (x) { return Math.abs(x.arriba - r.top) < 4; })[0];
+        if (!renglon) { renglon = { arriba: r.top, izq: r.left, der: r.right, pals: [] }; renglones.push(renglon); }
+        renglon.izq = Math.min(renglon.izq, r.left);
+        renglon.der = Math.max(renglon.der, r.right);
+        renglon.pals.push(pal);
+      });
+      const anchoMax = Math.max.apply(null, renglones.map(function (x) { return x.der - x.izq; }));
+      // Cuánto hay que correr cada renglón para que quede centrado (al inicio)
+      renglones.forEach(function (x) {
+        x.pals.forEach(function (pal) { pal.corrimiento = (anchoMax - (x.der - x.izq)) / 2; });
+      });
+      final = { x: rt.left - rs.left, y: rt.top - rs.top, ancho: anchoMax, alto: rt.height,
+                fuente: parseFloat(getComputedStyle(titulo).fontSize) };
+
+      // 2) Portada animada: el escenario se pega justo debajo del menú
+      const tope = barra ? barra.getBoundingClientRect().height : 0;   // exacto (puede tener decimales)
+      seccion.style.setProperty('--portada-tope', tope + 'px');
+      seccion.style.removeProperty('--portada-alto-inicial');
+      seccion.classList.add('ss-portada--anima');
+      altoPantalla = seccion.getBoundingClientRect().height;    // 100svh − menú (lo pone el CSS)
+      // Pantalla muy bajita (celular acostado): no hay espacio para la foto a pantalla completa.
+      if (altoPantalla < PORTADA_PANTALLA_MINIMA) { limpiar(); return false; }
+      // D = lo que le sobra a la pantalla sobre la portada normal, pero nunca menos del 40 % de la
+      // pantalla. En muchas pantallas (laptop de 800 px, celulares) la portada normal es MÁS alta que
+      // la pantalla; ahí el escenario empieza más alto que la pantalla (lo de abajo queda fuera de
+      // vista) y la foto se ve a pantalla completa con solo el título igual.
+      distancia = Math.max(altoPantalla - altoFinal, Math.round(PORTADA_RECORRIDO_MINIMO * altoPantalla));
+      altoInicial = altoFinal + distancia;
+      seccion.style.setProperty('--portada-alto-inicial', altoInicial + 'px');
+      ancho = seccion.clientWidth;
+      inicio = seccion.getBoundingClientRect().top + window.scrollY - tope;
+
+      // Tamaño del título al inicio: clamp(2.6rem, 8vw, 6rem), pero sin salirse del escenario
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const objetivo = limitar(0.08 * document.documentElement.clientWidth, 2.6 * rem, 6 * rem);
+      final.escala = Math.min(objetivo / final.fuente, (ancho - 32) / final.ancho, (altoPantalla - 32) / final.alto);
+      return true;
+    }
+
+    // PINTAR un cuadro: solo cuentas y escrituras de estilo (nada de medir), para ir a 60 fps.
+    function pintar() {
+      pendiente = false;
+      if (!activa) return;
+      const y = window.scrollY - inicio;
+      const p = limitar(y / distancia, 0, 1);
+      const alto = Math.max(altoFinal, altoInicial - Math.max(0, y));   // ← lineal con el scroll
+      seccion.style.setProperty('--portada-alto', alto + 'px');
+      seccion.style.setProperty('--ez', suave(tramo(p, PORTADA_VENTANAS.zoom)).toFixed(4));
+      seccion.style.setProperty('--es', suave(tramo(p, PORTADA_VENTANAS.sombra)).toFixed(4));
+      aparecen.forEach(function (a) {
+        const o = suave(tramo(p, a.ventana));
+        seccion.style.setProperty(a.variable, o.toFixed(4));
+        a.el.style.pointerEvents = o < 1 ? 'none' : '';     // no se puede tocar algo que aún no se ve
+      });
+      // Título (FLIP): interpolamos su centro y su escala entre "centrado y grande" y su lugar normal
+      const t = suave(tramo(p, PORTADA_VENTANAS.titulo));
+      if (t >= 1) {
+        titulo.style.transform = '';
+        palabras.forEach(function (pal) { pal.style.transform = ''; });
+      } else {
+        const escala = final.escala + (1 - final.escala) * t;
+        const cx = ancho / 2 + (final.x + final.ancho / 2 - ancho / 2) * t;
+        // Al inicio, el centro de la parte VISIBLE del escenario (puede ser más alto que la pantalla)
+        const cy0 = Math.min(alto, altoPantalla) / 2;
+        const cy = cy0 + (final.y + final.alto / 2 - cy0) * t;
+        const tx = cx - escala * final.ancho / 2 - final.x;
+        const ty = cy - escala * final.alto / 2 - final.y;
+        titulo.style.transform = 'translate(' + tx.toFixed(2) + 'px, ' + ty.toFixed(2) + 'px) scale(' + escala.toFixed(4) + ')';
+        palabras.forEach(function (pal) {
+          pal.style.transform = pal.corrimiento ? 'translateX(' + (pal.corrimiento * (1 - t)).toFixed(2) + 'px)' : '';
+        });
+      }
+      seccion.classList.toggle('ss-portada--en-curso', p < 1);
+    }
+    function pedirCuadro() {
+      if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); }
+    }
+
+    // Enciende o apaga la animación según las preferencias y el tamaño actual
+    function configurar() {
+      if (reducir.matches) { activa = false; limpiar(); return; }
+      envolverPalabras();
+      activa = medir();
+      if (activa) pintar();     // primer cuadro de inmediato: sin parpadeo ni saltos
+    }
+
+    // El scroll solo se escucha mientras la portada está cerca de la pantalla
+    const observador = new IntersectionObserver(function (entradas) {
+      const cerca = entradas[entradas.length - 1].isIntersecting;
+      if (cerca && !escuchando) { window.addEventListener('scroll', pedirCuadro, { passive: true }); escuchando = true; }
+      if (!cerca && escuchando) { window.removeEventListener('scroll', pedirCuadro); escuchando = false; }
+      pintar();   // al alejarse queda en su estado final (p = 1)
+    }, { rootMargin: '200px 0px' });
+
+    // Tamaño de la ventana: los cambios pequeños de alto (la barra de direcciones del celular
+    // aparece o se oculta) se ignoran; solo se vuelve a medir si el alto de la portada cambió de verdad.
+    window.addEventListener('resize', function () {
+      const w = window.innerWidth, h = window.innerHeight;
+      const grande = w !== ultimoAncho || Math.abs(h - ultimoAlto) >= 120;
+      clearTimeout(espera);
+      espera = setTimeout(function () {
+        if (grande) {
+          ultimoAncho = w; ultimoAlto = h;
+          configurar();
+        }
+      }, 200);
+    });
+
+    // Teclado: si el foco entra a la portada antes de que termine la animación, la llevamos al final
+    // (sin desplazamiento suave) para que lo enfocado siempre se vea.
+    seccion.addEventListener('focusin', function () {
+      if (!activa || window.scrollY - inicio >= distancia) return;
+      const raiz = document.documentElement, antes = raiz.style.scrollBehavior;
+      raiz.style.scrollBehavior = 'auto';
+      window.scrollTo(window.scrollX, inicio + distancia);
+      raiz.style.scrollBehavior = antes;
+      pintar();
+    });
+
+    // Botón "atrás" (la página vuelve de la memoria del navegador), fuentes que terminan de cargar
+    // y cambio de "reducir movimiento": volvemos a medir.
+    window.addEventListener('pageshow', configurar);
+    window.addEventListener('load', configurar);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(configurar);
+    if (reducir.addEventListener) reducir.addEventListener('change', configurar);
+    else if (reducir.addListener) reducir.addListener(configurar);
+
+    configurar();
+    observador.observe(seccion);
+  }
 }
 
 
