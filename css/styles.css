@@ -954,23 +954,21 @@ a:hover { color: var(--verde-boton-hover); }
     background: linear-gradient(90deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.88) 55%, rgba(255,255,255,.35) 100%);
   }
 }
-/* Portada con FOTO REAL nítida (clase "ss-portada--foto" en la <section>).
-   La foto ocupa todo el fondo y se ve limpia (sin velo). Solo el recuadro del texto
-   (".ss-portada__panel") lleva un vidrio blanco difuminado para que el texto se lea. */
-.ss-portada--foto::before { display: none; }          /* sin velo sobre toda la foto */
-.ss-portada__panel {
-  width: fit-content; max-width: 100%; padding: 24px 20px;
-  border-radius: var(--radio);
-  background: rgba(255, 255, 255, .9);                /* si el navegador no sabe difuminar: blanco casi sólido */
+/* Portada con FOTO REAL a todo lo ancho (clase "ss-portada--foto" en la <section>).
+   Como en los sitios de energía solar grandes: la foto se ve completa y nítida, con una
+   sombra oscura suave encima (más fuerte a la izquierda, donde está el texto) y el texto en BLANCO.
+   Contraste: con la sombra al 62 % o más detrás del texto, el blanco pasa AA (4.5:1)
+   aunque la parte de la foto que queda detrás sea muy clara. */
+.ss-portada--foto::before {
+  background: rgba(8, 22, 18, .62);                  /* celular y tableta: el texto ocupa todo el ancho */
 }
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  .ss-portada__panel {
-    background: rgba(255, 255, 255, .8);              /* blanco al 80 %: el texto oscuro pasa AA aunque la foto sea muy oscura */
-    -webkit-backdrop-filter: blur(12px);               /* difumina SOLO la foto que queda detrás del recuadro */
-    backdrop-filter: blur(12px);
+@media (min-width: 900px) {
+  .ss-portada--foto::before {
+    background: linear-gradient(90deg, rgba(8,22,18,.66) 0%, rgba(8,22,18,.62) 50%, rgba(8,22,18,.2) 80%, rgba(8,22,18,.08) 100%);
   }
 }
-@media (min-width: 768px) { .ss-portada__panel { padding: 32px 36px; } }
+.ss-portada--foto :is(h1, .ss-portada__texto) { color: var(--blanco); text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+.ss-portada--foto .ss-portada__logo { filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .45)); }
 /* Leyenda "FOTO: …": abajo a la izquierda en celular (el botón de WhatsApp está a la derecha);
    arriba a la derecha en escritorio. Bórrala cuando pongas la foto real. */
 .ss-portada__leyenda { position: absolute; left: 0; bottom: 0; }

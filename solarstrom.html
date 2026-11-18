@@ -150,29 +150,29 @@
     <section class="ss-portada ss-portada--foto" aria-labelledby="solarstrom-titulo">  <!-- "ss-portada--foto": la foto se ve nítida (ver CSS) -->
       <!-- FONDO DE LA PORTADA: granja de paneles solares (assets/fotos/solarstrom-portada.jpg, 800 × 531 px).
            alt vacío porque es decorativa; NO lleva loading="lazy" porque es lo primero que se ve.
-           Encima hay un velo blanco (CSS ".ss-portada::before") para que el texto oscuro siempre se lea.
+           Encima hay una sombra oscura suave (CSS ".ss-portada--foto::before") para que el texto BLANCO
+           siempre se lea; los botones con borde usan "boton--borde-claro" (blancos) por el fondo oscuro.
            Si consigues la misma foto más grande (unos 1920 × 1080 px), solo reemplaza el archivo. -->
       <img class="ss-portada__fondo" src="assets/fotos/solarstrom-portada.jpg" alt="" width="800" height="531" fetchpriority="high">
 
       <div class="contenedor ss-portada__contenido">
-        <div class="ss-portada__panel">  <!-- recuadro con vidrio difuminado: solo aquí se difumina la foto -->
-          <!-- Logo con fondo transparente (copia de assets/empresas/solarstrom.png sin el blanco) -->
-          <img class="ss-portada__logo" src="assets/empresas/solarstrom-sin-fondo.png" alt="SolarStrom" width="420" height="360">
-          <span class="ss-insignia">Una empresa GreatLife</span>
-          <h1 id="solarstrom-titulo">Energía solar para tu hogar, negocio e industria</h1>
-          <p class="ss-portada__texto">Sistemas fotovoltaicos, inversores, baterías e ingeniería para que generes tu propia electricidad con la luz del sol.</p>
-          <div class="portada__botones">
-            <a class="boton boton--principal" href="#ahorro">
-              Calcula tu ahorro
-              <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
-            </a>
-            <a class="boton boton--borde" href="https://wa.me/524491835772"
-               data-whatsapp="Hola GreatLife, me interesa una cotización de SolarStrom." target="_blank" rel="noopener">
-              <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-              Cotizar por WhatsApp
-            </a>
-            <a class="boton boton--borde" href="index.html#empresas">Regresar</a>
-          </div>
+        <!-- Logo para fondo oscuro: sin fondo y con la palabra gris "Strom" en blanco
+             (copia de assets/empresas/solarstrom.png; el original sigue igual en el carrusel) -->
+        <img class="ss-portada__logo" src="assets/empresas/solarstrom-claro.png" alt="SolarStrom" width="420" height="360">
+        <span class="ss-insignia">Una empresa GreatLife</span>
+        <h1 id="solarstrom-titulo">Energía solar para tu hogar, negocio e industria</h1>
+        <p class="ss-portada__texto">Sistemas fotovoltaicos, inversores, baterías e ingeniería para que generes tu propia electricidad con la luz del sol.</p>
+        <div class="portada__botones">
+          <a class="boton boton--principal" href="#ahorro">
+            Calcula tu ahorro
+            <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
+          </a>
+          <a class="boton boton--borde-claro" href="https://wa.me/524491835772"
+             data-whatsapp="Hola GreatLife, me interesa una cotización de SolarStrom." target="_blank" rel="noopener">
+            <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            Cotizar por WhatsApp
+          </a>
+          <a class="boton boton--borde-claro" href="index.html#empresas">Regresar</a>
         </div>
       </div>
     </section>
