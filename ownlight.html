@@ -173,6 +173,9 @@
          1. PORTADA (estilo claro, con foto de fondo)
          ================================================================= -->
     <section class="ss-portada ss-portada--foto" aria-labelledby="ownlight-titulo">
+      <!-- ESCENARIO: envuelve todo lo de la portada. Sin JavaScript no hace nada (la portada se ve normal).
+           Con la animación (main.js, bloque "Portada animada") se queda fija arriba mientras la página sube. -->
+      <div class="ss-portada__escenario">
       <!-- FONDO DE LA PORTADA: foto libre assets/fotos/ownlight-portada.jpg (1920 × 1080 px; origen y licencia en assets/fotos/CREDITOS.md).
            alt vacío porque es decorativa; NO lleva loading="lazy" porque es lo primero que se ve.
            Encima hay una sombra oscura suave (CSS ".ss-portada--foto::before") para que el texto BLANCO
@@ -197,6 +200,7 @@
           </a>
           <a class="boton boton--borde-claro" href="index.html#empresas">Regresar</a>
         </div>
+      </div>
       </div>
     </section>
 

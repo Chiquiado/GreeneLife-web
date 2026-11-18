@@ -173,6 +173,9 @@
          1. PORTADA (estilo claro, con foto de fondo)
          ================================================================= -->
     <section class="ss-portada ss-portada--foto" aria-labelledby="insumos-titulo">
+      <!-- ESCENARIO: envuelve todo lo de la portada. Sin JavaScript no hace nada (la portada se ve normal).
+           Con la animación (main.js, bloque "Portada animada") se queda fija arriba mientras la página sube. -->
+      <div class="ss-portada__escenario">
       <!-- FONDO DE LA PORTADA — REEMPLAZAR con foto real (1920 × 1080 px, JPG). Cambia este <div> por:
            <img class="ss-portada__fondo" src="assets/fotos/insumos-portada.jpg" alt="" width="1920" height="1080" fetchpriority="high">
            (alt vacío porque es decorativa; NO lleva loading="lazy" porque es lo primero que se ve).
@@ -203,6 +206,7 @@
       </div>
 
       <span class="foto__leyenda ss-portada__leyenda">FOTO: insumos médicos y veterinarios</span>
+      </div>
     </section>
 
     <!-- =================================================================
