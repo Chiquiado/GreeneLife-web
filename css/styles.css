@@ -951,10 +951,21 @@ a:hover { color: var(--verde-boton-hover); }
 .ss-portada {
   position: relative; overflow: hidden;
   isolation: isolate;            /* los z-index negativos de abajo se quedan dentro de la portada */
-  padding-block: 56px 72px;
+  padding-block: 40px 48px;      /* relleno compacto: la portada no debe llenar la pantalla */
   background: var(--blanco);
 }
-@media (min-width: 1024px) { .ss-portada { padding-block: 88px 104px; } }
+@media (min-width: 768px) { .ss-portada { padding-block: 48px 56px; } }   /* antes 88/104 px en escritorio */
+/* Alto de la portada en tableta y escritorio: lo que pida el contenido, pero al menos
+   clamp(480px, 62svh, 680px) → unos 540 px en una laptop de 800 px y 670 px en 1920 × 1080.
+   Si sobra espacio, el contenido queda centrado (flex). En celular manda el contenido.
+   "svh" = alto visible de la pantalla; la línea con "vh" es el respaldo para navegadores viejos. */
+@media screen and (min-width: 768px) {
+  .ss-portada {
+    display: flex; flex-direction: column; justify-content: center;
+    min-height: clamp(480px, 62vh, 680px);
+    min-height: clamp(480px, 62svh, 680px);
+  }
+}
 .ss-portada__fondo {
   position: absolute; inset: 0; z-index: -2;
   width: 100%; height: 100%; object-fit: cover;   /* object-fit: la foto llena el espacio sin deformarse */
@@ -983,17 +994,18 @@ a:hover { color: var(--verde-boton-hover); }
    sus colores naturales y no se tiñe con el color de cada división. Ninguna página le pone filtros,
    mezclas (mix-blend-mode) ni fondos de color a la foto.
    Contraste: con la sombra al 66 % detrás del texto, el blanco pasa AA (unos 6:1) aunque la foto
-   de atrás sea totalmente blanca.
+   de atrás sea totalmente blanca. Por eso el degradado (más claro a la derecha) solo se usa desde
+   1280 px y es fuerte hasta el 60 % del ancho: ahí terminan el título, el párrafo y los botones.
    El selector lleva ".ss-pagina" delante para ganarle a los velos claros de cada página. */
 .ss-portada--foto { --portada-sombra: 8, 22, 18; }   /* todas las páginas: verde casi negro, neutro */
 .ss-pagina .ss-portada.ss-portada--foto::before {
-  background: rgba(var(--portada-sombra), .66);                          /* celular y tableta: el texto ocupa todo el ancho */
+  background: rgba(var(--portada-sombra), .66);                          /* hasta 1279 px: pareja (el texto y los botones ocupan casi todo el ancho) */
 }
-@media (min-width: 900px) {
+@media (min-width: 1280px) {
   .ss-pagina .ss-portada.ss-portada--foto::before {
     background: linear-gradient(90deg,
-      rgba(var(--portada-sombra), .7) 0%, rgba(var(--portada-sombra), .66) 50%,
-      rgba(var(--portada-sombra), .2) 80%, rgba(var(--portada-sombra), .06) 100%);
+      rgba(var(--portada-sombra), .7) 0%, rgba(var(--portada-sombra), .66) 60%,
+      rgba(var(--portada-sombra), .2) 85%, rgba(var(--portada-sombra), .06) 100%);
   }
 }
 .ss-portada--foto :is(h1, .ss-portada__texto) { color: var(--blanco); text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
@@ -1009,14 +1021,28 @@ a:hover { color: var(--verde-boton-hover); }
    arriba a la derecha en escritorio. Bórrala cuando pongas la foto real. */
 .ss-portada__leyenda { position: absolute; left: 0; bottom: 0; }
 @media (min-width: 900px) { .ss-portada__leyenda { top: 0; right: 0; left: auto; bottom: auto; } }
-.ss-portada__contenido { position: relative; z-index: 1; }   /* el texto va encima del fondo y del velo */
-.ss-portada__logo { width: 140px; height: auto; margin-bottom: 16px; }
-@media (min-width: 768px) { .ss-portada__logo { width: 170px; } }
-.ss-portada h1 { max-width: 19ch; font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -.01em; }
-.ss-portada__texto { max-width: 52ch; font-size: 1.15rem; color: var(--verde-noche); }
-/* Palabras del título envueltas por main.js (solo si hay animación). inline-block permite moverlas;
-   el texto y los renglones quedan exactamente iguales. */
-.ss-portada .ss-palabra { display: inline-block; }
+/* Contenido en una REJILLA (grid) compacta, sin cambiar el orden del HTML:
+     fila 1: logo | insignia (lado a lado desde 480 px; en celulares angostos, uno sobre otro)
+     fila 2: título (todo el ancho)
+     filas 3 y 4: párrafo y, debajo, los botones */
+.ss-portada__contenido {
+  position: relative; z-index: 1;   /* el texto va encima del fondo y del velo */
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  align-items: center; column-gap: 20px; row-gap: 16px;
+}
+@media (min-width: 480px) { .ss-portada__contenido { grid-template-columns: auto minmax(0, 1fr); } }
+.ss-portada__contenido > :is(h1, .ss-portada__texto, .portada__botones) { grid-column: 1 / -1; }
+/* El logo se limita por ALTO y por ancho (así un logo alto, como el de Ownlight, no estira la portada).
+   Con width y height en "auto", el navegador respeta la proporción del logo. */
+.ss-portada__logo { width: auto; height: auto; max-width: 120px; max-height: 80px; margin: 0; }
+@media (min-width: 768px) { .ss-portada__logo { max-width: 140px; max-height: 96px; } }
+.ss-portada__contenido > .ss-insignia { justify-self: start; margin: 0; }
+.ss-portada h1 { max-width: 19ch; margin: 0; font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -.01em; }
+.ss-portada__texto { max-width: 52ch; margin: 0; font-size: 1.15rem; color: var(--verde-noche); }
+.ss-portada .portada__botones { margin-top: 8px; }
+/* Nota: NO se ponen el párrafo y los botones en dos columnas en escritorio. Los botones quedarían en
+   la mitad derecha, donde la sombra es ligera (20 % → 6 %), y los botones blancos con borde no
+   pasarían AA sobre una foto clara. Debajo del párrafo solo cuesta unos 7–36 px de alto. */
 
 /* --- 1-B. Portada ANIMADA con el scroll (solo páginas de división con "ss-portada--foto") ---
    Sin JavaScript, con "reducir movimiento" o al imprimir NO aplica nada de esto: se ve la portada normal.
@@ -1024,7 +1050,7 @@ a:hover { color: var(--verde-boton-hover); }
 
    IDEA (escenario "sticky"):
      • La <section> aparta en la página una altura FIJA: la pantalla visible (100svh menos el menú),
-       o el alto normal de la portada + 40 % de la pantalla si eso es más (main.js lo calcula).
+       o el alto normal de la portada + 25 % de la pantalla si eso es más (main.js lo calcula).
        Esa altura no cambia mientras bajas, así el resto de la página no se mueve.
      • Adentro, el ESCENARIO (.ss-portada__escenario) se queda pegado arriba (position: sticky)
        y su alto baja de "pantalla completa" al alto normal de la portada, EXACTAMENTE 1 px por cada
@@ -1049,6 +1075,7 @@ a:hover { color: var(--verde-boton-hover); }
     height: calc(100vh - var(--portada-tope, 0px));      /* respaldo para navegadores sin "svh" */
     height: var(--portada-alto-inicial, calc(100svh - var(--portada-tope, 0px)));
     padding-block: 0;           /* el relleno ahora lo lleva el escenario */
+    display: block; min-height: 0;   /* sin el centrado flex de la portada normal (movería el escenario) */
     overflow: visible;          /* "overflow: hidden" rompería el sticky */
     overflow-anchor: none;      /* el navegador no intenta "anclar" el scroll a algo de aquí adentro */
   }
@@ -1060,9 +1087,10 @@ a:hover { color: var(--verde-boton-hover); }
     overflow: hidden;           /* recorta la foto con zoom */
     isolation: isolate;         /* la foto (z-index -2) y la sombra (-1) quedan dentro del escenario */
     overflow-anchor: none;
-    padding-block: 56px 72px;   /* el mismo relleno que tiene la portada normal */
+    /* Arriba, el mismo espacio que tiene el contenido en la portada normal (main.js lo mide, porque
+       ahí el contenido puede ir centrado). Abajo no hace falta: el alto lo controla --portada-alto. */
+    padding-block: var(--portada-relleno-arriba, 56px) 0;
   }
-  @media (min-width: 1024px) { .ss-portada--anima .ss-portada__escenario { padding-block: 88px 104px; } }
 
   /* Foto (o marcador): se aleja un poco, de 1.08 a 1 */
   .ss-portada--anima .ss-portada__fondo { transform: scale(calc(1.08 - .08 * var(--ez, 1))); }
@@ -1076,12 +1104,12 @@ a:hover { color: var(--verde-boton-hover); }
     content: ""; position: absolute; inset: 0; z-index: -1;
     background: rgba(var(--portada-sombra), calc(var(--sombra-inicial) + (.66 - var(--sombra-inicial)) * var(--es, 1)));
   }
-  @media (min-width: 900px) {
+  @media (min-width: 1280px) {
     .ss-portada--anima .ss-portada__escenario::before {
       background: linear-gradient(90deg,
         rgba(var(--portada-sombra), calc(var(--sombra-inicial) + (.7  - var(--sombra-inicial)) * var(--es, 1))) 0%,
-        rgba(var(--portada-sombra), calc(var(--sombra-inicial) + (.66 - var(--sombra-inicial)) * var(--es, 1))) 50%,
-        rgba(var(--portada-sombra), calc(var(--sombra-inicial) + (.2  - var(--sombra-inicial)) * var(--es, 1))) 80%,
+        rgba(var(--portada-sombra), calc(var(--sombra-inicial) + (.66 - var(--sombra-inicial)) * var(--es, 1))) 60%,
+        rgba(var(--portada-sombra), calc(var(--sombra-inicial) + (.2  - var(--sombra-inicial)) * var(--es, 1))) 85%,
         rgba(var(--portada-sombra), calc(var(--sombra-inicial) + (.06 - var(--sombra-inicial)) * var(--es, 1))) 100%);
     }
   }
@@ -1097,8 +1125,9 @@ a:hover { color: var(--verde-boton-hover); }
     opacity: var(--o);
     transform: translateY(calc((1 - var(--o)) * 24px));
   }
-  /* Título: main.js lo mueve y escala con transform (técnica FLIP). Cada palabra va en un
-     <span class="ss-palabra"> para poder centrar cada renglón al inicio. */
+  /* Título: main.js lo mueve y escala con transform (técnica FLIP). Al inicio va abajo a la izquierda
+     de lo visible y un poco más chico; el origen 0 0 (esquina de arriba a la izquierda) hace que su
+     borde izquierdo no se mueva. Sin will-change, para que el texto se vea nítido en cada cuadro. */
   .ss-portada--anima h1 { transform-origin: 0 0; }
 }
 
@@ -1546,9 +1575,10 @@ a:hover { color: var(--verde-boton-hover); }
 }
 .sw-pagina .foto__leyenda { background: rgba(20, 30, 42, .85); }       /* leyenda "FOTO: …" */
 .sw-pagina .pie { color: #D3DDE8; }                                    /* texto del pie (sobre casi negro: 12.2:1) */
-/* El logo de SolarWatch es horizontal: se ve mejor un poco más ancho */
-.ss-portada__logo--ancho { width: 220px; }
-@media (min-width: 768px) { .ss-portada__logo--ancho { width: 260px; } }
+/* Los logos de SolarWatch y Geodrill son horizontales: pueden ser un poco más anchos
+   (el alto máximo sigue igual; ver ".ss-portada__logo") */
+.ss-portada__logo--ancho { max-width: 170px; }
+@media (min-width: 768px) { .ss-portada__logo--ancho { max-width: 200px; } }
 
 /* --- SOLARWATCH: "LA TORRE POR DENTRO" ---
    Dibujo decorativo + 6 botones reales colocados encima con porcentajes.
