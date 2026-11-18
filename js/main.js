@@ -571,25 +571,25 @@ if (paginaSolar) {
   // La idea completa está en css/styles.css, sección "1-B. Portada ANIMADA". En resumen:
   //   y = píxeles que la persona ha bajado desde que empieza la portada
   //   PANTALLA = alto visible (100svh menos el menú)   ALTO_FINAL = alto normal de la portada
-  //   D = max(PANTALLA − ALTO_FINAL, 40 % de PANTALLA)  (distancia de la animación). El mínimo de 40 %
-  //       existe porque en muchas pantallas la portada normal es casi tan alta como la pantalla y,
-  //       sin él, la animación duraría unos pocos píxeles (o nada).
-  //   ALTO_INICIAL = ALTO_FINAL + D  (casi siempre, la pantalla visible)
+  //   D = max(PANTALLA − ALTO_FINAL, 25 % de PANTALLA)  (distancia de la animación). El mínimo de 25 %
+  //       solo entra cuando la portada normal es casi tan alta como la pantalla (algunos celulares):
+  //       así la animación nunca dura unos pocos píxeles.
+  //   ALTO_INICIAL = ALTO_FINAL + D  (casi siempre, justo la pantalla visible)
   //   p = y / D, limitado entre 0 y 1  (0 = foto a pantalla completa con solo el título, 1 = portada normal)
   //   Alto del escenario = max(ALTO_FINAL, ALTO_INICIAL − y). Es LINEAL: cada píxel de scroll le quita
   //   un píxel de alto, así su borde de abajo sube a la misma velocidad que la sección siguiente.
   // Lo demás (título, zoom, sombra y aparición del contenido) se calcula con p y curvas suaves.
   // Ajustes fáciles: cada "ventana" dice en qué parte del recorrido (de p = 0 a p = 1) ocurre cada cosa.
   const PORTADA_VENTANAS = {
-    titulo:   [0, 0.75],     // el título viaja del centro (grande) a su lugar normal
+    titulo:   [0, 0.60],     // el título sube de abajo a la izquierda a su lugar normal
     zoom:     [0, 1],        // la foto se aleja de 1.08 a 1 (el 1.08 está en el CSS)
     sombra:   [0.55, 1],     // la sombra pareja se vuelve la sombra normal (cuando el título ya llegó)
-    logo:     [0.30, 0.55],  // aparición escalonada del contenido
-    insignia: [0.40, 0.60],
-    texto:    [0.50, 0.78],
-    botones:  [0.65, 0.92]
+    logo:     [0.30, 0.60],  // aparición escalonada: logo e insignia (quedan ARRIBA del título)...
+    insignia: [0.38, 0.66],
+    texto:    [0.60, 0.85],  // ...párrafo y botones (quedan ABAJO del título): empiezan cuando el
+    botones:  [0.68, 0.94]   //    título ya llegó, para que nunca se encimen
   };
-  const PORTADA_RECORRIDO_MINIMO = 0.4;   // D mínima: 40 % del alto de la pantalla
+  const PORTADA_RECORRIDO_MINIMO = 0.25;  // D mínima: 25 % del alto visible de la pantalla
   const PORTADA_PANTALLA_MINIMA = 420;    // con menos alto visible (px) no se anima: portada normal
   const portadaAnimada = document.querySelector('.ss-portada--foto');
   if (portadaAnimada) iniciarPortadaAnimada(portadaAnimada);
@@ -600,7 +600,7 @@ if (paginaSolar) {
     const barra = document.querySelector('.barra');
     const reducir = window.matchMedia('(prefers-reduced-motion: reduce)');
     // Si falta algo o el navegador es muy viejo, no hacemos nada: se queda la portada normal.
-    if (!escenario || !titulo || !('IntersectionObserver' in window) || !window.requestAnimationFrame) return;
+    if (!escenario || !titulo || typeof window.IntersectionObserver !== 'function' || !window.requestAnimationFrame) return;
 
     // Elementos que aparecen escalonados (y la variable CSS que controla a cada uno)
     const aparecen = [
@@ -614,7 +614,7 @@ if (paginaSolar) {
     let activa = false;        // ¿la animación está encendida?
     let altoInicial = 0, altoFinal = 0, altoPantalla = 0, distancia = 0, inicio = 0, ancho = 0;
     let final = null;          // medidas del título en su lugar normal
-    let palabras = [];
+    let margenTitulo = 56;     // espacio entre el título inicial y el borde de abajo de lo visible
     let pendiente = false;     // ¿ya hay un cuadro (frame) pedido?
     let escuchando = false;
     let ultimoAncho = window.innerWidth, ultimoAlto = window.innerHeight, espera = null;
@@ -624,56 +624,54 @@ if (paginaSolar) {
     function tramo(p, v) { return limitar((p - v[0]) / (v[1] - v[0]), 0, 1); }
     function suave(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
-    // Envuelve cada palabra del título en un <span>, para poder centrar cada renglón al inicio.
-    // El texto no cambia (un lector de pantalla lo lee igual).
-    function envolverPalabras() {
-      if (!titulo.querySelector('.ss-palabra')) {
-        const lista = titulo.textContent.trim().split(/\s+/);
-        titulo.textContent = '';
-        lista.forEach(function (palabra, i) {
-          if (i) titulo.appendChild(document.createTextNode(' '));
-          const span = document.createElement('span');
-          span.className = 'ss-palabra';
-          span.textContent = palabra;
-          titulo.appendChild(span);
-        });
-      }
-      palabras = Array.prototype.slice.call(titulo.querySelectorAll('.ss-palabra'));
+    // Margen de seguridad de abajo del celular (la rayita del iPhone): env(safe-area-inset-bottom)
+    function margenSeguro() {
+      const prueba = document.createElement('div');
+      prueba.style.cssText = 'position:absolute;visibility:hidden;padding-bottom:env(safe-area-inset-bottom, 0px)';
+      document.body.appendChild(prueba);
+      const valor = parseFloat(getComputedStyle(prueba).paddingBottom) || 0;
+      prueba.remove();
+      return valor;
     }
 
     // Quita todo lo que pone la animación: la portada queda normal.
     function limpiar() {
       seccion.classList.remove('ss-portada--anima', 'ss-portada--en-curso');
       titulo.style.transform = '';
-      palabras.forEach(function (pal) { pal.style.transform = ''; });
       aparecen.forEach(function (a) { a.el.style.pointerEvents = ''; });
     }
 
     // MEDIR (solo al iniciar y al cambiar el tamaño de la ventana; nunca durante el scroll).
     // Devuelve false si no hay espacio para animar (por ejemplo, un celular acostado).
     function medir() {
+      // Para medir, la portada vuelve un instante a su alto normal. Si el navegador lo nota, su
+      // "anclaje del scroll" (overflow-anchor) movería la página D píxeles (por ejemplo, al volver
+      // con "atrás"). Lo apagamos mientras medimos y dejamos el scroll exactamente donde estaba.
+      const raiz = document.documentElement, y0 = window.scrollY, anclajeAntes = raiz.style.overflowAnchor;
+      raiz.style.overflowAnchor = 'none';
+      const resultado = medirPortada();
+      void seccion.offsetHeight;                  // aplica el diseño nuevo antes de devolver el anclaje
+      raiz.style.overflowAnchor = anclajeAntes;
+      if (Math.abs(window.scrollY - y0) > 0.5) {
+        const suaveAntes = raiz.style.scrollBehavior;
+        raiz.style.scrollBehavior = 'auto';
+        window.scrollTo(window.scrollX, y0);
+        raiz.style.scrollBehavior = suaveAntes;
+      }
+      return resultado;
+    }
+    function medirPortada() {
       limpiar();
       // 1) Portada normal: su alto (ALTO_FINAL) y dónde queda el título
       const rs = seccion.getBoundingClientRect();
       altoFinal = rs.height;                                    // exacto, con decimales
       const rt = titulo.getBoundingClientRect();
-      // Agrupa las palabras por renglón y mide el renglón más largo
-      const renglones = [];
-      palabras.forEach(function (pal) {
-        const r = pal.getBoundingClientRect();
-        let renglon = renglones.filter(function (x) { return Math.abs(x.arriba - r.top) < 4; })[0];
-        if (!renglon) { renglon = { arriba: r.top, izq: r.left, der: r.right, pals: [] }; renglones.push(renglon); }
-        renglon.izq = Math.min(renglon.izq, r.left);
-        renglon.der = Math.max(renglon.der, r.right);
-        renglon.pals.push(pal);
-      });
-      const anchoMax = Math.max.apply(null, renglones.map(function (x) { return x.der - x.izq; }));
-      // Cuánto hay que correr cada renglón para que quede centrado (al inicio)
-      renglones.forEach(function (x) {
-        x.pals.forEach(function (pal) { pal.corrimiento = (anchoMax - (x.der - x.izq)) / 2; });
-      });
-      final = { x: rt.left - rs.left, y: rt.top - rs.top, ancho: anchoMax, alto: rt.height,
+      final = { x: rt.left - rs.left, y: rt.top - rs.top, ancho: rt.width, alto: rt.height,
                 fuente: parseFloat(getComputedStyle(titulo).fontSize) };
+      // Dónde empieza el contenido (logo) dentro de la portada normal. En la portada animada el
+      // escenario usa exactamente ese relleno arriba, así todo queda en el mismo lugar al final.
+      const contenido = titulo.parentElement.getBoundingClientRect();
+      seccion.style.setProperty('--portada-relleno-arriba', (contenido.top - rs.top) + 'px');
 
       // 2) Portada animada: el escenario se pega justo debajo del menú
       const tope = barra ? barra.getBoundingClientRect().height : 0;   // exacto (puede tener decimales)
@@ -683,20 +681,29 @@ if (paginaSolar) {
       altoPantalla = seccion.getBoundingClientRect().height;    // 100svh − menú (lo pone el CSS)
       // Pantalla muy bajita (celular acostado): no hay espacio para la foto a pantalla completa.
       if (altoPantalla < PORTADA_PANTALLA_MINIMA) { limpiar(); return false; }
-      // D = lo que le sobra a la pantalla sobre la portada normal, pero nunca menos del 40 % de la
-      // pantalla. En muchas pantallas (laptop de 800 px, celulares) la portada normal es MÁS alta que
-      // la pantalla; ahí el escenario empieza más alto que la pantalla (lo de abajo queda fuera de
-      // vista) y la foto se ve a pantalla completa con solo el título igual.
+      // D = lo que le sobra a la pantalla sobre la portada normal, pero nunca menos del 25 % de la
+      // pantalla (si no, la animación sería demasiado corta). Si la portada normal es casi tan alta
+      // como la pantalla (pasa en algunos celulares), el escenario empieza un poco MÁS alto que la
+      // pantalla: lo de abajo queda fuera de vista y la foto se ve igual a pantalla completa.
       distancia = Math.max(altoPantalla - altoFinal, Math.round(PORTADA_RECORRIDO_MINIMO * altoPantalla));
       altoInicial = altoFinal + distancia;
       seccion.style.setProperty('--portada-alto-inicial', altoInicial + 'px');
       ancho = seccion.clientWidth;
       inicio = seccion.getBoundingClientRect().top + window.scrollY - tope;
 
-      // Tamaño del título al inicio: clamp(2.6rem, 8vw, 6rem), pero sin salirse del escenario
+      // Título al inicio: abajo a la IZQUIERDA de la parte visible de la pantalla.
+      //   Tamaño: clamp(2rem, 4.5vw, 3.75rem) en tableta y escritorio; clamp(1.75rem, 8vw, 2.5rem) en celular.
+      //   Borde de abajo: 56 px sobre el borde de abajo de lo visible (36 px en celular), más el margen
+      //   seguro del iPhone. Su borde izquierdo es el del contenedor (el mismo del logo), igual que al final.
+      // innerWidth y matchMedia cuentan la barra de scroll, igual que "vw" y los @media del CSS
+      const vw = window.innerWidth;
       const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-      const objetivo = limitar(0.08 * document.documentElement.clientWidth, 2.6 * rem, 6 * rem);
-      final.escala = Math.min(objetivo / final.fuente, (ancho - 32) / final.ancho, (altoPantalla - 32) / final.alto);
+      const celular = window.matchMedia('(max-width: 767px)').matches;
+      const objetivo = celular ? limitar(0.08 * vw, 1.75 * rem, 2.5 * rem) : limitar(0.045 * vw, 2 * rem, 3.75 * rem);
+      margenTitulo = (celular ? 36 : 56) + margenSeguro();
+      // La escala nunca deja que el título se salga por la derecha ni por arriba de lo visible
+      final.escala = Math.min(objetivo / final.fuente, (ancho - 2 * final.x) / final.ancho,
+                              (altoPantalla - margenTitulo - 24) / final.alto);
       return true;
     }
 
@@ -715,23 +722,23 @@ if (paginaSolar) {
         seccion.style.setProperty(a.variable, o.toFixed(4));
         a.el.style.pointerEvents = o < 1 ? 'none' : '';     // no se puede tocar algo que aún no se ve
       });
-      // Título (FLIP): interpolamos su centro y su escala entre "centrado y grande" y su lugar normal
+      // Título (FLIP): interpolamos su borde de ABAJO y su escala entre "abajo a la izquierda" y su
+      // lugar normal. El borde izquierdo no se mueve (transform-origin: 0 0 en el CSS).
       const t = suave(tramo(p, PORTADA_VENTANAS.titulo));
       if (t >= 1) {
         titulo.style.transform = '';
-        palabras.forEach(function (pal) { pal.style.transform = ''; });
       } else {
         const escala = final.escala + (1 - final.escala) * t;
-        const cx = ancho / 2 + (final.x + final.ancho / 2 - ancho / 2) * t;
-        // Al inicio, el centro de la parte VISIBLE del escenario (puede ser más alto que la pantalla)
-        const cy0 = Math.min(alto, altoPantalla) / 2;
-        const cy = cy0 + (final.y + final.alto / 2 - cy0) * t;
-        const tx = cx - escala * final.ancho / 2 - final.x;
-        const ty = cy - escala * final.alto / 2 - final.y;
-        titulo.style.transform = 'translate(' + tx.toFixed(2) + 'px, ' + ty.toFixed(2) + 'px) scale(' + escala.toFixed(4) + ')';
-        palabras.forEach(function (pal) {
-          pal.style.transform = pal.corrimiento ? 'translateX(' + (pal.corrimiento * (1 - t)).toFixed(2) + 'px)' : '';
-        });
+        // Las medidas son desde el borde de arriba del escenario (pegado debajo del menú).
+        // Lo VISIBLE es lo menor entre el alto del escenario y la pantalla: el escenario puede ser más alto.
+        const visible = Math.min(alto, altoPantalla);
+        const abajoInicial = altoPantalla - margenTitulo;
+        const abajoFinal = final.y + final.alto;
+        // Mientras la portada se encoge, el título nunca baja más allá de "margen sobre el borde visible":
+        // si el borde de abajo lo alcanza, el título sube con él.
+        const abajo = Math.min(abajoInicial + (abajoFinal - abajoInicial) * t, visible - margenTitulo);
+        const ty = abajo - escala * final.alto - final.y;
+        titulo.style.transform = 'translateY(' + ty.toFixed(2) + 'px) scale(' + escala.toFixed(4) + ')';
       }
       seccion.classList.toggle('ss-portada--en-curso', p < 1);
     }
@@ -739,12 +746,35 @@ if (paginaSolar) {
       if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); }
     }
 
+    // ANCLA EN LA DIRECCIÓN (por ejemplo "geodrill.html#contacto-empresa"): el navegador calcula a dónde
+    // bajar MUY temprano, cuando la portada todavía tiene su alto normal (o la letra aún no carga).
+    // Al animarse, la portada crece D píxeles y el destino quedaría corrido. Por eso, mientras la página
+    // carga, volvemos a alinear el ancla cada vez que medimos. Solo en una visita nueva (no al recargar
+    // ni con "atrás", donde el navegador recuerda el scroll) y solo si la persona no ha movido la página.
+    const navegacion = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    let ancla = null;
+    try { ancla = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null; } catch (e) { ancla = null; }
+    let alinearAncla = !!ancla && !seccion.contains(ancla) && navegacion.type !== 'reload' && navegacion.type !== 'back_forward';
+    function soltarAncla() { alinearAncla = false; }
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (evento) {
+      window.addEventListener(evento, soltarAncla, { once: true, passive: true });
+    });
+    window.addEventListener('load', function () { setTimeout(soltarAncla, 1000); });   // la carga ya terminó
+
     // Enciende o apaga la animación según las preferencias y el tamaño actual
     function configurar() {
-      if (reducir.matches) { activa = false; limpiar(); return; }
-      envolverPalabras();
-      activa = medir();
-      if (activa) pintar();     // primer cuadro de inmediato: sin parpadeo ni saltos
+      if (reducir.matches) { activa = false; limpiar(); }
+      else {
+        activa = medir();
+        if (activa) pintar();     // primer cuadro de inmediato: sin parpadeo ni saltos
+      }
+      if (alinearAncla) {
+        const raiz = document.documentElement, antes = raiz.style.scrollBehavior;
+        raiz.style.scrollBehavior = 'auto';    // de inmediato (también corta el desplazamiento suave viejo)
+        ancla.scrollIntoView({ block: 'start' });
+        raiz.style.scrollBehavior = antes;
+        pintar();
+      }
     }
 
     // El scroll solo se escucha mientras la portada está cerca de la pantalla
