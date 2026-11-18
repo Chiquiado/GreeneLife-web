@@ -137,24 +137,26 @@ Algunas fotos son **fotos libres** de Wikimedia Commons (dominio público, CC0 o
 - Cada foto libre está anotada en `assets/fotos/CREDITOS.md` (archivo, título, autor, enlace, licencia y fecha). Si agregas, cambias o quitas una, actualiza ese registro.
 - Las fotos **CC BY** exigen dar crédito visible: está en `creditos-imagenes.html` (enlace "Créditos de imágenes" en el pie de todas las páginas). Si quitas o cambias una foto CC BY, actualiza también esa página.
 - Las fotos de las tarjetas llevan la etiqueta visible **"Imagen ilustrativa"** (clase `foto-ilustrativa`) porque no son trabajos de GreatLife. Cuando tengan fotos propias, quita la etiqueta.
-- Portadas de las divisiones: la foto va a todo lo ancho con una sombra oscura (clase `ss-portada--foto`) y el texto en blanco. La sombra es la misma en todas las páginas (la de SolarStrom: verde casi negro, que se ve neutro; variable `--portada-sombra` en `css/styles.css`), así la foto no se tiñe con el color de cada división: 66 % en celular y tableta, y en escritorio un degradado de 70 % a la izquierda a 6 % a la derecha. Con eso el texto blanco pasa AA aunque la foto sea blanca. No le pongas filtros, mezclas ni fondos de color a la foto. Mientras una portada no tiene foto, su marcador es gris neutro oscuro (no del color de la página). La portada del inicio (`index.html`, clase `.portada`) usa la misma sombra neutra; ahí la etiqueta de arriba del título va en verde muy pálido (`#d9f2c6`) para pasar AA. Medidas: 1920 × 1080 px, JPG, idealmente menos de 350 KB.
+- Portadas de las divisiones: la foto va a todo lo ancho con una sombra oscura (clase `ss-portada--foto`) y el texto en blanco. La sombra es la misma en todas las páginas (la de SolarStrom: verde casi negro, que se ve neutro; variable `--portada-sombra` en `css/styles.css`), así la foto no se tiñe con el color de cada división: 66 % pareja hasta 1279 px de ancho, y desde 1280 px un degradado: 70 % a la izquierda, 66 % hasta el 60 % del ancho (ahí terminan el título, el párrafo y los botones) y luego baja hasta 6 % a la derecha. Con eso el texto blanco pasa AA aunque la foto sea blanca. No le pongas filtros, mezclas ni fondos de color a la foto. Mientras una portada no tiene foto, su marcador es gris neutro oscuro (no del color de la página). La portada del inicio (`index.html`, clase `.portada`) usa la misma sombra neutra; ahí la etiqueta de arriba del título va en verde muy pálido (`#d9f2c6`) para pasar AA. Medidas: 1920 × 1080 px, JPG, idealmente menos de 350 KB.
 
 En `solarstrom.html`, las fotos 7 a 10 van en las tarjetas de "Soluciones": cambia cada `<div class="foto ss-solucion__foto">…</div>` por `<img class="foto-real ss-solucion__foto" src="assets/fotos/…" alt="…" loading="lazy" width="1200" height="900">`.
 
 ### Animación de las portadas
 Las 7 páginas de división (no el inicio, la historia, el aviso de privacidad ni los créditos) tienen una portada que se anima al bajar con el scroll:
 
-- **Al abrir la página:** la foto ocupa toda la pantalla debajo del menú y solo se ve el título, grande y centrado.
-- **Al bajar:** la portada se encoge hasta su alto normal, el título viaja a su lugar, aparecen el logo, la insignia, el texto y los botones (uno tras otro), la foto se aleja un poco (zoom 1.08 → 1) y la sombra pareja se vuelve la sombra normal.
+- **Al abrir la página:** la foto ocupa toda la pantalla debajo del menú y solo se ve el título, abajo a la izquierda: a 56 px del borde de abajo de la pantalla (36 px en celular), alineado con el margen del contenido. Tamaño: clamp(2rem, 4.5vw, 3.75rem) en tableta y escritorio, clamp(1.75rem, 8vw, 2.5rem) en celular.
+- **Al bajar:** la portada se encoge hasta su alto normal, el título sube a su lugar, aparecen el logo y la insignia (arriba del título) y después el texto y los botones (abajo), sin encimarse nunca, la foto se aleja un poco (zoom 1.08 → 1) y la sombra pareja se vuelve la sombra normal.
 - **Al subir:** todo regresa. La animación sigue al dedo o la rueda del mouse; no hay saltos ni scroll "secuestrado".
+- **Alto final de la portada (la normal):** lo que pida el contenido, pero al menos clamp(480px, 62svh, 680px) en tableta y escritorio (unos 500–590 px en una laptop de 800 px y 670 px en 1920 × 1080). En celular manda el contenido. Para que quepa, el logo va al lado de la insignia y se limita por alto (96 px; 80 px en celular), y los rellenos son más cortos (48/56 px).
 - **El estado final es idéntico a la portada normal.** Sin JavaScript, con "reducir movimiento" activado en el sistema, al imprimir o en pantallas de menos de 420 px de alto, se ve la portada normal desde el principio.
 
 Dónde está y cómo ajustarla:
 
 | Qué | Dónde |
 |---|---|
-| Distancia de la animación (mínimo 40 % de la pantalla) | `PORTADA_RECORRIDO_MINIMO` en `js/main.js` |
+| Distancia de la animación D = pantalla visible − alto final, con mínimo de 25 % de la pantalla (unos 180–340 px) | `PORTADA_RECORRIDO_MINIMO` en `js/main.js` |
 | Cuándo aparece cada cosa (de 0 = inicio a 1 = final) | `PORTADA_VENTANAS` en `js/main.js` |
+| Tamaño y posición del título al inicio (clamp y margen de 56 / 36 px) | función `medirPortada()` en `js/main.js` |
 | Zoom inicial de la foto (1.08) | sección "1-B. Portada ANIMADA" en `css/styles.css` |
 | Sombra pareja del inicio (62 %) | `--sombra-inicial` en la misma sección. No la bajes de .62: con una foto blanca el título dejaría de pasar AA |
 
