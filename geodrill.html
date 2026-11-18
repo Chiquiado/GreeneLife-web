@@ -179,33 +179,32 @@
     <!-- =================================================================
          1. PORTADA (estilo claro, con foto de fondo)
          ================================================================= -->
-    <section class="ss-portada" aria-labelledby="geodrill-titulo">
-      <!-- FONDO DE LA PORTADA — REEMPLAZAR con foto real. Cambia este <div> por:
-           <img class="ss-portada__fondo" src="assets/fotos/geodrill-portada.jpg" alt="" fetchpriority="high">
-           (alt vacío porque es decorativa; NO lleva loading="lazy" porque es lo primero que se ve).
-           Encima hay un velo arena muy claro (CSS ".gd-pagina .ss-portada::before") para que el texto oscuro siempre se lea. -->
-      <div class="ss-portada__fondo ss-portada__fondo--marcador" aria-hidden="true"></div>
+    <section class="ss-portada ss-portada--foto" aria-labelledby="geodrill-titulo">
+      <!-- FONDO DE LA PORTADA: foto libre assets/fotos/geodrill-portada.jpg (1920 × 1080 px; origen y licencia en assets/fotos/CREDITOS.md).
+           alt vacío porque es decorativa; NO lleva loading="lazy" porque es lo primero que se ve.
+           Encima hay una sombra oscura suave (CSS ".ss-portada--foto::before") para que el texto BLANCO
+           siempre se lea; los botones con borde usan "boton--borde-claro" (blancos) por el fondo oscuro. -->
+      <img class="ss-portada__fondo" src="assets/fotos/geodrill-portada.jpg" alt="" width="1920" height="1080" fetchpriority="high">
 
       <div class="contenedor ss-portada__contenido">
-        <img class="ss-portada__logo ss-portada__logo--ancho" src="assets/empresas/geodrill.png" alt="Geodrill" width="420" height="192">
+        <!-- Logo para fondo oscuro: sin fondo blanco y con lo gris u oscuro en blanco (copia de assets/empresas/geodrill.png, que sigue igual en el resto del sitio) -->
+        <img class="ss-portada__logo ss-portada__logo--ancho" src="assets/empresas/geodrill-claro.png" alt="Geodrill" width="420" height="192">
         <span class="ss-insignia">Una empresa GreatLife</span>
-        <h1 id="geodrill-titulo">Todo para una minería <span class="ss-marcador">segura, cómoda y efectiva</span></h1>
+        <h1 id="geodrill-titulo">Todo para una minería segura, cómoda y efectiva</h1>
         <p class="ss-portada__texto">Geodrill es la unidad de GreatLife dedicada a la proveeduría para la industria minera: desde brocas para fracturar y remover roca hasta refacciones, consumibles y equipo de seguridad.</p>
         <div class="portada__botones">
           <a class="boton boton--principal" href="#productos">
             Ver productos
             <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
           </a>
-          <a class="boton boton--borde" href="https://wa.me/524491835772"
+          <a class="boton boton--borde-claro" href="https://wa.me/524491835772"
              data-whatsapp="Hola GreatLife, me interesa una cotización de Geodrill." target="_blank" rel="noopener">
             <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Cotizar por WhatsApp
           </a>
-          <a class="boton boton--borde" href="index.html#empresas">Regresar</a>
+          <a class="boton boton--borde-claro" href="index.html#empresas">Regresar</a>
         </div>
       </div>
-
-      <span class="foto__leyenda ss-portada__leyenda">FOTO: operación minera a cielo abierto</span>
     </section>
 
     <!-- =================================================================
@@ -586,9 +585,12 @@
         <!-- Banda de las brocas, con espacio para foto.
              CONFIRMAR con el dueño: si las brocas son de varios diámetros o tipos (no se menciona). -->
         <div class="gd-brocas ss-aparece">
-          <!-- REEMPLAZAR: foto (assets/fotos/geodrill-catalogo.jpg). Cambia este <div> por:
-               <img class="foto-real gd-brocas__foto" src="assets/fotos/geodrill-catalogo.jpg" alt="(describe la foto)" loading="lazy" width="1200" height="900"> -->
-          <div class="foto gd-brocas__foto"><span class="foto__leyenda">FOTO: catálogo de brocas y refacciones</span></div>
+          <!-- Foto libre: assets/fotos/geodrill-catalogo.jpg (origen y licencia en assets/fotos/CREDITOS.md).
+               Lleva la etiqueta "Imagen ilustrativa" porque NO es un trabajo de GreatLife. -->
+          <div class="foto-ilustrativa gd-brocas__foto">
+            <img src="assets/fotos/geodrill-catalogo.jpg" alt="Brocas de diamante vistas de cerca" loading="lazy" width="1200" height="900">
+            <span class="foto-ilustrativa__etiqueta">Imagen ilustrativa</span>
+          </div>
           <div class="gd-brocas__texto">
             <span class="etiqueta">Brocas</span>
             <h3>Brocas para fracturar y remover roca</h3>

@@ -172,31 +172,33 @@
     <!-- =================================================================
          1. PORTADA (estilo claro, con foto de fondo)
          ================================================================= -->
-    <section class="ss-portada" aria-labelledby="insumos-titulo">
-      <!-- FONDO DE LA PORTADA — REEMPLAZAR con foto real. Cambia este <div> por:
-           <img class="ss-portada__fondo" src="assets/fotos/insumos-portada.jpg" alt="" fetchpriority="high">
+    <section class="ss-portada ss-portada--foto" aria-labelledby="insumos-titulo">
+      <!-- FONDO DE LA PORTADA — REEMPLAZAR con foto real (1920 × 1080 px, JPG). Cambia este <div> por:
+           <img class="ss-portada__fondo" src="assets/fotos/insumos-portada.jpg" alt="" width="1920" height="1080" fetchpriority="high">
            (alt vacío porque es decorativa; NO lleva loading="lazy" porque es lo primero que se ve).
-           Encima hay un velo rosa muy claro (CSS ".im-pagina .ss-portada::before") para que el texto oscuro siempre se lea. -->
+           Encima hay una sombra oscura suave (CSS ".ss-portada--foto::before") para que el texto BLANCO siempre se lea.
+           Anota el origen y la licencia de la foto en assets/fotos/CREDITOS.md. -->
       <div class="ss-portada__fondo ss-portada__fondo--marcador" aria-hidden="true"></div>
 
       <div class="contenedor ss-portada__contenido">
         <!-- REEMPLAZAR con el logo de la línea médica y veterinaria: assets/empresas/insumos-medicos.png
              (por ahora se usa el logo de GreatLife; al cambiarlo, ajusta width/height y el alt) -->
-        <img class="ss-portada__logo" src="assets/logo.png" alt="GreatLife" width="691" height="600">
+        <!-- Logo para fondo oscuro: sin fondo blanco y con lo gris u oscuro en blanco (copia de assets/logo.png, que sigue igual en el resto del sitio) -->
+        <img class="ss-portada__logo" src="assets/logo-claro.png" alt="GreatLife" width="683" height="600">
         <span class="ss-insignia">Una empresa GreatLife</span>
-        <h1 id="insumos-titulo">Distribuidora médica <span class="ss-marcador">y veterinaria</span></h1>
+        <h1 id="insumos-titulo">Distribuidora médica y veterinaria</h1>
         <p class="ss-portada__texto">GreatLife distribuye productos e insumos para la industria médica y veterinaria, y ofrece inyectores sin aguja para personas con diabetes.</p>
         <div class="portada__botones">
           <a class="boton boton--principal" href="#inyectores">
             Conocer el inyector
             <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
           </a>
-          <a class="boton boton--borde" href="https://wa.me/524491835772"
+          <a class="boton boton--borde-claro" href="https://wa.me/524491835772"
              data-whatsapp="Hola GreatLife, quiero información de la línea médica y veterinaria." target="_blank" rel="noopener">
             <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Preguntar por WhatsApp
           </a>
-          <a class="boton boton--borde" href="index.html#empresas">Regresar</a>
+          <a class="boton boton--borde-claro" href="index.html#empresas">Regresar</a>
         </div>
       </div>
 

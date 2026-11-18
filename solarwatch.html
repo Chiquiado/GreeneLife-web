@@ -171,33 +171,32 @@
     <!-- =================================================================
          1. PORTADA (estilo claro, con foto de fondo)
          ================================================================= -->
-    <section class="ss-portada" aria-labelledby="solarwatch-titulo">
-      <!-- FONDO DE LA PORTADA — REEMPLAZAR con foto real. Cambia este <div> por:
-           <img class="ss-portada__fondo" src="assets/fotos/solarwatch-portada.jpg" alt="" fetchpriority="high">
-           (alt vacío porque es decorativa; NO lleva loading="lazy" porque es lo primero que se ve).
-           Encima hay un velo gris azulado muy claro (CSS ".sw-pagina .ss-portada::before") para que el texto oscuro siempre se lea. -->
-      <div class="ss-portada__fondo ss-portada__fondo--marcador" aria-hidden="true"></div>
+    <section class="ss-portada ss-portada--foto" aria-labelledby="solarwatch-titulo">
+      <!-- FONDO DE LA PORTADA: foto libre assets/fotos/solarwatch-portada.jpg (1920 × 1080 px; origen y licencia en assets/fotos/CREDITOS.md).
+           alt vacío porque es decorativa; NO lleva loading="lazy" porque es lo primero que se ve.
+           Encima hay una sombra oscura suave (CSS ".ss-portada--foto::before") para que el texto BLANCO
+           siempre se lea; los botones con borde usan "boton--borde-claro" (blancos) por el fondo oscuro. -->
+      <img class="ss-portada__fondo" src="assets/fotos/solarwatch-portada.jpg" alt="" width="1920" height="1080" fetchpriority="high">
 
       <div class="contenedor ss-portada__contenido">
-        <img class="ss-portada__logo ss-portada__logo--ancho" src="assets/empresas/solarwatch.png" alt="SolarWatch" width="420" height="265">
+        <!-- Logo para fondo oscuro: sin fondo blanco y con lo gris u oscuro en blanco (copia de assets/empresas/solarwatch.png, que sigue igual en el resto del sitio) -->
+        <img class="ss-portada__logo ss-portada__logo--ancho" src="assets/empresas/solarwatch-claro.png" alt="SolarWatch" width="420" height="265">
         <span class="ss-insignia">Una empresa GreatLife</span>
-        <h1 id="solarwatch-titulo">Vigilancia que se alimenta <span class="ss-marcador">del sol</span></h1>
+        <h1 id="solarwatch-titulo">Vigilancia que se alimenta del sol</h1>
         <p class="ss-portada__texto">SolarWatch es la empresa de GreatLife que da seguridad a la industria, el campo y las minas mediante sistemas de monitoreo energizados con electricidad solar.</p>
         <div class="portada__botones">
           <a class="boton boton--principal" href="#torre">
             Conocer la torre
             <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
           </a>
-          <a class="boton boton--borde" href="https://wa.me/524491835772"
+          <a class="boton boton--borde-claro" href="https://wa.me/524491835772"
              data-whatsapp="Hola GreatLife, me interesa una cotización de SolarWatch." target="_blank" rel="noopener">
             <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Cotizar por WhatsApp
           </a>
-          <a class="boton boton--borde" href="index.html#empresas">Regresar</a>
+          <a class="boton boton--borde-claro" href="index.html#empresas">Regresar</a>
         </div>
       </div>
-
-      <span class="foto__leyenda ss-portada__leyenda">FOTO: torre de vigilancia solar en el campo</span>
     </section>
 
     <!-- =================================================================

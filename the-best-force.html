@@ -168,29 +168,31 @@
     <!-- =================================================================
          1. PORTADA (estilo claro, con foto de fondo)
          ================================================================= -->
-    <section class="ss-portada" aria-labelledby="tbf-titulo">
-      <!-- FONDO DE LA PORTADA — REEMPLAZAR con foto real. Cambia este <div> por:
-           <img class="ss-portada__fondo" src="assets/fotos/the-best-force-portada.jpg" alt="" fetchpriority="high">
+    <section class="ss-portada ss-portada--foto" aria-labelledby="tbf-titulo">
+      <!-- FONDO DE LA PORTADA — REEMPLAZAR con foto real (1920 × 1080 px, JPG). Cambia este <div> por:
+           <img class="ss-portada__fondo" src="assets/fotos/the-best-force-portada.jpg" alt="" width="1920" height="1080" fetchpriority="high">
            (alt vacío porque es decorativa; NO lleva loading="lazy" porque es lo primero que se ve).
-           Encima hay un velo lavanda muy claro (CSS ".tbf-pagina .ss-portada::before") para que el texto oscuro siempre se lea. -->
+           Encima hay una sombra oscura suave (CSS ".ss-portada--foto::before") para que el texto BLANCO siempre se lea.
+           Anota el origen y la licencia de la foto en assets/fotos/CREDITOS.md. -->
       <div class="ss-portada__fondo ss-portada__fondo--marcador" aria-hidden="true"></div>
 
       <div class="contenedor ss-portada__contenido">
-        <img class="ss-portada__logo" src="assets/empresas/the-best-force.png" alt="The Best Force" width="420" height="302">
+        <!-- Logo para fondo oscuro: sin fondo blanco y con lo gris u oscuro en blanco (copia de assets/empresas/the-best-force.png, que sigue igual en el resto del sitio) -->
+        <img class="ss-portada__logo" src="assets/empresas/the-best-force-claro.png" alt="The Best Force" width="420" height="302">
         <span class="ss-insignia">Una empresa GreatLife</span>
-        <h1 id="tbf-titulo">Energía bien gestionada, <span class="ss-marcador">costos más bajos</span></h1>
+        <h1 id="tbf-titulo">Energía bien gestionada, costos más bajos</h1>
         <p class="ss-portada__texto">The Best Force es la empresa hermana de GreatLife dedicada a la eficiencia energética y la sostenibilidad: tecnología para gestionar la energía y reducir los costos operativos de negocios y empresas.</p>
         <div class="portada__botones">
           <a class="boton boton--principal" href="#soluciones">
             Conocer soluciones
             <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
           </a>
-          <a class="boton boton--borde" href="https://wa.me/524491835772"
+          <a class="boton boton--borde-claro" href="https://wa.me/524491835772"
              data-whatsapp="Hola GreatLife, me interesa una cotización de The Best Force." target="_blank" rel="noopener">
             <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Cotizar por WhatsApp
           </a>
-          <a class="boton boton--borde" href="index.html#empresas">Regresar</a>
+          <a class="boton boton--borde-claro" href="index.html#empresas">Regresar</a>
         </div>
       </div>
 

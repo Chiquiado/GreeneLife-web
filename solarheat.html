@@ -171,33 +171,32 @@
     <!-- =================================================================
          1. PORTADA (estilo claro, con foto de fondo)
          ================================================================= -->
-    <section class="ss-portada" aria-labelledby="solarheat-titulo">
-      <!-- FONDO DE LA PORTADA — REEMPLAZAR con foto real. Cambia este <div> por:
-           <img class="ss-portada__fondo" src="assets/fotos/solarheat-portada.jpg" alt="" fetchpriority="high">
-           (alt vacío porque es decorativa; NO lleva loading="lazy" porque es lo primero que se ve).
-           Encima hay un velo blanco (CSS ".ss-portada::before") para que el texto oscuro siempre se lea. -->
-      <div class="ss-portada__fondo ss-portada__fondo--marcador" aria-hidden="true"></div>
+    <section class="ss-portada ss-portada--foto" aria-labelledby="solarheat-titulo">
+      <!-- FONDO DE LA PORTADA: foto libre assets/fotos/solarheat-portada.jpg (1920 × 1080 px; origen y licencia en assets/fotos/CREDITOS.md).
+           alt vacío porque es decorativa; NO lleva loading="lazy" porque es lo primero que se ve.
+           Encima hay una sombra oscura suave (CSS ".ss-portada--foto::before") para que el texto BLANCO
+           siempre se lea; los botones con borde usan "boton--borde-claro" (blancos) por el fondo oscuro. -->
+      <img class="ss-portada__fondo" src="assets/fotos/solarheat-portada.jpg" alt="" width="1920" height="1080" fetchpriority="high">
 
       <div class="contenedor ss-portada__contenido">
-        <img class="ss-portada__logo" src="assets/empresas/solarheat.png" alt="SolarHeat" width="376" height="420">
+        <!-- Logo para fondo oscuro: sin fondo blanco y con lo gris u oscuro en blanco (copia de assets/empresas/solarheat.png, que sigue igual en el resto del sitio) -->
+        <img class="ss-portada__logo" src="assets/empresas/solarheat-claro.png" alt="SolarHeat" width="376" height="420">
         <span class="ss-insignia">Una empresa GreatLife</span>
-        <h1 id="solarheat-titulo">Agua caliente y vapor con <span class="ss-marcador">la energía del sol</span></h1>
+        <h1 id="solarheat-titulo">Agua caliente y vapor con la energía del sol</h1>
         <p class="ss-portada__texto">SolarHeat es la unidad de GreatLife que calienta agua y produce vapor usando la radiación solar como combustible, para casas, comercios e industrias.</p>
         <div class="portada__botones">
           <a class="boton boton--principal" href="#soluciones">
             Conocer soluciones
             <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
           </a>
-          <a class="boton boton--borde" href="https://wa.me/524491835772"
+          <a class="boton boton--borde-claro" href="https://wa.me/524491835772"
              data-whatsapp="Hola GreatLife, me interesa una cotización de SolarHeat." target="_blank" rel="noopener">
             <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Cotizar por WhatsApp
           </a>
-          <a class="boton boton--borde" href="index.html#empresas">Regresar</a>
+          <a class="boton boton--borde-claro" href="index.html#empresas">Regresar</a>
         </div>
       </div>
-
-      <span class="foto__leyenda ss-portada__leyenda">FOTO: calentadores solares instalados en un techo</span>
     </section>
 
     <!-- =================================================================
@@ -528,8 +527,12 @@
 
           <!-- CONFIRMAR con el dueño: tipos de hornos solares, usos y para quién -->
           <article class="ss-solucion ss-aparece">
-            <!-- REEMPLAZAR: foto (assets/fotos/solarheat-hornos.jpg) -->
-            <div class="foto ss-solucion__foto"><span class="foto__leyenda">FOTO: horno solar</span></div>
+            <!-- Foto libre: assets/fotos/solarheat-hornos.jpg (origen y licencia en assets/fotos/CREDITOS.md).
+                 Lleva la etiqueta "Imagen ilustrativa" porque NO es un trabajo de GreatLife. -->
+            <div class="foto-ilustrativa ss-solucion__foto">
+              <img src="assets/fotos/solarheat-hornos.jpg" alt="Horno solar con reflector parabólico" loading="lazy" width="1200" height="900">
+              <span class="foto-ilustrativa__etiqueta">Imagen ilustrativa</span>
+            </div>
             <h3>Hornos solares</h3>
             <ul class="lista-check">
               <li>Usan la radiación del sol para generar calor</li>
