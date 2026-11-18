@@ -934,7 +934,7 @@ a:hover { color: var(--verde-boton-hover); }
 
 /* --- 1. Portada clara con foto de fondo ---
    Capas, de atrás hacia adelante:
-     1) .ss-portada__fondo  → la foto (o, mientras no haya, el marcador menta con rayas)
+     1) .ss-portada__fondo  → la foto (o, mientras no haya, el marcador con rayas; gris neutro en las portadas oscuras)
      2) .ss-portada::before → velo blanco semitransparente, para que el texto oscuro pase AA
                               aunque la foto sea oscura (peor caso: negro bajo el velo → 10:1)
      3) .ss-portada__contenido → logo, título, texto y botones */
@@ -968,12 +968,14 @@ a:hover { color: var(--verde-boton-hover); }
 /* Portada con FOTO REAL a todo lo ancho (clase "ss-portada--foto" en la <section>).
    La foto se ve completa y nítida, con una sombra oscura suave encima (más fuerte a la izquierda,
    donde está el texto, y casi nada a la derecha) y el texto en BLANCO.
-   La sombra usa el color MÁS OSCURO de cada página (variable --portada-sombra, en formato "R, G, B";
-   se cambia por página más abajo con .sh-pagina, .ol-pagina, etc.).
-   Contraste: con la sombra al 66 % detrás del texto, el blanco pasa AA (4.5:1) aunque la foto
-   de atrás sea totalmente blanca, con cualquiera de los colores de las páginas (peor caso: Ownlight, 64 %).
+   La sombra es la MISMA en todas las páginas: un verde casi negro, tan oscuro que se ve neutro
+   (variable --portada-sombra, en formato "R, G, B"). NO se cambia por página: así la foto conserva
+   sus colores naturales y no se tiñe con el color de cada división. Ninguna página le pone filtros,
+   mezclas (mix-blend-mode) ni fondos de color a la foto.
+   Contraste: con la sombra al 66 % detrás del texto, el blanco pasa AA (unos 6:1) aunque la foto
+   de atrás sea totalmente blanca.
    El selector lleva ".ss-pagina" delante para ganarle a los velos claros de cada página. */
-.ss-portada--foto { --portada-sombra: 8, 22, 18; }                      /* SolarStrom: verde casi negro */
+.ss-portada--foto { --portada-sombra: 8, 22, 18; }   /* todas las páginas: verde casi negro, neutro */
 .ss-pagina .ss-portada.ss-portada--foto::before {
   background: rgba(var(--portada-sombra), .66);                          /* celular y tableta: el texto ocupa todo el ancho */
 }
@@ -986,13 +988,13 @@ a:hover { color: var(--verde-boton-hover); }
 }
 .ss-portada--foto :is(h1, .ss-portada__texto) { color: var(--blanco); text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
 .ss-portada--foto .ss-portada__logo { filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .45)); }
-/* Color de la sombra en cada página (el más oscuro de su paleta) */
-.sh-pagina .ss-portada--foto { --portada-sombra: 59, 30, 16; }          /* SolarHeat: café muy oscuro (--cafe-noche) */
-.ol-pagina .ss-portada--foto { --portada-sombra: 14, 42, 71; }          /* Ownlight: casi marino (--ol-marino) */
-.sw-pagina .ss-portada--foto { --portada-sombra: 20, 30, 42; }          /* SolarWatch: casi negro azulado (--sw-noche) */
-.tbf-pagina .ss-portada--foto { --portada-sombra: 23, 21, 51; }         /* The Best Force: casi negro índigo (--tbf-noche) */
-.gd-pagina .ss-portada--foto { --portada-sombra: 30, 28, 25; }          /* Geodrill: grafito (--gd-noche) */
-.im-pagina .ss-portada--foto { --portada-sombra: 36, 14, 24; }          /* Insumos médicos: casi negro vino (--im-noche) */
+/* Marcador (mientras no haya foto) en una portada oscura: gris neutro oscuro con rayas suaves,
+   SIN el color de la página, para que se vea igual que quedará con la foto bajo la misma sombra. */
+.ss-portada--foto .ss-portada__fondo--marcador {
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 18px, transparent 18px 36px),
+    linear-gradient(135deg, #5a5d5c 0%, #3c3f3e 100%);
+}
 /* Leyenda "FOTO: …": abajo a la izquierda en celular (el botón de WhatsApp está a la derecha);
    arriba a la derecha en escritorio. Bórrala cuando pongas la foto real. */
 .ss-portada__leyenda { position: absolute; left: 0; bottom: 0; }
