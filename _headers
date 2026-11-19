@@ -24,11 +24,12 @@
 /assets/*
   Cache-Control: public, max-age=2592000
 
-# --- Ocultar insumos médicos de los buscadores (APAGADO) ---
-# Para pedir a Google que no muestre esa página, borra el "#" del principio de las 2 líneas
-# de abajo (y deja los 2 espacios de la segunda). Ver README, "Ocultar la página de insumos médicos".
-# /insumos-medicos.html
-#   X-Robots-Tag: noindex
+# --- Ocultar insumos médicos de los buscadores (ENCENDIDO) ---
+# Le pide a Google que no muestre esa página, aunque no ejecute el JavaScript.
+# Para volver a mostrarla, pon un "#" al principio de las 2 líneas de abajo.
+# Ver README, "Ocultar la página de insumos médicos".
+/insumos-medicos.html
+  X-Robots-Tag: noindex
 
 # NOTA: no hay Content-Security-Policy a propósito. Una mal hecha rompe las fuentes de Google
 # o el botón de WhatsApp sin avisar; se puede agregar después, probándola con calma.

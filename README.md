@@ -182,21 +182,28 @@ const FORM_ACCESS_KEY = '';   // solo para Web3Forms
 - **Con Web3Forms:** entra a [web3forms.com](https://web3forms.com), escribe tu correo y recibirás una *Access Key*. Pon `FORM_ENDPOINT = 'https://api.web3forms.com/submit'` y la llave en `FORM_ACCESS_KEY`. Esa llave está pensada para ir en la página: no es una contraseña.
 
 ### Ocultar la página de insumos médicos
-La página `insumos-medicos.html` funciona, pero **no debe publicarse** hasta tener la revisión legal de COFEPRIS (ver pendientes). Si hace falta ocultarla rápido **sin borrarla**:
+> **Estado actual (desde el 19/11/2026): OCULTA**, hasta confirmar la parte legal (registro sanitario y autorización de publicidad de COFEPRIS). La página **no se borró**: sigue en `insumos-medicos.html` y quien tenga el enlace puede abrirla, pero no aparece en el sitio ni debe aparecer en Google.
 
-1. **El paso principal:** en `js/main.js`, al inicio, cambia `const OCULTAR_INSUMOS = false;` por `const OCULTAR_INSUMOS = true;`. Con eso desaparecen la tarjeta del carrusel, el enlace del pie (en todas las páginas) y la opción del formulario, y la página pide a Google que no la muestre (noindex).
-2. **Para los buscadores, sin depender del JavaScript (recomendado):**
-   - en `sitemap.xml`, borra el bloque `<url>` marcado con el comentario "INSUMOS MÉDICOS";
-   - en `_headers`, borra el `#` del principio de las dos líneas del bloque "Ocultar insumos médicos".
+Lo que está activado ahora:
 
-Para volver a mostrarla, deshaz los mismos cambios. La página sigue existiendo en su dirección: quien tenga el enlace todavía puede abrirla.
+1. **`js/main.js`**: `const OCULTAR_INSUMOS = true;`. Quita la tarjeta del carrusel (quedan 6 empresas), el enlace del pie en todas las páginas y la opción del formulario, y la página pide a Google que no la muestre (`noindex`).
+2. **`sitemap.xml`**: la página ya no está en la lista. En su lugar hay una nota "INSUMOS MÉDICOS" con el bloque listo para volver a pegarlo.
+3. **`_headers`**: el bloque "Ocultar insumos médicos" está encendido (`X-Robots-Tag: noindex`), así Google tampoco la indexa aunque no ejecute el JavaScript.
+
+**Para volver a mostrarla** (cuando el asesor legal lo autorice), haz los 3 cambios al revés:
+
+1. En `js/main.js` cambia `const OCULTAR_INSUMOS = true;` por `false` (y actualiza el comentario "ESTADO ACTUAL" de arriba).
+2. En `sitemap.xml`, copia las 4 líneas del bloque `<url>` que están dentro de la nota "INSUMOS MÉDICOS" y pégalas justo debajo de la nota, fuera de ella, con la fecha del día.
+3. En `_headers`, pon un `#` al principio de las 2 líneas `/insumos-medicos.html` y `X-Robots-Tag: noindex`.
+
+Después sube los cambios (`git push`) y, si ya está publicado, pide a Google que vuelva a revisar la página desde Search Console.
 
 ---
 
 ## 4. Publicar el sitio
 
 ### Antes de publicar
-- [ ] Decidir qué pasa con **insumos médicos** (ver arriba y pendientes: COFEPRIS).
+- [x] **Insumos médicos**: ya está OCULTA (desde el 19/11/2026) hasta confirmar COFEPRIS. Ver "Ocultar la página de insumos médicos" para volver a mostrarla.
 - [ ] **Aviso de privacidad** redactado (es obligatorio). Cuando esté, quita el `noindex` de `aviso-privacidad.html` y agrégalo al `sitemap.xml`.
 - [ ] **Razón social**: decidir si y dónde se muestra (lo normal es en el aviso de privacidad).
 - [ ] **Formulario**: decidir si sigue abriendo WhatsApp o se conecta a Formspree o Web3Forms (sección 3).
@@ -281,7 +288,7 @@ Netlify o Cloudflare publicarán la nueva versión solos en uno o dos minutos.
 - `solarwatch.html`: página completa de SolarWatch en el estilo claro de SolarStrom, con paleta gris acero (portada con foto, el reto, "La torre por dentro" con 6 puntos interactivos, dos versiones, teléfono con avisos de ejemplo, dónde se usa, respaldo RENIECYT, marcas, cierre y contacto). Ver pendientes.
 - `the-best-force.html`: página completa de The Best Force en el estilo claro de SolarStrom, con paleta índigo claro (portada con foto, lo que la eficiencia te aporta, panel de consumo interactivo, dos soluciones, escena "Sin Cooledge / Con Cooledge", dónde se usa, cierre y contacto). No lleva marcas ni certificaciones. Ver pendientes.
 - `geodrill.html`: página completa de Geodrill en el estilo claro de SolarStrom, con paleta arena y ocre (portada con foto, "Segura, cómoda y efectiva", esquema "De la roca al mineral" con 5 etapas interactivas, 8 categorías de productos, banda de brocas, marcas, cierre y contacto). Ver pendientes.
-- `insumos-medicos.html`: página de la línea médica y veterinaria en el estilo claro de SolarStrom, con paleta rosa pastel y vino (portada con logo, qué ofrecemos, inyectores sin aguja con aviso médico, esquema "Principio general", "Antes de elegir un producto de salud", más productos, cierre y contacto). No lleva marcas ni certificaciones. **No publicar todavía** (ver pendientes).
+- `insumos-medicos.html`: página de la línea médica y veterinaria en el estilo claro de SolarStrom, con paleta rosa pastel y vino (portada con logo, qué ofrecemos, inyectores sin aguja con aviso médico, esquema "Principio general", "Antes de elegir un producto de salud", más productos, cierre y contacto). No lleva marcas ni certificaciones. **Oculta por ahora** (ver sección 3, "Ocultar la página de insumos médicos").
 - Todas las páginas de división tienen la misma estructura que SolarStrom (portada con logo, secciones, contacto final y botón para regresar). El botón "Ver más" de cada tarjeta del carrusel lleva a su página. SolarHeat, Ownlight, SolarWatch y Geodrill (igual que SolarStrom y Nuestra historia) muestran la sección "Marcas que manejamos" con los mismos logos: si cambian las marcas, actualízalas en esas 6 páginas.
 - `aviso-privacidad.html`: pendiente (ver abajo).
 
@@ -336,7 +343,7 @@ Los logos de empresas, certificaciones, clientes y marcas se tomaron de la prese
   - **Paleta arena y ocre**: la clase `gd-pagina` del `<body>` cambia el valor de las variables de color solo en esta página (arena pastel `#EFE3C2`, ocre medio `#8A6420`, ocre oscuro `#6B4C14` para texto chico y grafito `#1E1C19` para texto principal y pie). Están en `:root` (variables `--gd-*`). El verde del logo (`--gd-hoja`, `#187830`) es solo el brillo de la etapa activa, nunca texto ni botones.
   - **De la roca al mineral**: el dibujo y las animaciones de las piedras se generan con coordenadas fijas (versión horizontal en escalones y vertical en zigzag). Los 5 botones van encima del dibujo; su posición está en el atributo `style` (`--x`/`--y` en escritorio y `--xm`/`--ym` en celular). Si cambias una frase de una etapa, cámbiala también en la lista de abajo.
 - [ ] **Insumos médicos y veterinarios (`insumos-medicos.html`)**: página en el mismo estilo claro que SolarStrom (reutiliza sus clases `ss-`; las tarjetas de "Qué ofrecemos" reutilizan las tarjetas `ol-uso` de Ownlight). Lo propio usa clases `im-` en la sección 4.4-I de `css/styles.css`; no necesita JavaScript propio (la gota usa el observador general `data-flujo` de `js/main.js`). Lo único que se sabe: GreatLife distribuye productos e insumos para la industria médica y veterinaria y vende inyectores sin aguja para personas con diabetes. No hay productos, marcas, cifras, estudios ni promesas médicas inventadas, ni instrucciones de uso o dosis.
-  - **⚠️ No publicar esta página hasta confirmar con el asesor legal el registro sanitario y la autorización de publicidad.** Los inyectores son un dispositivo médico: antes de publicar, un asesor legal debe revisar el registro sanitario de COFEPRIS de los modelos que se venden y si la página necesita autorización de publicidad. Ajustar los textos según lo que indique.
+  - **⚠️ La página está OCULTA (OCULTAR_INSUMOS = true) y no debe volver a mostrarse hasta confirmar con el asesor legal el registro sanitario y la autorización de publicidad.** Los inyectores son un dispositivo médico: antes de publicar, un asesor legal debe revisar el registro sanitario de COFEPRIS de los modelos que se venden y si la página necesita autorización de publicidad. Ajustar los textos según lo que indique.
   - **Aviso médico**: aparece dos veces (en "Inyectores" y debajo del "Principio general") con el texto "La información de esta página es general y no sustituye la indicación de tu médico. Consulta siempre a tu médico y las instrucciones del fabricante." No lo quites.
   - **Reglas de texto**: decir "personas con diabetes" (nunca "diabéticos"). No usar frases como "sin dolor", "indoloro", "más seguro", "más cómodo", "mejor control", "reemplaza la aguja", "cura" ni porcentajes, a menos que el asesor legal y el fabricante lo aprueben por escrito.
   - **CONFIRMAR con el dueño** (marcado en el HTML): marca y modelo de los inyectores; quién los fabrica; registro sanitario de COFEPRIS y autorización de publicidad (asesor legal ANTES de publicar); a quién se venden (personas, médicos, farmacias, veterinarios); si requieren receta; qué incluyen (kit, consumibles, garantía); si hay capacitación o asesoría; qué otros productos médicos y veterinarios distribuyen. **CONFIRMAR con el fabricante** que las 3 frases del "Principio general" corresponden a sus modelos.

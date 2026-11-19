@@ -34,7 +34,8 @@ const FORM_ACCESS_KEY = '';
 // le pide a Google que no la muestre (noindex). La página sigue existiendo en su dirección.
 // Para ocultarla también de los buscadores sin depender del JavaScript, mira el README
 // ("Ocultar la página de insumos médicos"): son dos cambios pequeños en sitemap.xml y _headers.
-const OCULTAR_INSUMOS = false;
+// ESTADO ACTUAL: ENCENDIDO (true) desde el 19/11/2026, hasta confirmar la parte legal (COFEPRIS).
+const OCULTAR_INSUMOS = true;
 
 
 /* =====================================================================

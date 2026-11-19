@@ -34,12 +34,14 @@
     <loc>https://greenlife.mx/geodrill.html</loc>
     <lastmod>2026-11-19</lastmod>
   </url>
-  <!-- INSUMOS MÉDICOS: para ocultar la página de los buscadores, borra este bloque <url> completo
-       (ver README, "Ocultar la página de insumos médicos") -->
-  <url>
-    <loc>https://greenlife.mx/insumos-medicos.html</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
+  <!-- INSUMOS MÉDICOS: OCULTA por ahora (ver README, "Ocultar la página de insumos médicos").
+       Para volver a mostrarla, copia estas 4 líneas FUERA de esta nota (justo debajo de ella)
+       y cambia AAAA-MM-DD por la fecha del día:
+       <url>
+         <loc>https://greenlife.mx/insumos-medicos.html</loc>
+         <lastmod>AAAA-MM-DD</lastmod>
+       </url>
+  -->
   <url>
     <loc>https://greenlife.mx/creditos-imagenes.html</loc>
     <lastmod>2026-11-19</lastmod>
