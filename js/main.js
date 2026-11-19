@@ -28,6 +28,38 @@ const FORM_ENDPOINT = '';
 // Solo para Web3Forms: la "Access Key" que te dan al registrarte (es pública, no es una contraseña).
 const FORM_ACCESS_KEY = '';
 
+// INTERRUPTOR para ocultar la página de insumos médicos y veterinarios SIN borrarla.
+// Cambia false por true y se quita: la tarjeta del carrusel, el enlace del pie (en todas
+// las páginas), la opción "Insumos médicos y veterinarios" del formulario, y la página
+// le pide a Google que no la muestre (noindex). La página sigue existiendo en su dirección.
+// Para ocultarla también de los buscadores sin depender del JavaScript, mira el README
+// ("Ocultar la página de insumos médicos"): son dos cambios pequeños en sitemap.xml y _headers.
+const OCULTAR_INSUMOS = false;
+
+
+/* =====================================================================
+   OCULTAR INSUMOS MÉDICOS (solo si OCULTAR_INSUMOS = true)
+   Va antes que todo lo demás para que el carrusel se arme ya sin esa tarjeta.
+   ===================================================================== */
+if (OCULTAR_INSUMOS) {
+  // Cada enlace a la página se borra junto con su renglón (<li>): en el pie es el renglón
+  // de la lista y en el carrusel es la tarjeta completa
+  document.querySelectorAll('a[href$="insumos-medicos.html"]').forEach(function (enlace) {
+    (enlace.closest('li') || enlace).remove();
+  });
+  // La opción del menú desplegable "Me interesa" del formulario
+  document.querySelectorAll('option[value="insumos-medicos"]').forEach(function (opcion) {
+    opcion.remove();
+  });
+  // En la propia página: noindex (Google ejecuta JavaScript y respeta esta etiqueta)
+  if (location.pathname.indexOf('insumos-medicos') !== -1) {
+    const meta = document.createElement('meta');
+    meta.name = 'robots';
+    meta.content = 'noindex';
+    document.head.appendChild(meta);
+  }
+}
+
 
 /* =====================================================================
    FUNCIONES DE APOYO
