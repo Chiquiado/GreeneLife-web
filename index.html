@@ -341,24 +341,25 @@
           <p>Te acompañamos desde la primera llamada hasta que empiezas a ahorrar.</p>
         </div>
 
+        <!-- Los 3 pasos van en un solo panel blanco. En computadora solo se ve el ícono y el título;
+             el texto aparece al pasar el mouse o al llegar con la tecla Tab (por eso tabindex="0").
+             En celular y tableta el texto se ve siempre. El texto nunca se borra del HTML:
+             los lectores de pantalla y Google lo leen siempre. -->
         <ol class="pasos">
-          <li class="paso">
-            <span class="paso__numero" aria-hidden="true">1</span>
+          <li class="paso" tabindex="0">
             <svg class="icono paso__icono" aria-hidden="true"><use href="#i-cotizar"/></svg>
             <h3>Cotización gratis</h3>
-            <p>Cuéntanos cuánto pagas de luz o mándanos una foto de tu recibo de CFE. Analizamos tu consumo y te proponemos el sistema adecuado, sin costo.</p>
+            <div class="paso__detalle"><p>Cuéntanos cuánto pagas de luz o mándanos una foto de tu recibo de CFE. Analizamos tu consumo y te proponemos el sistema adecuado, sin costo.</p></div>
           </li>
-          <li class="paso">
-            <span class="paso__numero" aria-hidden="true">2</span>
+          <li class="paso" tabindex="0">
             <svg class="icono paso__icono" aria-hidden="true"><use href="#i-instalar"/></svg>
             <h3>Instalación</h3>
-            <p>Nuestro equipo instala los paneles, el inversor y todo lo necesario, cuidando la seguridad de tu casa o negocio.</p>
+            <div class="paso__detalle"><p>Nuestro equipo instala los paneles, el inversor y todo lo necesario, cuidando la seguridad de tu casa o negocio.</p></div>
           </li>
-          <li class="paso">
-            <span class="paso__numero" aria-hidden="true">3</span>
+          <li class="paso" tabindex="0">
             <svg class="icono paso__icono" aria-hidden="true"><use href="#i-ahorro"/></svg>
             <h3>Ahorro</h3>
-            <p>Empiezas a generar tu propia energía y a notar la diferencia en tu recibo. Te damos mantenimiento para que tu sistema siga rindiendo.</p>
+            <div class="paso__detalle"><p>Empiezas a generar tu propia energía y a notar la diferencia en tu recibo. Te damos mantenimiento para que tu sistema siga rindiendo.</p></div>
           </li>
         </ol>
 
