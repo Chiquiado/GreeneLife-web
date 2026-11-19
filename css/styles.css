@@ -1699,7 +1699,9 @@ a:hover { color: var(--verde-boton-hover); }
    JavaScript, sin IntersectionObserver o con "reducir movimiento"). Si hay "io" y se
    permite el movimiento, los avisos 2 a 5 esperan ocultos y aparecen uno a uno al
    recibir "en-pantalla". El primero siempre se ve: el teléfono nunca queda vacío. */
-.sw-informa { display: grid; gap: 40px; align-items: center; }
+/* minmax(0, 1fr): la columna nunca crece más que la pantalla. Sin esto, en celulares de 320 px
+   el teléfono (290 px) empujaba la columna y la página se podía mover 2 px de lado. */
+.sw-informa { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
 @media (min-width: 900px) { .sw-informa { grid-template-columns: 340px 1fr; gap: 64px; } }
 .sw-telefono-caja { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .sw-ejemplo {   /* etiqueta "Ejemplo ilustrativo" */
