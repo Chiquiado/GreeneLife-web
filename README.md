@@ -22,9 +22,12 @@ css/styles.css          Estilos: colores, tipografía y diseño de cada sección
 js/main.js              Comportamiento: menú, calculadora, carrusel, formulario
 site.webmanifest        Íconos grandes para Android
 assets/
-  logo.png              Logo con fondo transparente (barra superior)
-  logo-fondo-blanco.png Logo con fondo blanco (pie de página)
-  logo-claro.png        Logo para fondo oscuro (solo en la portada de insumos médicos)
+  logo-barra.png        Logo de la barra superior (192 px, fondo transparente, ~24 KB)
+  logo-pie.png          Logo con fondo blanco del pie de página (220 px, ~27 KB)
+  logo-claro-portada.png Logo para fondo oscuro de la portada de insumos médicos (220 px, ~29 KB)
+  logo-tarjeta.png      Logo de la tarjeta de GreatLife en el carrusel del inicio (428 px, ~102 KB)
+  logo.png              Logo original en alta resolución: SOLO lo usan los datos para Google (JSON-LD)
+  originales/           Originales en alta resolución de los tres logos (no se usan en las páginas)
   empresas/*-claro.png  Logos de cada división para fondo oscuro (solo en su portada)
   favicon.ico           Ícono de la pestaña (16, 32 y 48 px)
   favicon-32.png        Ícono de la pestaña en PNG
@@ -103,9 +106,11 @@ Por eso los colores originales del logo se usan en acentos, íconos, bordes y t�
 El naranja del sol (#FFAA01, el mismo del logo de SolarStrom) se usa solo en los dos soles de SolarStrom, que son decorativos. No se usa para texto.
 
 ### Logo
-- **Barra superior:** `assets/logo.png` (fondo transparente), a 56 px de alto. En el CSS solo se fija la altura (`height`) y el ancho queda en `auto`, así nunca se deforma.
-- **Pie de página:** `assets/logo-fondo-blanco.png` dentro de una tarjeta blanca, para que se lea sobre el fondo oscuro.
-- Ambos se generaron a partir de `GREATLIFE LOGO.pdf`. Si te dan una versión nueva, reemplaza los dos archivos **con el mismo nombre**. Si la proporción cambia, ajusta `width` y `height` en las etiquetas `<img>` de `index.html`.
+- **Barra superior:** `assets/logo-barra.png` (fondo transparente), a 56 px de alto. En el CSS solo se fija la altura (`height`) y el ancho queda en `auto`, así nunca se deforma.
+- **Pie de página:** `assets/logo-pie.png` dentro de una tarjeta blanca, para que se lea sobre el fondo oscuro.
+- **Copias ligeras:** las páginas usan copias de unas 2 a 3 veces el tamaño en que se ven (para pantallas "retina"), de 24 a 29 KB cada una en lugar de 200–245 KB. La de la tarjeta del carrusel (`logo-tarjeta.png`, 428 px) pesa ~102 KB porque se ve más grande (hasta 214 px).
+- **Originales:** están en `assets/originales/` (`logo.png`, `logo-fondo-blanco.png` y `logo-claro.png`, de 683–691 × 600 px). Úsalos solo para sacar nuevas copias o para imprenta; no los pongas en las páginas. `assets/logo.png` se quedó en su lugar porque lo usan los datos para Google (JSON-LD) en `index.html` e `insumos-medicos.html`.
+- Todos se generaron a partir de `GREATLIFE LOGO.pdf`. Si te dan una versión nueva: guarda el original en `assets/originales/`, saca copias del mismo ancho que las de ahora (192 px la barra, 220 px el pie y la portada, 428 px la tarjeta) y reemplázalas **con el mismo nombre**. Si la proporción cambia, ajusta `width` y `height` en las etiquetas `<img>` de todas las páginas.
 - Si un archivo del logo llegara a faltar, la página muestra el texto "GreatLife" en su lugar.
 
 ### Fotos
@@ -350,7 +355,7 @@ Los logos de empresas, certificaciones, clientes y marcas se tomaron de la prese
   - **Fotos que faltan** (cada una tiene un marcador "FOTO: …" y un comentario REEMPLAZAR en el HTML). Guárdalas en `assets/fotos/` con estos nombres:
     `insumos-portada.jpg` (insumos médicos y veterinarios, horizontal, unos 1920 × 1080 px) y `insumos-inyector.jpg` (inyector sin aguja, unos 1200 × 900 px; solo de los modelos que realmente distribuyen).
   - **Cómo cambiar un marcador por la foto**: en la portada cambia el `<div class="ss-portada__fondo ss-portada__fondo--marcador" …>` por `<img class="ss-portada__fondo" src="assets/fotos/insumos-portada.jpg" alt="" fetchpriority="high">` y borra el `<span class="foto__leyenda ss-portada__leyenda">`. En "Inyectores" cambia el `<div class="foto im-inyector__foto">…</div>` por `<img class="foto-real im-inyector__foto" src="assets/fotos/insumos-inyector.jpg" alt="(describe la foto)" loading="lazy" width="1200" height="900">`.
-  - **Logo**: la portada usa por ahora el logo de GreatLife para fondo oscuro (`assets/logo-claro.png`). Cuando exista el de la línea, guárdalo como `assets/empresas/insumos-medicos.png`, cambia el `src` del `<img class="ss-portada__logo">`, ajusta `width`, `height` y `alt` a la imagen nueva (hay un comentario REEMPLAZAR justo arriba).
+  - **Logo**: la portada usa por ahora el logo de GreatLife para fondo oscuro (`assets/logo-claro-portada.png`). Cuando exista el de la línea, guárdalo como `assets/empresas/insumos-medicos.png`, cambia el `src` del `<img class="ss-portada__logo">`, ajusta `width`, `height` y `alt` a la imagen nueva (hay un comentario REEMPLAZAR justo arriba).
   - **Paleta rosa y vino**: la clase `im-pagina` del `<body>` cambia el valor de las variables de color solo en esta página (rosa pastel `#F6D3DD`, ciruela medio `#8E3A5E`, vino `#7A2848` para texto chico y casi negro vino `#240E18` para texto principal y pie). Están en `:root` (variables `--im-*`). El azul de la marca (`--im-gota`, `#2582C5`) es solo la gota del dibujo, nunca texto ni botones.
   - **Principio general**: el dibujo es una ilustración general (no es un producto) con versión horizontal y vertical. La gota baja una sola vez (unos 3 s) cuando la sección aparece en pantalla; sin JavaScript o con "reducir movimiento" se ve quieta en su lugar final.
 - [ ] **CONFIRMAR con el dueño (datos de solarstrom.mx usados en `solarstrom.html`)**. Cada uno está marcado en el HTML con el comentario "CONFIRMAR con el dueño":
@@ -368,6 +373,6 @@ Los logos de empresas, certificaciones, clientes y marcas se tomaron de la prese
   3. En `css/styles.css` cambia `"Myriad Pro"` por `"myriad-pro"` (el nombre que usa Adobe Fonts) en la variable `--fuente-titulos`.
   No copies archivos de la fuente al repositorio: su licencia no lo permite.
 - [ ] **Logo en mayor resolución o vectorial (SVG)**: el PDF recibido parece contener el logo como imagen (se notan bordes suaves y un fondo no totalmente blanco), no en vectores. Con un SVG el logo y los favicon se verían perfectamente nítidos en cualquier tamaño.
-- [ ] **Peso de los logos**: `assets/logo.png` (~245 KB) se ve a 64 px en la barra de todas las páginas, y `logo-fondo-blanco.png` (~209 KB) y `logo-claro.png` (~202 KB) también son grandes para su tamaño. Una versión de unos 256 px de ancho pesaría unos 20–30 KB sin verse distinta.
+- [x] **Peso de los logos**: resuelto el 19/11/2026. Las páginas usan copias ligeras (`logo-barra.png`, `logo-pie.png`, `logo-claro-portada.png` y `logo-tarjeta.png`); los originales están en `assets/originales/`. Ver sección 3, "Logo".
 - [ ] **Clases de CSS sin uso** (restos de versiones anteriores; se pueden borrar con calma): `bloques`, `bloques__titulo`, `cabecera-pagina__con-logo`, `cabecera-pagina__logo`, `ficha`, `ficha__titulo`, `fichas`, `lista-check--columnas`, `para-quien`, `para-quien__lista`, `para-quien__titulo`, `servicio__cuerpo`, `servicio__icono`, `tarjeta-enlace`, `tarjeta-enlace__titulo` y `texto-destacado`.
 - [ ] (Sugerencia) **Correo con dominio propio**, por ejemplo `contacto@greenlife.mx`, que se ve más profesional que una cuenta de Gmail.

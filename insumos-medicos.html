@@ -118,12 +118,12 @@
   <header class="barra">
     <div class="contenedor barra__interior">
 
-      <!-- LOGO (assets/logo.png, fondo transparente)
-           width y height indican la proporción real de la imagen (691 × 600) para que
+      <!-- LOGO (assets/logo-barra.png: copia ligera de 192 px del logo, fondo transparente)
+           width y height indican la proporción de la imagen (192 × 167, igual que el original) para que
            el navegador reserve el espacio y la página no "brinque" al cargar.
            Si la imagen faltara, main.js muestra el texto "GreatLife" como respaldo. -->
       <a class="logo" href="index.html" aria-label="GreatLife, ir al inicio">
-        <img class="logo__imagen" src="assets/logo.png" alt="GreatLife" width="64" height="56">
+        <img class="logo__imagen" src="assets/logo-barra.png" alt="GreatLife" width="64" height="56">
         <span class="logo__texto" aria-hidden="true">Great<span>Life</span></span>
       </a>
 
@@ -186,8 +186,8 @@
       <div class="contenedor ss-portada__contenido">
         <!-- REEMPLAZAR con el logo de la línea médica y veterinaria: assets/empresas/insumos-medicos.png
              (por ahora se usa el logo de GreatLife; al cambiarlo, ajusta width/height y el alt) -->
-        <!-- Logo para fondo oscuro: sin fondo blanco y con lo gris u oscuro en blanco (copia de assets/logo.png, que sigue igual en el resto del sitio) -->
-        <img class="ss-portada__logo" src="assets/logo-claro.png" alt="GreatLife" width="683" height="600">
+        <!-- Logo para fondo oscuro: sin fondo blanco y con lo gris u oscuro en blanco (copia ligera de 220 px; el original está en assets/originales/logo-claro.png) -->
+        <img class="ss-portada__logo" src="assets/logo-claro-portada.png" alt="GreatLife" width="220" height="193">
         <span class="ss-insignia">Una empresa GreatLife</span>
         <h1 id="insumos-titulo">Distribuidora médica y veterinaria</h1>
         <p class="ss-portada__texto">GreatLife distribuye productos e insumos para la industria médica y veterinaria, y ofrece inyectores sin aguja para personas con diabetes.</p>
@@ -489,7 +489,7 @@
         <div class="pie__marca">
           <!-- En el pie oscuro usamos la versión con fondo blanco, dentro de una tarjeta clara -->
           <a class="logo logo--pie" href="index.html" aria-label="GreatLife, ir al inicio">
-            <img class="logo__imagen" src="assets/logo-fondo-blanco.png" alt="GreatLife" width="110" height="96" loading="lazy">
+            <img class="logo__imagen" src="assets/logo-pie.png" alt="GreatLife" width="110" height="96" loading="lazy">
             <span class="logo__texto" aria-hidden="true">Great<span>Life</span></span>
           </a>
           <p>Paneles solares, inversores y soluciones de energía para hogares y empresas.</p>
