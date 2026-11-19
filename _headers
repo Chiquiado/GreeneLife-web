@@ -1,0 +1,34 @@
+# CABECERAS DEL SERVIDOR (Netlify y Cloudflare Pages leen este archivo solos)
+# Son instrucciones extra que el servidor manda junto con cada página.
+# Las líneas que empiezan con "#" son comentarios y no hacen nada.
+# Cada bloque empieza con una ruta y debajo, con dos espacios, sus cabeceras.
+# (Los comentarios van siempre ANTES de cada bloque, nunca dentro.)
+
+# --- Seguridad básica para todas las páginas ---
+# nosniff: el navegador no "adivina" el tipo de un archivo (evita archivos disfrazados).
+# Referrer-Policy: al salir a otro sitio solo se dice "venía de greenlife.mx", no la página exacta.
+# X-Frame-Options: nadie puede meter el sitio dentro de un marco (iframe) de otra página.
+# Permissions-Policy: el sitio no usa cámara, micrófono, ubicación, pagos ni USB; se bloquean.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# --- Caché para fotos, logos e íconos ---
+# max-age=2592000 = 30 días: el navegador guarda las imágenes y no las vuelve a pedir.
+# No usamos un año ni "immutable" a propósito: si reemplazas una foto con el MISMO nombre,
+# quien ya visitó el sitio la verá actualizada a más tardar en 30 días. Si necesitas que se vea
+# nueva de inmediato, súbela con otro nombre (por ejemplo solarwatch-portada-2.jpg).
+# El HTML, el CSS y el JavaScript NO llevan caché larga para que tus cambios se vean enseguida.
+/assets/*
+  Cache-Control: public, max-age=2592000
+
+# --- Ocultar insumos médicos de los buscadores (APAGADO) ---
+# Para pedir a Google que no muestre esa página, borra el "#" del principio de las 2 líneas
+# de abajo (y deja los 2 espacios de la segunda). Ver README, "Ocultar la página de insumos médicos".
+# /insumos-medicos.html
+#   X-Robots-Tag: noindex
+
+# NOTA: no hay Content-Security-Policy a propósito. Una mal hecha rompe las fuentes de Google
+# o el botón de WhatsApp sin avisar; se puede agregar después, probándola con calma.
