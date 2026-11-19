@@ -16,6 +16,8 @@ Sitio web de **GreatLife**, empresa con sede en Aguascalientes que instala panel
 index.html              Página principal (todas las secciones)
 aviso-privacidad.html   Página del aviso de privacidad (PENDIENTE)
 creditos-imagenes.html  Autores y licencias de las fotos libres (enlazada en el pie)
+404.html                Página "No encontramos esta página" (Netlify y Cloudflare la usan solos)
+_headers                Cabeceras de seguridad y caché para Netlify y Cloudflare Pages
 css/styles.css          Estilos: colores, tipografía y diseño de cada sección
 js/main.js              Comportamiento: menú, calculadora, carrusel, formulario
 site.webmanifest        Íconos grandes para Android
@@ -179,9 +181,30 @@ const FORM_ACCESS_KEY = '';   // solo para Web3Forms
 - **Con Formspree:** crea una cuenta en [formspree.io](https://formspree.io), crea un formulario y copia su dirección (algo como `https://formspree.io/f/abcd1234`). Pégala en `FORM_ENDPOINT`. Los mensajes llegarán a tu correo.
 - **Con Web3Forms:** entra a [web3forms.com](https://web3forms.com), escribe tu correo y recibirás una *Access Key*. Pon `FORM_ENDPOINT = 'https://api.web3forms.com/submit'` y la llave en `FORM_ACCESS_KEY`. Esa llave está pensada para ir en la página: no es una contraseña.
 
+### Ocultar la página de insumos médicos
+La página `insumos-medicos.html` funciona, pero **no debe publicarse** hasta tener la revisión legal de COFEPRIS (ver pendientes). Si hace falta ocultarla rápido **sin borrarla**:
+
+1. **El paso principal:** en `js/main.js`, al inicio, cambia `const OCULTAR_INSUMOS = false;` por `const OCULTAR_INSUMOS = true;`. Con eso desaparecen la tarjeta del carrusel, el enlace del pie (en todas las páginas) y la opción del formulario, y la página pide a Google que no la muestre (noindex).
+2. **Para los buscadores, sin depender del JavaScript (recomendado):**
+   - en `sitemap.xml`, borra el bloque `<url>` marcado con el comentario "INSUMOS MÉDICOS";
+   - en `_headers`, borra el `#` del principio de las dos líneas del bloque "Ocultar insumos médicos".
+
+Para volver a mostrarla, deshaz los mismos cambios. La página sigue existiendo en su dirección: quien tenga el enlace todavía puede abrirla.
+
 ---
 
 ## 4. Publicar el sitio
+
+### Antes de publicar
+- [ ] Decidir qué pasa con **insumos médicos** (ver arriba y pendientes: COFEPRIS).
+- [ ] **Aviso de privacidad** redactado (es obligatorio). Cuando esté, quita el `noindex` de `aviso-privacidad.html` y agrégalo al `sitemap.xml`.
+- [ ] **Razón social**: decidir si y dónde se muestra (lo normal es en el aviso de privacidad).
+- [ ] **Formulario**: decidir si sigue abriendo WhatsApp o se conecta a Formspree o Web3Forms (sección 3).
+- [ ] **Enlace a solarstrom.mx** en el pie: hoy ese sitio tiene un certificado de seguridad no válido y el navegador muestra una advertencia. Arreglar su certificado o borrar ese `<li>` del pie en todas las páginas.
+- [ ] Revisar los textos marcados con `CONFIRMAR con el dueño`.
+- [ ] Después de publicar, abrir el sitio en un celular real (iPhone y Android) y revisar la portada animada y el menú.
+
+**Lo que ya está listo:** `404.html` y `_headers` funcionan solos en Netlify y Cloudflare Pages, sin configurar nada. La 404 aparece cuando alguien abre una dirección que no existe. `_headers` agrega cabeceras de seguridad sencillas y guarda las imágenes de `assets/` 30 días en el navegador (si reemplazas una foto con el mismo nombre, puede tardar hasta 30 días en verse nueva para quien ya visitó el sitio; súbela con otro nombre si es urgente). No hay ningún paso de "build": se publica la carpeta tal cual.
 
 Netlify y Cloudflare Pages son gratuitos para un sitio como este, se conectan a repositorios privados de GitHub y vuelven a publicar el sitio cada vez que haces `git push`.
 
@@ -262,7 +285,7 @@ Netlify o Cloudflare publicarán la nueva versión solos en uno o dos minutos.
 - Todas las páginas de división tienen la misma estructura que SolarStrom (portada con logo, secciones, contacto final y botón para regresar). El botón "Ver más" de cada tarjeta del carrusel lleva a su página. SolarHeat, Ownlight, SolarWatch y Geodrill (igual que SolarStrom y Nuestra historia) muestran la sección "Marcas que manejamos" con los mismos logos: si cambian las marcas, actualízalas en esas 6 páginas.
 - `aviso-privacidad.html`: pendiente (ver abajo).
 
-Todas (menos el aviso de privacidad) repiten la misma barra superior y el mismo pie. Si cambias el menú o el pie, cámbialo en todas.
+Todas las páginas (también el aviso de privacidad, los créditos y la 404) repiten la misma barra superior y el mismo pie. Si cambias el menú o el pie, cámbialo en todas. En `404.html` las direcciones empiezan con `/` (por ejemplo `/index.html`): déjalas así.
 
 Los logos de empresas, certificaciones, clientes y marcas se tomaron de la presentación "Greenlife Systems.pptx" y están en `assets/empresas/`, `assets/certificaciones/`, `assets/clientes/` y `assets/marcas/`.
 
@@ -272,7 +295,7 @@ Los logos de empresas, certificaciones, clientes y marcas se tomaron de la prese
 - [x] **Dirección unificada**: la única dirección es "Av. Independencia #124 Int 1, Loc. Miravalle, Jesús María, Aguascalientes, México". Aparece en el JSON-LD y el contacto de `index.html`, en el pie de todas las páginas y en el bloque de contacto final de cada división. Cada lugar lleva el comentario `DIRECCIÓN: si cambia, actualizar en todo el sitio`: si cambia, busca ese texto y actualízala en todos.
 - [ ] **Imágenes de las divisiones**: por ahora cada página solo tiene el logo de la división. Agregar fotos reales de los productos cuando las haya.
 - [x] **Fotos de portada**: SolarStrom, SolarHeat, Ownlight, SolarWatch, The Best Force, Geodrill y el inicio ya tienen foto libre de 1920 × 1080 px (ver `assets/fotos/CREDITOS.md`). La foto anterior de SolarStrom (800 × 531 px, de origen desconocido) se reemplazó por una CC0. Falta insumos médicos (se ve con su marcador gris, ya con la sombra oscura y el texto blanco).
-- [ ] **Pesos de foto arriba de lo ideal**: `geodrill-portada.jpg` (~405 KB) y `solarwatch-portada.jpg` (~584 KB) tienen mucho detalle y no bajan de 350 KB sin perder nitidez. Si consigues otras fotos, cámbialas.
+- [ ] **Pesos de foto arriba de lo ideal**: `geodrill-portada.jpg` (~405 KB) y `solarwatch-portada.jpg` (~584 KB) tienen mucho detalle y no bajan de 350 KB sin perder nitidez (en la revisión del 19 de noviembre se probó recomprimirlas a calidad 65–85 y salieron iguales o más pesadas: ya están muy optimizadas). Si consigues otras fotos, cámbialas.
 - [ ] **Logo original de SolarHeat con marca de agua**: `assets/empresas/solarheat.png` trae la marca "Paint X Lite" (abajo a la derecha). En `solarheat-claro.png` (portada) ya se borró. Pedir al dueño el logo original limpio.
 - [ ] **Foto del inversor** (`assets/fotos/solarstrom-inversor.png`): la dio el dueño. CONFIRMAR que se tiene permiso para usarla.
 - [ ] **SolarHeat (`solarheat.html`)**: página en el mismo estilo claro que SolarStrom (reutiliza sus clases `ss-` del CSS y su JavaScript; no tiene CSS propio salvo 3 variantes pequeñas en la sección 4.4-F). Los textos salen de la página anterior y del resto del sitio: **solarstrom.mx no se pudo consultar** porque su certificado de seguridad no es válido (conviene que lo revise quien administra ese sitio).
@@ -338,4 +361,6 @@ Los logos de empresas, certificaciones, clientes y marcas se tomaron de la prese
   3. En `css/styles.css` cambia `"Myriad Pro"` por `"myriad-pro"` (el nombre que usa Adobe Fonts) en la variable `--fuente-titulos`.
   No copies archivos de la fuente al repositorio: su licencia no lo permite.
 - [ ] **Logo en mayor resolución o vectorial (SVG)**: el PDF recibido parece contener el logo como imagen (se notan bordes suaves y un fondo no totalmente blanco), no en vectores. Con un SVG el logo y los favicon se verían perfectamente nítidos en cualquier tamaño.
+- [ ] **Peso de los logos**: `assets/logo.png` (~245 KB) se ve a 64 px en la barra de todas las páginas, y `logo-fondo-blanco.png` (~209 KB) y `logo-claro.png` (~202 KB) también son grandes para su tamaño. Una versión de unos 256 px de ancho pesaría unos 20–30 KB sin verse distinta.
+- [ ] **Clases de CSS sin uso** (restos de versiones anteriores; se pueden borrar con calma): `bloques`, `bloques__titulo`, `cabecera-pagina__con-logo`, `cabecera-pagina__logo`, `ficha`, `ficha__titulo`, `fichas`, `lista-check--columnas`, `para-quien`, `para-quien__lista`, `para-quien__titulo`, `servicio__cuerpo`, `servicio__icono`, `tarjeta-enlace`, `tarjeta-enlace__titulo` y `texto-destacado`.
 - [ ] (Sugerencia) **Correo con dominio propio**, por ejemplo `contacto@greenlife.mx`, que se ve más profesional que una cuenta de Gmail.
