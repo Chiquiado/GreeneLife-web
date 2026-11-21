@@ -686,7 +686,9 @@ a:hover { color: var(--verde-boton-hover); }
   --tarjeta-alto: 260px;     /* alto de las tarjetas */
   --duracion: 600ms;         /* duración de cada giro */
   --radio: 250px;            /* qué tan grande es el anillo */
-  --angulo: 40deg;           /* separación entre una tarjeta y la siguiente */
+  --angulo: 48deg;           /* separación entre una tarjeta y la siguiente.
+                                Con menos de ~45° en celular, las esquinas de abajo de las
+                                tarjetas laterales "atraviesan" en 3D a la del centro. */
   position: relative;
 }
 .carrusel__escenario {
@@ -730,8 +732,9 @@ a:hover { color: var(--verde-boton-hover); }
 
 /* Lugares en CELULAR: 3 visibles (centro + 2 laterales cortadas por el borde) */
 .carrusel__tarjeta[data-pos="0"]  { --n: 0;  --y: -10px; --s: 1;   --o: 1; }
-.carrusel__tarjeta[data-pos="-1"] { --n: -1; --y: 16px;  --s: .9;  --r: -4deg; --o: .8; }
-.carrusel__tarjeta[data-pos="1"]  { --n: 1;  --y: 16px;  --s: .9;  --r: 4deg;  --o: .8; }
+/* Laterales opacas (--o: 1): si son semitransparentes se ve el fondo oscuro a través */
+.carrusel__tarjeta[data-pos="-1"] { --n: -1; --y: 16px;  --s: .9;  --r: -4deg; --o: 1; }
+.carrusel__tarjeta[data-pos="1"]  { --n: 1;  --y: 16px;  --s: .9;  --r: 4deg;  --o: 1; }
 .carrusel__tarjeta[data-pos="-2"] { --n: -2; --y: 36px;  --s: .8;  --r: -8deg; --o: 0; }
 .carrusel__tarjeta[data-pos="2"]  { --n: 2;  --y: 36px;  --s: .8;  --r: 8deg;  --o: 0; }
 .carrusel__tarjeta[data-pos="-3"] { --n: -3; --r: -12deg; }
@@ -771,7 +774,7 @@ a:hover { color: var(--verde-boton-hover); }
    - con teclado: cuando el botón "Ver más" recibe el foco (:focus-within)
    - en celular: al tocar la tarjeta (main.js le pone la clase "abierta") */
 .empresa {
-  --capa-verde: rgba(27, 74, 51, .85);  /* --verde-oscuro (#1b4a33) al 85 % */
+  --capa-verde: rgba(27, 74, 51, .95);  /* --verde-oscuro (#1b4a33) al 95 %: casi sólida, para que el logo no se asome detrás del texto */
   --capa-tiempo: .3s;
   position: relative;
   display: flex; flex-direction: column; align-items: center;
