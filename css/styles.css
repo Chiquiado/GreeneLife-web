@@ -1321,6 +1321,62 @@ a:hover { color: var(--verde-boton-hover); }
 .ss .ss-barra__pista { background: rgba(18, 48, 31, .12); }
 .ss .calculadora__resultado :focus-visible { outline-color: var(--azul); }
 
+/* --- SOLARSTROM: PALETA DE SOLARSTROM.MX (verde hoja, verde bosque y amarillo) ---
+   Colores tomados del sitio propio de SolarStrom (solarstrom.mx, 21/11/2026).
+   OJO: las demás divisiones (SolarHeat, Ownlight…) también llevan la clase "ss-pagina",
+   por eso esta paleta usa una clase SOLO de esta página: "sst-pagina" (en el <body> de solarstrom.html).
+   Igual que en SolarHeat, solo CAMBIAMOS EL VALOR de las variables: los nombres dicen "menta"
+   o "azul", pero aquí valen verde SolarStrom y gris cálido.
+   Contraste medido (WCAG AA: 4.5:1 texto normal, 3:1 gráficos y controles):
+     --verde-noche sobre --sst-verde (#6abe52) ....... 6.2:1  ✓ botón principal (texto oscuro)
+     blanco sobre --sst-verde ........................ 2.4:1  ✗ por eso el botón NO lleva texto blanco
+     blanco sobre --sst-bosque (#118442) ............. 4.8:1  ✓ banda verde "¿Por qué energía solar?"
+     --sst-bosque sobre blanco ....................... 4.8:1  ✓ bordes, líneas, íconos y barras
+     --verde-noche sobre --sst-pastel (#bfe3b0) ...... 10:1   ✓ rellenos claros con texto oscuro
+     --sst-texto (#0d6b35) sobre --sst-fondo ......... 6.0:1  ✓ texto chico y color al pasar el mouse
+     --verde-noche sobre --sst-amarillo (#e2e659) .... 10.7:1 ✓ marcador y cifras (texto oscuro)
+     El amarillo NUNCA lleva texto blanco (1.4:1). */
+.sst-pagina {
+  --sst-verde: #6abe52;      /* verde hoja de solarstrom.mx: botones (con texto oscuro) */
+  --sst-verde-hover: #8fd07a;/* el mismo, más claro, al pasar el mouse (7.8:1 con texto oscuro) */
+  --sst-bosque: #118442;     /* verde bosque de solarstrom.mx: banda verde, bordes y gráficos */
+  --sst-texto: #0d6b35;      /* verde bosque más oscuro para TEXTO chico */
+  --sst-pastel: #bfe3b0;     /* verde hoja muy aclarado: rellenos grandes */
+  --sst-amarillo: #e2e659;   /* amarillo de solarstrom.mx: marcador y cifras */
+  --sst-fondo: #f4f3f0;      /* gris cálido de fondo de solarstrom.mx */
+
+  --menta-pastel: var(--sst-pastel);
+  --menta-hover: var(--sst-verde-hover);
+  --menta-oscuro: var(--sst-bosque);
+  --menta-texto: var(--sst-texto);
+  --menta-suave: #e9f4e4;    /* verde hoja casi blanco para la sección de contacto */
+  --azul-claro: var(--sst-fondo);
+}
+/* Marcador amarillo (como el resaltado de solarstrom.mx) */
+.sst-pagina .ss-marcador { background-image: linear-gradient(transparent 55%, var(--sst-amarillo) 55%); }
+/* Botón principal y botón flotante: verde hoja con texto oscuro */
+.sst-pagina .boton--principal,
+.sst-pagina .whatsapp-flotante { background-color: var(--sst-verde); }
+
+/* Banda verde bosque: "¿Por qué energía fotovoltaica?" (texto blanco, 4.8:1) */
+.ss-porque { background: var(--sst-bosque); color: var(--blanco); }
+.ss .ss-porque .encabezado h2 { color: var(--blanco); }
+.ss-porque .encabezado p { color: var(--blanco); }
+.ss-porque :focus-visible { outline-color: var(--blanco); }
+/* Cifras: pastillas amarillas con texto oscuro */
+.ss-cifras { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0 0 40px; padding: 0; list-style: none; }
+.ss-cifras li { padding: 14px 24px; background: var(--sst-amarillo); color: var(--verde-noche); border-radius: var(--radio); font-weight: 700; text-align: center; }
+.ss-cifras strong { display: block; font-size: 1.5rem; line-height: 1.2; }   /* la cifra arriba, grande; la explicación abajo */
+/* Razones: tarjetas blancas con texto oscuro */
+.ss-razones { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 900px) { .ss-razones { grid-template-columns: repeat(3, 1fr); } }
+.ss-razon { display: flex; flex-direction: column; gap: 10px; padding: 24px; background: var(--blanco); color: var(--verde-noche); border-radius: var(--radio); }
+.ss .ss-razon h3 { margin: 0; font-size: 1.15rem; }
+.ss-razon p { margin: 0; color: var(--texto-suave); }
+.ss-razon .icono { width: 48px; height: 48px; padding: 11px; color: var(--verde-noche); background: var(--sst-pastel); border-radius: 50%; box-shadow: inset 0 0 0 1px var(--sst-bosque); }
+/* Texto de introducción bajo un título (Cómo funciona) */
+.ss-intro { max-width: 640px; margin: -8px auto 32px; text-align: center; color: var(--texto-suave); }
+
 /* --- SOLARHEAT: PALETA TERRACOTA CÁLIDA ---
    SolarHeat usa las mismas clases que SolarStrom (ss-…). En vez de copiar estilos,
    aquí solo CAMBIAMOS EL VALOR de las variables de color para esta página.

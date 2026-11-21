@@ -11,7 +11,7 @@
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#1b4a33">
+  <meta name="theme-color" content="#118442">  <!-- verde bosque de SolarStrom -->
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
@@ -57,7 +57,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 </head>
-<body class="ss-pagina">  <!-- "ss-pagina": en esta página lo verde del sitio se vuelve menta pastel (ver CSS 4.4-F) -->
+<body class="ss-pagina sst-pagina">  <!-- "ss-pagina": estilos de las divisiones (CSS 4.4-F). "sst-pagina": paleta propia de SolarStrom, tomada de solarstrom.mx (ver CSS "SOLARSTROM: PALETA") -->
   <a class="salto" href="#contenido">Saltar al contenido</a>
   <!-- =====================================================================
        ÍCONOS
@@ -162,8 +162,9 @@
              (copia de assets/empresas/solarstrom.png; el original sigue igual en el carrusel) -->
         <img class="ss-portada__logo" src="assets/empresas/solarstrom-claro.png" alt="SolarStrom" width="420" height="360">
         <span class="ss-insignia">Una empresa GreatLife</span>
-        <h1 id="solarstrom-titulo">Energía solar para tu hogar, negocio e industria</h1>
-        <p class="ss-portada__texto">Sistemas fotovoltaicos, inversores, baterías e ingeniería para que generes tu propia electricidad con la luz del sol.</p>
+        <!-- Título y texto tomados de solarstrom.mx -->
+        <h1 id="solarstrom-titulo">Producimos energía eléctrica a través del sol</h1>
+        <p class="ss-portada__texto">Damos soluciones en el consumo de electricidad: sistemas fotovoltaicos, inversores, baterías e ingeniería para hogares, negocios e industria.</p>
         <div class="portada__botones">
           <a class="boton boton--principal" href="#ahorro">
             Calcula tu ahorro
@@ -177,6 +178,46 @@
           <a class="boton boton--borde-claro" href="index.html#empresas">Regresar</a>
         </div>
       </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         1-B. ¿POR QUÉ ENERGÍA FOTOVOLTAICA? (banda verde bosque, como en solarstrom.mx)
+         Textos tomados de solarstrom.mx y redactados de nuevo.
+         ================================================================= -->
+    <section class="seccion ss-porque" id="por-que" aria-labelledby="por-que-titulo">
+      <div class="contenedor">
+        <div class="encabezado encabezado--centro ss-aparece">
+          <span class="etiqueta">¿Por qué energía fotovoltaica?</span>
+          <h2 id="por-que-titulo">Verde. Así queremos que sea el futuro</h2>
+          <p>La mayor parte de la electricidad se produce en plantas termoeléctricas que queman combustibles fósiles: contaminan, aceleran el cambio climático y cuestan mucho. La energía del sol es limpia y la puedes producir en tu propio techo.</p>
+        </div>
+
+        <!-- CONFIRMAR con el dueño: cifras tomadas de solarstrom.mx (ese sitio es de 2020;
+             los años de experiencia y el número de clientes pueden haber crecido) -->
+        <ul class="ss-cifras ss-aparece">
+          <li><strong>Más de 100</strong> clientes y socios satisfechos</li>
+          <li><strong>Más de 6 años</strong> trabajando por el futuro</li>
+        </ul>
+
+        <ul class="ss-razones">
+          <!-- CONFIRMAR con el dueño: lugar y radiación de Aguascalientes (dato de solarstrom.mx) -->
+          <li class="ss-razon ss-aparece">
+            <svg class="icono" aria-hidden="true"><use href="#i-ubicacion"/></svg>
+            <h3>¿Por qué adquirir un sistema?</h3>
+            <p>Aguascalientes ocupa el 7.º lugar del país en radiación solar, con un promedio de 5.6 kWh por metro cuadrado al día: un lugar ideal para invertir en energía solar.</p>
+          </li>
+          <li class="ss-razon ss-aparece">
+            <svg class="icono" aria-hidden="true"><use href="#i-ahorro"/></svg>
+            <h3>Eficiencia económica</h3>
+            <p>Que el gasto de energía deje de ser un problema para tu hogar o negocio. Aprovecha la luz del sol para pagar menos.</p>
+          </li>
+          <li class="ss-razon ss-aparece">
+            <svg class="icono" aria-hidden="true"><use href="#i-escudo"/></svg>
+            <h3>Tus mejores aliados</h3>
+            <p>Te acompañamos en el cambio a la energía solar con asesoría técnica y servicio postventa.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -296,6 +337,8 @@
           <span class="etiqueta">Cómo funciona</span>
           <h2 id="como-titulo">Del sol a tu <span class="ss-marcador">casa o negocio</span></h2>
         </div>
+        <!-- Definición tomada de solarstrom.mx -->
+        <p class="ss-intro ss-aparece">Un sistema fotovoltaico es un conjunto de paneles, inversores, estructura y cableado que convierte la energía del sol en electricidad.</p>
 
         <div class="ss-flujo ss-aparece" data-flujo>
           <svg class="ss-flujo__dibujo" viewBox="0 0 800 160" aria-hidden="true" focusable="false">
@@ -443,7 +486,13 @@
           <span class="etiqueta">Ventajas</span>
           <h2 id="ventajas-titulo">Una inversión <span class="ss-marcador">que dura</span></h2>
         </div>
-        <ul class="ss-ventajas">
+        <!-- "ss-ventajas--3": 6 ventajas en 3 columnas en escritorio.
+             "No contamina" y "Es segura" vienen de "Beneficios" en solarstrom.mx -->
+        <ul class="ss-ventajas ss-ventajas--3">
+          <li class="ss-ventaja ss-aparece">
+            <svg class="icono" aria-hidden="true"><use href="#i-agro"/></svg>
+            <strong>No contamina: el sol es nuestro aliado</strong>
+          </li>
           <li class="ss-ventaja ss-aparece">
             <svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg>
             <strong>Vida útil de 20 a 25 años</strong>
@@ -451,6 +500,10 @@
           <li class="ss-ventaja ss-aparece">
             <svg class="icono" aria-hidden="true"><use href="#i-instalar"/></svg>
             <strong>Mantenimiento mínimo</strong>
+          </li>
+          <li class="ss-ventaja ss-aparece">
+            <svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>
+            <strong>Es una energía segura</strong>
           </li>
           <li class="ss-ventaja ss-aparece">
             <svg class="icono" aria-hidden="true"><use href="#i-panel"/></svg>
