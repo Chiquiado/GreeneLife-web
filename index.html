@@ -207,7 +207,7 @@
       <div class="contenedor quienes">
         <div class="encabezado">
           <h2 id="sectores-titulo">Proyectos integrales para cada sector</h2>
-          <p>Somos GreatLife: más de 12 años en desarrollo tecnológico, asesoría e implementación de proyectos de generación eléctrica y aprovechamiento de recursos naturales. Atendemos a los sectores industrial, comercial, ganadero, minero, agrícola y de vivienda.</p>
+          <p>Somos GreatLife: más de 12 años en desarrollo tecnológico, asesoría e implementación de proyectos de generación eléctrica y aprovechamiento de recursos naturales.</p>
         </div>
         <!-- Cifras (datos confirmados por el cliente). Usamos una lista porque son varios datos del mismo tipo. -->
         <ul class="cifras__lista cifras__lista--vertical" aria-label="GreatLife en números">
@@ -228,7 +228,68 @@
     </section>
 
     <!-- =================================================================
-         5. NUESTRAS EMPRESAS — carrusel giratorio
+         4. MISIÓN (texto de la presentación de la empresa, diapositiva 3)
+         ================================================================= -->
+    <section class="seccion seccion--suave" id="mision" aria-labelledby="mision-titulo">
+      <div class="contenedor mision">
+        <h2 id="mision-titulo">Misión</h2>
+        <p class="mision__texto">Contribuir y posicionarnos como líderes en el sector solar, ofreciendo tecnología y soluciones de última generación con los más altos estándares de calidad para la satisfacción de nuestros clientes.</p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. MERCADO (presentación de la empresa, diapositivas 5 y 25)
+         Cada sector es una fila: nombre, tarifa de CFE y a quién va dirigido.
+         Las claves de tarifa (GDMTH, PDBT, DAC...) van en letra mono, como en una tabla.
+         ================================================================= -->
+    <section class="seccion" id="mercado" aria-labelledby="mercado-titulo">
+      <div class="contenedor">
+        <div class="encabezado">
+          <h2 id="mercado-titulo">Mercado</h2>
+          <p>Llegamos a los sectores industrial, comercial, ganadero, minero, agrícola y de vivienda con proyectos integrales y soluciones para sus nuevas demandas de energía.</p>
+        </div>
+        <ul class="mercado">
+          <li class="mercado__fila">
+            <h3 class="mercado__sector">Industrial</h3>
+            <span class="mercado__tarifa">GDMTH</span>
+            <p class="mercado__texto">Grandes empresas manufactureras y de transformación.</p>
+          </li>
+          <li class="mercado__fila">
+            <h3 class="mercado__sector">Agropecuario</h3>
+            <span class="mercado__tarifa">GDMTO</span>
+            <p class="mercado__texto">Campo y ganadería, donde el costo de la luz frena la productividad.</p>
+          </li>
+          <li class="mercado__fila">
+            <h3 class="mercado__sector">Minero</h3>
+            <span class="mercado__tarifa" aria-hidden="true">—</span>
+            <p class="mercado__texto">Soluciones para cualquier mina donde la energía eléctrica es vital.</p>
+          </li>
+          <li class="mercado__fila">
+            <h3 class="mercado__sector">Pequeños negocios</h3>
+            <span class="mercado__tarifa">PDBT</span>
+            <p class="mercado__texto">Tortillerías, neverías, carnicerías, abarrotes y negocios donde la luz es un insumo principal.</p>
+          </li>
+          <li class="mercado__fila">
+            <h3 class="mercado__sector">Hogares de alto consumo</h3>
+            <span class="mercado__tarifa">DAC</span>
+            <p class="mercado__texto">Casas con Tarifa Doméstica de Alto Consumo.</p>
+          </li>
+          <li class="mercado__fila">
+            <h3 class="mercado__sector">Hogares</h3>
+            <span class="mercado__tarifa">01</span>
+            <p class="mercado__texto">Casas que pagan más de $800 al bimestre.</p>
+          </li>
+          <li class="mercado__fila">
+            <h3 class="mercado__sector">Gobierno</h3>
+            <span class="mercado__tarifa" aria-hidden="true">—</span>
+            <p class="mercado__texto">Oficinas, parques, alumbrado público y demás espacios públicos.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. NUESTRAS EMPRESAS — carrusel giratorio
          Cómo funciona (resumen):
          - JavaScript le pone a cada tarjeta un atributo data-pos con su lugar
            respecto al centro: 0 = centro, -1 / 1 = a los lados, -2 / 2 = extremos,
@@ -328,47 +389,6 @@
 
         <!-- Texto solo para lectores de pantalla: anuncia la empresa al cambiar de tarjeta -->
         <p class="solo-lector" aria-live="polite" data-carrusel-anuncio></p>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         5. CÓMO FUNCIONA — 3 pasos
-         <ol> es una lista ORDENADA: el orden importa (paso 1, 2, 3).
-         ================================================================= -->
-    <section class="seccion seccion--suave" id="como-funciona" aria-labelledby="como-titulo">
-      <div class="contenedor">
-        <div class="encabezado encabezado--centro">
-          <h2 id="como-titulo">Tu sistema solar en 3 pasos</h2>
-          <p>Te acompañamos desde la primera llamada hasta que empiezas a ahorrar.</p>
-        </div>
-
-        <!-- Los 3 pasos van en un solo panel blanco. En computadora solo se ve el ícono y el título;
-             el texto aparece al pasar el mouse o al llegar con la tecla Tab (por eso tabindex="0").
-             En celular y tableta el texto se ve siempre. El texto nunca se borra del HTML:
-             los lectores de pantalla y Google lo leen siempre. -->
-        <ol class="pasos">
-          <li class="paso" tabindex="0">
-            <svg class="icono paso__icono" aria-hidden="true"><use href="#i-cotizar"/></svg>
-            <h3>Cotización gratis</h3>
-            <div class="paso__detalle"><p>Cuéntanos cuánto pagas de luz o mándanos una foto de tu recibo de CFE. Analizamos tu consumo y te proponemos el sistema adecuado, sin costo.</p></div>
-          </li>
-          <li class="paso" tabindex="0">
-            <svg class="icono paso__icono" aria-hidden="true"><use href="#i-instalar"/></svg>
-            <h3>Instalación</h3>
-            <div class="paso__detalle"><p>Nuestro equipo instala los paneles, el inversor y todo lo necesario, cuidando la seguridad de tu casa o negocio.</p></div>
-          </li>
-          <li class="paso" tabindex="0">
-            <svg class="icono paso__icono" aria-hidden="true"><use href="#i-ahorro"/></svg>
-            <h3>Ahorro</h3>
-            <div class="paso__detalle"><p>Empiezas a generar tu propia energía y a notar la diferencia en tu recibo. Te damos mantenimiento para que tu sistema siga rindiendo.</p></div>
-          </li>
-        </ol>
-
-        <div class="como__accion">
-          <a class="enlace-flecha" href="#contacto">
-            Empieza con tu cotización gratis <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
-          </a>
-        </div>
       </div>
     </section>
 
@@ -494,7 +514,8 @@
             <li><a href="#inicio">Inicio</a></li>
             <li><a href="historia.html">Nuestra historia</a></li>
             <li><a href="solarstrom.html#certificaciones">Certificaciones</a></li>
-            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="#mision">Misión</a></li>
+            <li><a href="#mercado">Mercado</a></li>
             <li><a href="#contacto">Contacto</a></li>
           </ul>
         </nav>
