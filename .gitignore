@@ -16,3 +16,6 @@ node_modules/
 # Nunca subas llaves ni contraseñas
 .env
 *.key
+
+# Registro local de la herramienta de diseño hallmark
+.hallmark/

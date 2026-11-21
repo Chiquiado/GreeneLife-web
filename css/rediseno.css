@@ -1,0 +1,324 @@
+/* Hallmark · shape: kept order, recomposed as ruled sheets · genre: editorial · theme: Almanac (deal 2/3, seed grupo-mexicano-empresas-energ-0c25·9e72d266·2026-11-21·r0) · redesign: full
+ * hero: kept (portada animada, by request) · nav: wordmark left, links, one action · footer: ink mast, wordmark over four columns · imagery: photographs (the owner's and credited free photos) · signature: the company figures set in mono on a printed sheet
+ * axes: mid/grotesk-sans/chromatic-green · posture: restrained · contrast: pass · fold: kept by request · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H4 E4 S3 R4 V3 · weakest: S, a grid of company pages could belong to any group; led every page with its own figures and real photos, not icons */
+/* Hallmark · dropped .ss-cierre and #ss-cierre-titulo (7 division pages) · the band repeated the contact block right below it; its WhatsApp message moved to the contact button */
+/* Hallmark · dropped section labels (.etiqueta) and accented words (.acento, .ss-marcador) · 54 and 38iii name them */
+@import url("./tokens.css");
+
+/* =====================================================================
+   REDISEÑO "ALMANAC" (21/11/2026)
+   ---------------------------------------------------------------------
+   Esta hoja se carga DESPUÉS de styles.css en todas las páginas y cambia
+   el aspecto de todo el sitio. styles.css sigue intacta debajo.
+
+   VOLVER AL DISEÑO ANTERIOR: borra la línea
+     <link rel="stylesheet" href="css/rediseno.css">
+   de cada página (o usa la rama de git "respaldo-antes-rediseno").
+
+   La idea del diseño (tema "Almanac" de hallmark, con el verde de GreatLife):
+     - Papel gris pizarra, tinta azul casi negra, UN solo color de acento: el verde del logo.
+     - Títulos en Hanken Grotesk, textos en Newsreader (letra con remates, de libro),
+       y las CIFRAS en IBM Plex Mono, alineadas como en una tabla.
+     - Nada de tarjetas con sombra ni esquinas redondas: las secciones se separan
+       con líneas finas (1 px) o una línea firme (2 px).
+     - Lo que NO cambia a propósito: el carrusel de empresas y la animación de la portada.
+
+   Contraste medido (WCAG AA: 4.5:1 texto normal, 3:1 gráficos y texto grande):
+     --color-ink-2 sobre --color-paper ............ 9.6:1 ✓ texto normal
+     --color-muted sobre --color-paper ............ 5.0:1 ✓ texto secundario
+     --color-accent-ink sobre --color-accent ...... 5.0:1 ✓ botón verde
+     --color-accent-2 sobre --color-paper ......... 4.8:1 ✓ texto verde chico (hover)
+     --color-accent sobre --color-paper ........... 3.2:1 ✓ solo líneas, íconos y subrayados
+     --color-sheet sobre --color-ink .............. 15:1  ✓ texto claro en las bandas oscuras
+   ===================================================================== */
+
+/* ---------- 1. Colores: el verde de GreatLife como único acento ---------- */
+:root {
+  --color-accent: #2f7a55;      /* verde de los botones de siempre (del logo, oscurecido para que se lea) */
+  --color-accent-2: #24603f;    /* el mismo, más oscuro: al pasar el mouse y en texto verde chico */
+  --color-accent-ink: oklch(97% 0.006 245);
+  --color-accent-soft: #8bc850; /* verde claro de la hoja del logo: SOLO sobre la tinta oscura (7:1) */
+  --color-focus: #1f6fa8;       /* azul del globo para el anillo de foco (3.4:1 sobre el papel) */
+
+  /* Las variables viejas de styles.css ahora apuntan al sistema nuevo.
+     Así todo lo que ya usaba var(--texto), var(--borde), etc. cambia solo. */
+  --blanco: var(--color-sheet);         /* "blanco" ahora es el papel claro de la hoja */
+  --texto: var(--color-ink-2);
+  --texto-suave: var(--color-muted);
+  --borde: var(--color-rule);
+  --borde-campo: var(--color-muted);
+  --fondo-suave: var(--color-paper-2);
+  --radio: 0;
+  --sombra: none;
+  --fuente: var(--font-body);
+  --fuente-titulos: var(--font-display);
+  --peso-titulos: 600;
+
+  --verde: var(--color-accent);
+  --verde-boton: var(--color-accent);
+  --verde-boton-hover: var(--color-accent-2);
+  --verde-oscuro: var(--color-ink);
+  --verde-noche: var(--color-ink);
+  --azul-enlace: var(--color-ink);
+  --azul-claro: var(--color-paper-2);
+  --hover-sobre-claro: var(--color-accent-2);
+  --hover-sobre-oscuro: var(--color-accent-soft);
+  --hover-fondo-boton: var(--color-accent-2);
+
+  /* Sin "brincos" al pasar el mouse: en este tema solo cambia el color */
+  --interaccion-escala: 1;
+  --interaccion-subir: 0px;
+  --interaccion-presion: 1;
+
+  /* Todas las divisiones comparten el MISMO sistema (antes cada una tenía su paleta).
+     Pastel → hoja clara · medio → verde · texto → verde oscuro · noche/oscuro → tinta · fondos → papel */
+  --menta-pastel: var(--color-sheet); --menta-hover: var(--color-paper-3); --menta-oscuro: var(--color-accent);
+  --menta-texto: var(--color-accent-2); --menta-suave: var(--color-paper-2);
+  --terracota-pastel: var(--color-sheet); --terracota-hover: var(--color-paper-3); --terracota: var(--color-accent);
+  --terracota-texto: var(--color-accent-2); --cafe-noche: var(--color-ink); --cafe-oscuro: var(--color-ink-2);
+  --crema: var(--color-paper-2); --crema-suave: var(--color-paper-2); --crema-fondo: var(--color-paper-2);
+  --ol-pastel: var(--color-sheet); --ol-hover: var(--color-paper-3); --ol-medio: var(--color-accent); --ol-texto: var(--color-accent-2);
+  --ol-marino: var(--color-ink); --ol-marino-oscuro: var(--color-ink-2); --ol-claro: var(--color-paper-2); --ol-suave: var(--color-paper-2); --ol-fondo: var(--color-paper-2);
+  --sw-pastel: var(--color-sheet); --sw-hover: var(--color-paper-3); --sw-medio: var(--color-accent); --sw-texto: var(--color-accent-2);
+  --sw-noche: var(--color-ink); --sw-oscuro: var(--color-ink-2); --sw-claro: var(--color-paper-2); --sw-suave: var(--color-paper-2); --sw-fondo: var(--color-paper-2);
+  --tbf-pastel: var(--color-sheet); --tbf-hover: var(--color-paper-3); --tbf-medio: var(--color-accent); --tbf-texto: var(--color-accent-2);
+  --tbf-noche: var(--color-ink); --tbf-oscuro: var(--color-ink-2); --tbf-claro: var(--color-paper-2); --tbf-suave: var(--color-paper-2); --tbf-fondo: var(--color-paper-2);
+  --gd-pastel: var(--color-sheet); --gd-hover: var(--color-paper-3); --gd-medio: var(--color-accent); --gd-texto: var(--color-accent-2);
+  --gd-noche: var(--color-ink); --gd-oscuro: var(--color-ink-2); --gd-claro: var(--color-paper-2); --gd-suave: var(--color-paper-2); --gd-fondo: var(--color-paper-2);
+  --im-pastel: var(--color-sheet); --im-hover: var(--color-paper-3); --im-medio: var(--color-accent); --im-texto: var(--color-accent-2);
+  --im-noche: var(--color-ink); --im-oscuro: var(--color-ink-2); --im-claro: var(--color-paper-2); --im-suave: var(--color-paper-2); --im-fondo: var(--color-paper-2);
+}
+/* SolarStrom define sus colores en su propia clase: los igualamos al sistema */
+.sst-pagina {
+  --sst-verde: var(--color-accent); --sst-verde-hover: var(--color-accent-2);
+  --sst-bosque: var(--color-ink); --sst-texto: var(--color-accent-2);
+  --sst-pastel: var(--color-sheet); --sst-amarillo: var(--color-sheet); --sst-fondo: var(--color-paper-2);
+  --menta-pastel: var(--color-sheet); --menta-hover: var(--color-paper-3); --menta-oscuro: var(--color-accent);
+  --menta-texto: var(--color-accent-2); --menta-suave: var(--color-paper-2); --azul-claro: var(--color-paper-2);
+}
+:root, .ss-pagina, .sst-pagina { --hover-sobre-claro: var(--color-accent-2); --hover-sobre-oscuro: var(--color-accent-soft); }
+
+/* ---------- 2. Base: papel, letra y foco ---------- */
+html { scrollbar-color: var(--color-muted) var(--color-paper); }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink-2);
+  font-family: var(--font-body);
+  font-size: 1.125rem;        /* 18px: Newsreader se ve más chica que una letra sin remates */
+  line-height: 1.55;
+  caret-color: var(--color-accent);
+}
+::selection { background: color-mix(in oklab, var(--color-accent) 25%, transparent); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 0; }
+:is(.seccion--oscura, .pie, .ss-porque, .portada, .ss-portada--foto) :focus-visible { outline-color: var(--color-sheet); }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+  overflow-wrap: break-word; min-width: 0;
+}
+/* Sobre fotos y bandas oscuras, los títulos heredan el color claro de su sección */
+:is(.portada, .ss-portada--foto, .seccion--oscura, .ss-porque, .pie, .cabecera-pagina) :is(h1, h2, h3, h4) { color: inherit; }
+h1 { letter-spacing: -0.035em; line-height: .98; }
+h2 { line-height: 1.05; }
+h3, .ss h3, main h3 { line-height: 1.2; letter-spacing: -0.01em; font-family: var(--font-display); font-weight: 600; }
+.encabezado h2, .ss .encabezado h2, main section > .contenedor > h2 { font-size: var(--text-section); }
+
+/* Enlaces de texto: tinta con subrayado verde que se engrosa */
+main p a:not(.boton), main address a:not(.boton), .enlace-accion {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hover { text-decoration-thickness: 2px; color: var(--color-ink); }
+
+/* Cifras: siempre en mono y con números del mismo ancho (se alinean en columna) */
+:is(.cifra__numero, .resultado__valor, .ss-barra__valor, .ss-cifras strong, .ss-acumulado strong, .num) {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- 3. Esquinas rectas y sin sombras (menos en el carrusel y la portada) ---------- */
+/* El carrusel y la portada animada se quedan COMO ESTABAN, por pedido del dueño. */
+:where(body) :not(.carrusel, .carrusel *, .portada, .portada *, .ss-portada, .ss-portada *, .whatsapp-flotante, .menu__lista a, .ol-escena__perilla, .sw-aviso__luz, .tbf-panel__luz, input[type="radio"], input[type="range"]) {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+/* Los botones conservan 2 px de redondeo, como pide el tema */
+.boton, .portada .boton, .ss-portada .boton { border-radius: var(--radius-pill) !important; }
+
+/* ---------- 4. Botones (Hanken Grotesk, uno verde lleno y uno con línea) ---------- */
+.boton {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0;
+  border-width: 1px;
+  min-height: 48px;
+}
+.boton--principal,
+.ss-pagina .boton--principal,
+.sst-pagina .boton--principal {
+  background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink);
+  --color-hover: var(--color-accent-ink);
+}
+.boton--principal:hover, .boton--principal:focus-visible,
+.ss-pagina .boton--principal:hover, .ss-pagina .boton--principal:focus-visible { background-color: var(--color-accent-2); border-color: var(--color-accent-2); color: var(--color-accent-ink); }
+.boton--borde, .ss-pagina .boton--borde { background: transparent; border-color: var(--color-ink); color: var(--color-ink); --color-hover: var(--color-accent-2); }
+.boton--claro { background: var(--color-sheet); border-color: var(--color-sheet); color: var(--color-ink); --color-hover: var(--color-accent-2); }
+.boton--borde-claro { border-color: var(--color-sheet); color: var(--color-sheet); }
+.ss-pagina .whatsapp-flotante, .whatsapp-flotante { background: var(--color-accent); color: var(--color-accent-ink); --color-hover: var(--color-accent-ink); }
+.ss-pagina .whatsapp-flotante:hover, .whatsapp-flotante:hover { background-color: var(--color-accent-2); }
+
+/* ---------- 5. Barra superior ---------- */
+.barra { background: var(--color-paper); border-bottom: var(--rule-bar) solid var(--color-ink); }
+.barra.con-sombra { border-bottom-color: var(--color-ink); }
+.menu__lista a { font-family: var(--font-display); font-weight: 500; color: var(--color-ink); border-radius: 0; }
+.menu__lista a:hover, .menu__lista a:focus-visible,
+.ss-pagina .menu__lista a:hover, .ss-pagina .menu__lista a:focus-visible { box-shadow: inset 0 -2px 0 var(--color-accent); color: var(--color-ink); }
+.menu__lista a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--color-ink); }
+@media (max-width: 1099px) { .menu { background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule-2); } }
+
+/* ---------- 6. Secciones: papel, papel 2 y UNA banda de tinta ---------- */
+.seccion--suave, .ss-seccion--azul { background: var(--color-paper-2); }
+.ss-seccion, .seccion { border-top: var(--rule-hair) solid var(--color-rule); }
+.seccion--oscura, .ss-porque {
+  background: var(--color-ink);
+  color: var(--color-sheet);
+}
+.seccion--oscura .encabezado h2, .ss .ss-porque .encabezado h2, .ss-porque h2 { color: var(--color-sheet); }
+.seccion--oscura .encabezado p, .ss-porque .encabezado p { color: color-mix(in oklab, var(--color-sheet) 85%, var(--color-ink)); }
+/* Encabezado de sección: a la izquierda, con una línea firme arriba (como un libro de consulta) */
+.encabezado { padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-rule-2); }
+.seccion--oscura .encabezado, .ss-porque .encabezado { border-top-color: color-mix(in oklab, var(--color-sheet) 60%, transparent); }
+.encabezado--centro { text-align: left; }
+.encabezado--centro p { margin-inline: 0; }
+.encabezado p { color: var(--color-muted); max-width: 60ch; }
+.seccion--oscura .encabezado p { color: color-mix(in oklab, var(--color-sheet) 85%, var(--color-ink)); }
+
+/* La insignia "Una empresa GreatLife": texto normal, sin pastilla ni mayúsculas */
+.ss-insignia {
+  padding: 0; background: none; border: 0;
+  font-family: var(--font-body); font-size: var(--text-md); font-weight: 500;
+  letter-spacing: 0; text-transform: none;
+  color: inherit;
+}
+
+/* ---------- 7. Tarjetas → filas con línea (sin cajas) ---------- */
+:is(.servicio, .ss-solucion, .ss-ventaja, .ss-razon, .paso, .bloque, .objetivo,
+    .sw-torre__lista li, .gd-proceso__lista li, .im-principio__frases li, .tbf-panel__lista li,
+    .gd-promesa__tarjeta, .ol-uso, .im-mas__item, .ol-escena__lista, .gd-transversal) {
+  background: transparent;
+  border: 0;
+  border-top: var(--rule-bar) solid var(--color-rule-2);
+  padding: var(--space-md) 0 0;
+}
+.ss-porque .ss-razon { border-top-color: color-mix(in oklab, var(--color-sheet) 60%, transparent); color: var(--color-sheet); }
+.ss .ss-porque .ss-razon h3 { color: var(--color-sheet); }
+.ss-porque .ss-razon p { color: color-mix(in oklab, var(--color-sheet) 85%, var(--color-ink)); }
+
+/* Íconos sin círculo de color: del tamaño del texto, en verde */
+:is(.ss-ventaja, .ss-razon, .objetivo, .dato, .ol-uso, .gd-promesa__tarjeta) .icono,
+.paso__icono, .objetivo__icono, .ol-uso__foco {
+  width: 28px; height: 28px; padding: 0;
+  background: none; border: 0;
+  color: var(--color-accent);
+}
+.ss-porque .ss-razon .icono, .seccion--oscura .paso__icono { color: var(--color-accent-soft); }
+.lista-check li::before, .ss .lista-check li::before { background-color: transparent; border: var(--rule-hair) solid var(--color-accent); }
+
+/* "Cómo funciona" (inicio) y "Por qué" (SolarStrom): el texto se ve siempre, sin esperar al mouse */
+.paso, .ss-razon { min-height: 0; text-align: left; align-items: flex-start; justify-content: flex-start; }
+.paso__detalle, .ss-razon__detalle { display: block; margin-top: 0; }
+.paso__detalle > p, .ss-razon__detalle > p { opacity: 1; overflow: visible; }
+.paso__detalle > p::before, .ss-razon__detalle > p::before { content: none; }
+.pasos { background: transparent; padding: 0; gap: var(--gap-columns); }
+.paso + .paso::before { content: none; }
+.paso + .paso { border-top: var(--rule-bar) solid var(--color-rule-2); }
+
+/* ---------- 8. La hoja: cifras, calculadora, formulario y contacto ---------- */
+/* "La hoja" es un papel claro con una línea de tinta arriba, como una página impresa sobre la mesa */
+:is(.cifras__lista, .calculadora__resultado, .ss .calculadora__resultado, .formulario, .ss-contacto .contenedor, .tbf-panel, .sw-telefono-caja, .gd-brocas, .im-inyector, .respaldo, .sw-respaldo) {
+  background: var(--color-sheet);
+  background-image: none;
+  border: 0;
+  border-top: var(--rule-bar) solid var(--color-ink);
+  color: var(--color-ink-2);
+}
+.ss .calculadora__resultado { padding: var(--space-lg); }
+.ss .resultado__etiqueta, .ss .resultado__valor, .ss .resultado__valor--grande, .ss .calculadora__aviso,
+.ss .ss-barras__titulo, .ss .ss-acumulado, .ss .ss-acumulado strong, .ss .ss-acumulado small { color: var(--color-ink-2); }
+.resultado__valor { color: var(--color-ink); }
+.ss .resultado { border-bottom-color: var(--color-rule); }
+.ss .ss-barra__pista, .ss-barra__pista { background: var(--color-paper-2); }
+.ss-barra__relleno--actual { background: var(--color-muted); }
+.ss-barra__relleno--solar { background: var(--color-accent); }
+
+/* Cifras del inicio (12 años, 300 sistemas, 20,000 paneles): filas de una tabla, número a la derecha */
+.cifras__lista { gap: 0; padding: 0 clamp(12px, 2vw, var(--space-lg)); }
+/* En celular las dos columnas son angostas: título un poco más chico para que no se amontone */
+@media (max-width: 599px) { .quienes .encabezado h2 { font-size: clamp(1.4rem, 6.4vw, 2rem); } }
+.cifra { background: transparent; border: 0; padding: var(--space-md) 0; text-align: left; }
+.cifra:not(:last-child) { border-bottom: var(--rule-hair) solid var(--color-rule); border-right: 0; }
+.cifra__numero { color: var(--color-ink); font-size: clamp(2.25rem, 3vw + 1rem, 3.25rem); }
+.cifra__texto { color: var(--color-muted); }
+
+/* Cifras de SolarStrom ("Más de 100", "Más de 6 años") sobre la banda de tinta */
+.ss-cifras { justify-content: flex-start; gap: var(--space-xl); }
+.ss-cifras li { background: transparent; padding: 0; text-align: left; color: var(--color-sheet); font-weight: 400; }
+.ss-cifras strong { font-size: clamp(2rem, 2.5vw + 1rem, 3rem); color: var(--color-sheet); }
+
+/* Campos: borde fino gris y esquinas rectas */
+.campo input, .campo select, .campo textarea { background: var(--color-sheet); border: var(--rule-hair) solid var(--color-muted); }
+.campo .opcion { border: var(--rule-hair) solid var(--color-muted); background: var(--color-sheet); }
+.campo .opcion:has(input:checked), .ss .opcion:has(input:checked) { border-color: var(--color-ink); background: var(--color-paper-2); }
+.ss .campo input[type="range"], .ss .opcion input, input[type="radio"], input[type="range"] { accent-color: var(--color-accent); }
+.campo label, .campo legend { font-family: var(--font-body); font-weight: 500; color: var(--color-ink); }
+
+/* Contacto de las divisiones: papel 2 con texto en tinta */
+.ss-contacto, .contacto-final { background: var(--color-paper-2); color: var(--color-ink-2); }
+.ss-contacto h2, .contacto-final h2 { color: var(--color-ink); }
+.contacto-final__datos, .ss-contacto .contacto-final__datos, .ss-contacto .contacto-final__datos a { color: var(--color-ink-2); }
+.contacto__cobertura, .aviso-pendiente, .ficha { background: transparent; border: 0; border-top: var(--rule-hair) solid var(--color-rule-2); padding-inline: 0; }
+.dato .icono { color: var(--color-accent); }
+
+/* ---------- 9. Logos de certificaciones y marcas: una rejilla de líneas finas ---------- */
+.logos { gap: 0; border-top: var(--rule-hair) solid var(--color-rule-2); border-left: var(--rule-hair) solid var(--color-rule); }
+.logo-tarjeta { background: var(--color-sheet); border: 0; border-right: var(--rule-hair) solid var(--color-rule); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.logo-tarjeta span { font-family: var(--font-body); color: var(--color-muted); }
+.certificaciones__titulo, .logos__subtitulo { font-family: var(--font-display); font-weight: 600; color: var(--color-ink); }
+
+/* ---------- 10. Fotos: contorno fino y leyenda abajo ---------- */
+.foto-real, .foto-ilustrativa, .ss-solucion__foto, .gd-brocas__foto, .im-inyector__foto { outline: var(--rule-hair) solid var(--color-rule-2); outline-offset: -1px; }
+.foto-ilustrativa__etiqueta { background: var(--color-ink); color: var(--color-sheet); font-family: var(--font-body); font-weight: 500; }
+
+/* ---------- 11. Pie de página: banda de tinta ---------- */
+.pie { background: var(--color-ink); color: color-mix(in oklab, var(--color-sheet) 85%, var(--color-ink)); }
+.pie__titulo, .ss-pagina .pie__titulo, .ss-pagina .pie__sede, .pie__sede {
+  font-family: var(--font-display); font-weight: 600; letter-spacing: 0; text-transform: none;
+  color: var(--color-sheet);
+}
+.pie a { color: color-mix(in oklab, var(--color-sheet) 85%, var(--color-ink)); }
+.pie a:hover, .pie a:focus-visible { color: var(--color-accent-soft); }
+.logo--pie { background: var(--color-sheet); }
+
+/* ---------- 12. Detalles de cada división ---------- */
+/* Etiquetas de "Ejemplo ilustrativo" y chips: texto normal, sin mayúsculas espaciadas */
+:is(.sw-ejemplo, .tbf-ejemplo, .ol-chip, .im-ilustracion, .gd-transversal__lista li) {
+  background: transparent; border: var(--rule-hair) solid var(--color-rule-2);
+  font-family: var(--font-body); letter-spacing: 0; text-transform: none; color: var(--color-ink-2);
+}
+.etiqueta { letter-spacing: 0; text-transform: none; font-family: var(--font-body); font-weight: 500; font-size: var(--text-sm); color: var(--color-muted); background: none; border: 0; padding: 0; }
+.cabecera-pagina { background: var(--color-ink); }
+.cabecera-pagina__logo, .respaldo img { background: var(--color-sheet); }
+
+/* ---------- 13. Movimiento: solo cambia el color (sin lift ni escala) ---------- */
+@media (hover: hover) {
+  :is(.servicio, .cifra, .ss-ventaja, .logo-tarjeta, .para-quien__lista li):hover { scale: 1; translate: none; }
+}
