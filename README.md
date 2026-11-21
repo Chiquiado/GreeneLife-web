@@ -69,7 +69,23 @@ Busca también estas palabras para encontrar lo que falta:
 - `PENDIENTE`: contenido que todavía no existe.
 - `CONFIRMAR CON EL DUEÑO`: datos de referencia que hay que verificar.
 
+### Rediseño "Almanac" (noviembre 2026) y cómo volver al diseño anterior
+El aspecto actual del sitio viene de **`css/rediseno.css`** (más `css/tokens.css`, que guarda los colores, letras y espacios del tema). Esa hoja se carga **después** de `css/styles.css` y le pone encima el diseño nuevo:
+- Papel gris pizarra, tinta azul casi negra y un solo color de acento: el verde de GreatLife (`#2f7a55`).
+- Títulos en **Hanken Grotesk**, textos en **Newsreader** y cifras en **IBM Plex Mono**.
+- Sin sombras ni esquinas redondas: las secciones se separan con líneas.
+- Todas las empresas usan el mismo sistema de color (antes cada una tenía su paleta).
+- Los textos de "Cómo funciona" y "Por qué SolarStrom" se ven siempre (ya no esperan al mouse).
+- Se quitó la banda "Cierre" de las páginas de empresa; su mensaje de WhatsApp pasó al botón de contacto final.
+- **Se conservaron sin cambios:** el carrusel de empresas y la animación de la portada al hacer scroll.
+
+Para **volver al diseño anterior** hay dos caminos:
+1. Rápido: en cada página borra la línea `<link rel="stylesheet" href="css/rediseno.css">` (y si quieres, regresa el enlace de Google Fonts a Nunito Sans).
+2. Completo, con Git: el sitio tal como estaba antes del rediseño quedó guardado en la rama `respaldo-antes-rediseno` (y en la etiqueta `respaldo-2026-11-21`). Para verlo: `git checkout respaldo-antes-rediseno`; para regresar al rediseño: `git checkout main`.
+
 ### Colores
+Los colores del diseño actual están al inicio de `css/rediseno.css`. Los de abajo son los de `css/styles.css` (diseño anterior); varios ahora apuntan al sistema nuevo.
+
 Están todos al inicio de `css/styles.css`, dentro de `:root`. Cambia el valor y se actualiza en todo el sitio.
 
 | Variable | Color | Uso |

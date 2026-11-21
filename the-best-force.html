@@ -63,8 +63,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Source+Sans+3:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Rediseño "Almanac" (nov 2026). Para volver al diseño anterior, borra la línea de abajo. -->
+  <link rel="stylesheet" href="css/rediseno.css">
   <script src="js/main.js" defer></script>
 </head>
 <body class="ss-pagina tbf-pagina">  <!-- "ss-pagina": estilo claro de SolarStrom; "tbf-pagina": paleta índigo de The Best Force (ver CSS 4.4-G) -->
@@ -206,8 +208,7 @@
     <section class="seccion ss-seccion" id="beneficios" aria-labelledby="beneficios-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Eficiencia energética</span>
-          <h2 id="beneficios-titulo">Lo que la eficiencia <span class="ss-marcador">te aporta</span></h2>
+          <h2 id="beneficios-titulo">Lo que la eficiencia te aporta</h2>
         </div>
         <ul class="ss-ventajas ss-ventajas--3">
           <li class="ss-ventaja ss-aparece">
@@ -252,8 +253,7 @@
     <section class="seccion ss-seccion ss-seccion--azul" id="consumo" aria-labelledby="consumo-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Monitoreo</span>
-          <h2 id="consumo-titulo">Mira en qué se va <span class="ss-marcador">tu energía</span></h2>
+          <h2 id="consumo-titulo">Mira en qué se va tu energía</h2>
           <p>Con el monitoreo, el consumo deja de ser una sola cifra en el recibo: se ve por áreas y a lo largo del día.</p>
         </div>
 
@@ -310,8 +310,7 @@
     <section class="seccion ss-seccion" id="soluciones" aria-labelledby="soluciones-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Soluciones</span>
-          <h2 id="soluciones-titulo">Dos soluciones para <span class="ss-marcador">gastar menos energía</span></h2>
+          <h2 id="soluciones-titulo">Dos soluciones para gastar menos energía</h2>
         </div>
 
         <div class="ss-soluciones">
@@ -387,8 +386,7 @@
     <section class="seccion ss-seccion ss-seccion--azul" id="cooledge" aria-labelledby="cooledge-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Cooledge</span>
-          <h2 id="cooledge-titulo">Sin Cooledge, <span class="ss-marcador">con Cooledge</span></h2>
+          <h2 id="cooledge-titulo">Sin Cooledge, con Cooledge</h2>
           <p>Cooledge es un dispositivo retrofit para cámaras frías y equipos de enfriamiento que reduce el uso de energía sin poner en riesgo la calidad e integridad de los alimentos y productos refrigerados.</p>
         </div>
 
@@ -549,8 +547,7 @@
     <section class="seccion ss-seccion" id="usos" aria-labelledby="usos-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Dónde se usa</span>
-          <h2 id="usos-titulo">Donde la energía <span class="ss-marcador">cuenta</span></h2>
+          <h2 id="usos-titulo">Donde la energía cuenta</h2>
         </div>
         <ul class="ol-usos tbf-usos">
           <li class="ol-uso ss-aparece">
@@ -587,33 +584,10 @@
       </div>
     </section>
 
-    <!-- =================================================================
-         7. CIERRE: llamado a la acción (banda pastel índigo)
-         ================================================================= -->
-    <section class="ss-cierre" aria-labelledby="ss-cierre-titulo">
-      <div class="contenedor ss-cierre__interior ss-aparece">
-        <span class="ss-insignia">The Best Force</span>
-        <h2 id="ss-cierre-titulo">Gasta menos energía, cuida más</h2>
-        <p>Cuéntanos cómo usas la energía en tu negocio y te preparamos una cotización sin compromiso.</p>
-        <div class="portada__botones">
-          <a class="boton boton--claro" href="https://wa.me/524491835772"
-             data-whatsapp="Hola GreatLife, me interesa una cotización de The Best Force." target="_blank" rel="noopener">
-            <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-            Escríbenos por WhatsApp
-          </a>
-          <a class="boton boton--borde" href="tel:+524491835772">
-            <svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg>
-            Llamar
-          </a>
-        </div>
-      </div>
-    </section>
-
     <!-- 8. CONTACTO: cierre de la página -->
     <section class="seccion contacto-final ss-contacto" id="contacto-empresa" aria-labelledby="contacto-empresa-titulo">
       <div class="contenedor cierre__interior">
-        <span class="etiqueta">Contacto</span>
-        <h2 id="contacto-empresa-titulo">¿Te interesa The Best Force? <span class="ss-marcador">Hablemos</span></h2>
+        <h2 id="contacto-empresa-titulo">¿Te interesa The Best Force? Hablemos</h2>
         <address class="contacto-final__datos">
           <strong>GreatLife</strong><br>
           <!-- DIRECCIÓN: si cambia, actualizar en todo el sitio -->
@@ -621,7 +595,7 @@
           Cel. <a href="tel:+524491835772">(449) 183 57 72</a>
         </address>
         <div class="portada__botones">
-          <a class="boton boton--claro" href="https://wa.me/524491835772" data-whatsapp target="_blank" rel="noopener">
+          <a class="boton boton--principal" href="https://wa.me/524491835772" data-whatsapp="Hola GreatLife, me interesa una cotización de The Best Force." target="_blank" rel="noopener">
             <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Contáctanos por WhatsApp
           </a>

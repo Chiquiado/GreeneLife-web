@@ -53,8 +53,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Source+Sans+3:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Rediseño "Almanac" (nov 2026). Para volver al diseño anterior, borra la línea de abajo. -->
+  <link rel="stylesheet" href="css/rediseno.css">
   <script src="js/main.js" defer></script>
 </head>
 <body class="ss-pagina sst-pagina">  <!-- "ss-pagina": estilos de las divisiones (CSS 4.4-F). "sst-pagina": paleta propia de SolarStrom, tomada de solarstrom.mx (ver CSS "SOLARSTROM: PALETA") -->
@@ -188,7 +190,6 @@
     <section class="seccion ss-porque" id="por-que" aria-labelledby="por-que-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">¿Por qué energía fotovoltaica?</span>
           <h2 id="por-que-titulo">Verde. Así queremos que sea el futuro</h2>
           <p>La mayor parte de la electricidad se produce en plantas termoeléctricas que queman combustibles fósiles: contaminan, aceleran el cambio climático y cuestan mucho. La energía del sol es limpia y la puedes producir en tu propio techo.</p>
         </div>
@@ -231,8 +232,7 @@
     <section class="seccion ss-seccion" id="soluciones" aria-labelledby="soluciones-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Soluciones</span>
-          <h2 id="soluciones-titulo">Todo lo que necesitas para <span class="ss-marcador">generar tu energía</span></h2>
+          <h2 id="soluciones-titulo">Todo lo que necesitas para generar tu energía</h2>
         </div>
 
         <div class="ss-soluciones">
@@ -334,8 +334,7 @@
     <section class="seccion ss-seccion" id="como-funciona" aria-labelledby="como-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Cómo funciona</span>
-          <h2 id="como-titulo">Del sol a tu <span class="ss-marcador">casa o negocio</span></h2>
+          <h2 id="como-titulo">Del sol a tu casa o negocio</h2>
         </div>
         <!-- Definición tomada de solarstrom.mx -->
         <p class="ss-intro ss-aparece">Un sistema fotovoltaico es un conjunto de paneles, inversores, estructura y cableado que convierte la energía del sol en electricidad.</p>
@@ -388,8 +387,7 @@
     <section class="seccion seccion--suave ss-seccion ss-seccion--azul" id="ahorro" aria-labelledby="ahorro-titulo">
       <div class="contenedor calculadora ss-calculadora">
         <div class="calculadora__formulario ss-aparece">
-          <span class="etiqueta">Calculadora de ahorro</span>
-          <h2 id="ahorro-titulo">¿Cuánto podrías <span class="ss-marcador">ahorrar</span>?</h2>
+          <h2 id="ahorro-titulo">¿Cuánto podrías ahorrar?</h2>
           <p class="calculadora__intro">Escribe cuánto pagas de luz y elige qué parte de tu consumo quieres cubrir con energía solar.</p>
 
           <!-- Cada <label> está unido a su campo con for="..." = id="...":
@@ -483,8 +481,7 @@
     <section class="seccion ss-seccion" id="ventajas" aria-labelledby="ventajas-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Ventajas</span>
-          <h2 id="ventajas-titulo">Una inversión <span class="ss-marcador">que dura</span></h2>
+          <h2 id="ventajas-titulo">Una inversión que dura</h2>
         </div>
         <!-- "ss-ventajas--3": 6 ventajas en 3 columnas en escritorio.
              "No contamina" y "Es segura" vienen de "Beneficios" en solarstrom.mx -->
@@ -525,8 +522,7 @@
     <section class="seccion ss-seccion--azul" id="certificaciones" aria-labelledby="certificaciones-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Calidad respaldada</span>
-          <h2 id="certificaciones-titulo"><span class="ss-marcador">Certificaciones</span></h2>
+          <h2 id="certificaciones-titulo">Certificaciones</h2>
         </div>
 
         <div class="certificaciones">
@@ -556,8 +552,7 @@
     <section class="seccion" id="marcas" aria-labelledby="marcas-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Marcas</span>
-          <h2 id="marcas-titulo">Marcas que <span class="ss-marcador">manejamos</span></h2>
+          <h2 id="marcas-titulo">Marcas que manejamos</h2>
         </div>
         <ul class="logos logos--muchos">
               <li class="logo-tarjeta"><img src="assets/marcas/lux-power-tek.png" alt="Lux Power Tek" width="320" height="75" loading="lazy"></li>
@@ -597,33 +592,10 @@
       </div>
     </section>
 
-    <!-- =================================================================
-         8. CIERRE: llamado a la acción (banda menta pastel)
-         ================================================================= -->
-    <section class="ss-cierre" aria-labelledby="ss-cierre-titulo">
-      <div class="contenedor ss-cierre__interior ss-aparece">
-        <span class="ss-insignia">SolarStrom</span>
-        <h2 id="ss-cierre-titulo">Empieza a ahorrar en tu recibo de luz</h2>
-        <p>Cuéntanos cuánto pagas de luz y te preparamos una cotización sin compromiso.</p>
-        <div class="portada__botones">
-          <a class="boton boton--claro" href="https://wa.me/524491835772"
-             data-whatsapp="Hola GreatLife, me interesa una cotización de SolarStrom." target="_blank" rel="noopener">
-            <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-            Escríbenos por WhatsApp
-          </a>
-          <a class="boton boton--borde" href="tel:+524491835772">
-            <svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg>
-            Llamar
-          </a>
-        </div>
-      </div>
-    </section>
-
     <!-- 9. CONTACTO: cierre de la página -->
     <section class="seccion contacto-final ss-contacto" id="contacto-empresa" aria-labelledby="contacto-empresa-titulo">
       <div class="contenedor cierre__interior">
-        <span class="etiqueta">Contacto</span>
-        <h2 id="contacto-empresa-titulo">¿Te interesa SolarStrom? <span class="ss-marcador">Hablemos</span></h2>
+        <h2 id="contacto-empresa-titulo">¿Te interesa SolarStrom? Hablemos</h2>
         <address class="contacto-final__datos">
           <strong>GreatLife</strong><br>
           <!-- DIRECCIÓN: si cambia, actualizar en todo el sitio -->
@@ -631,7 +603,7 @@
           Cel. <a href="tel:+524491835772">(449) 183 57 72</a>
         </address>
         <div class="portada__botones">
-          <a class="boton boton--claro" href="https://wa.me/524491835772" data-whatsapp target="_blank" rel="noopener">
+          <a class="boton boton--principal" href="https://wa.me/524491835772" data-whatsapp="Hola GreatLife, me interesa una cotización de SolarStrom." target="_blank" rel="noopener">
             <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Contáctanos por WhatsApp
           </a>

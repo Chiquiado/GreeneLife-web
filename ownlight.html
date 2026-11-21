@@ -63,8 +63,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Source+Sans+3:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Rediseño "Almanac" (nov 2026). Para volver al diseño anterior, borra la línea de abajo. -->
+  <link rel="stylesheet" href="css/rediseno.css">
   <script src="js/main.js" defer></script>
 </head>
 <body class="ss-pagina ol-pagina">  <!-- "ss-pagina": estilo claro de SolarStrom; "ol-pagina": paleta azul cielo de Ownlight (ver CSS 4.4-F) -->
@@ -211,8 +213,7 @@
     <section class="seccion ss-seccion" id="beneficios" aria-labelledby="beneficios-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Beneficios</span>
-          <h2 id="beneficios-titulo">Lo que la luz de Ownlight <span class="ss-marcador">te aporta</span></h2>
+          <h2 id="beneficios-titulo">Lo que la luz de Ownlight te aporta</h2>
           <p>Todas nuestras soluciones usan iluminación solar, electricidad verde o tecnología de bajo consumo.</p>
         </div>
         <ul class="ss-ventajas ss-ventajas--3">
@@ -264,8 +265,7 @@
     <section class="seccion ss-seccion ss-seccion--azul" id="como-funciona" aria-labelledby="como-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Cómo funciona</span>
-          <h2 id="como-titulo">Un día con <span class="ss-marcador">Ownlight</span></h2>
+          <h2 id="como-titulo">Un día con Ownlight</h2>
           <p>De día el sol ilumina por dentro y carga las lámparas; de noche se enciende la luz que se guardó.</p>
         </div>
 
@@ -522,8 +522,7 @@
     <section class="seccion ss-seccion" id="soluciones" aria-labelledby="soluciones-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Soluciones</span>
-          <h2 id="soluciones-titulo">Tres formas de <span class="ss-marcador">iluminar</span></h2>
+          <h2 id="soluciones-titulo">Tres formas de iluminar</h2>
         </div>
 
         <div class="ss-soluciones ss-soluciones--3">
@@ -613,8 +612,7 @@
     <section class="seccion ss-seccion ss-seccion--azul" id="usos" aria-labelledby="usos-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Dónde se usa</span>
-          <h2 id="usos-titulo">Luz para cada <span class="ss-marcador">lugar</span></h2>
+          <h2 id="usos-titulo">Luz para cada lugar</h2>
         </div>
         <ul class="ol-usos">
           <li class="ol-uso ss-aparece">
@@ -682,8 +680,7 @@
     <section class="seccion seccion--suave" id="marcas" aria-labelledby="marcas-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro">
-          <span class="etiqueta">Marcas</span>
-          <h2 id="marcas-titulo">Marcas que <span class="ss-marcador">manejamos</span></h2>
+          <h2 id="marcas-titulo">Marcas que manejamos</h2>
         </div>
         <ul class="logos logos--muchos">
               <li class="logo-tarjeta"><img src="assets/marcas/lux-power-tek.png" alt="Lux Power Tek" width="320" height="75" loading="lazy"></li>
@@ -722,33 +719,11 @@
         </ul>
       </div>
     </section>
-    <!-- =================================================================
-         7. CIERRE: llamado a la acción (banda azul cielo)
-         ================================================================= -->
-    <section class="ss-cierre" aria-labelledby="ss-cierre-titulo">
-      <div class="contenedor ss-cierre__interior ss-aparece">
-        <span class="ss-insignia">Ownlight</span>
-        <h2 id="ss-cierre-titulo">Ilumina con inteligencia</h2>
-        <p>Cuéntanos qué lugar quieres iluminar y te preparamos una cotización sin compromiso.</p>
-        <div class="portada__botones">
-          <a class="boton boton--claro" href="https://wa.me/524491835772"
-             data-whatsapp="Hola GreatLife, me interesa una cotización de Ownlight." target="_blank" rel="noopener">
-            <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-            Escríbenos por WhatsApp
-          </a>
-          <a class="boton boton--borde" href="tel:+524491835772">
-            <svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg>
-            Llamar
-          </a>
-        </div>
-      </div>
-    </section>
 
     <!-- 8. CONTACTO: cierre de la página -->
     <section class="seccion contacto-final ss-contacto" id="contacto-empresa" aria-labelledby="contacto-empresa-titulo">
       <div class="contenedor cierre__interior">
-        <span class="etiqueta">Contacto</span>
-        <h2 id="contacto-empresa-titulo">¿Te interesa Ownlight? <span class="ss-marcador">Hablemos</span></h2>
+        <h2 id="contacto-empresa-titulo">¿Te interesa Ownlight? Hablemos</h2>
         <address class="contacto-final__datos">
           <strong>GreatLife</strong><br>
           <!-- DIRECCIÓN: si cambia, actualizar en todo el sitio -->
@@ -756,7 +731,7 @@
           Cel. <a href="tel:+524491835772">(449) 183 57 72</a>
         </address>
         <div class="portada__botones">
-          <a class="boton boton--claro" href="https://wa.me/524491835772" data-whatsapp target="_blank" rel="noopener">
+          <a class="boton boton--principal" href="https://wa.me/524491835772" data-whatsapp="Hola GreatLife, me interesa una cotización de Ownlight." target="_blank" rel="noopener">
             <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Contáctanos por WhatsApp
           </a>

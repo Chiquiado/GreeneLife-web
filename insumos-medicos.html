@@ -62,8 +62,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Source+Sans+3:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Rediseño "Almanac" (nov 2026). Para volver al diseño anterior, borra la línea de abajo. -->
+  <link rel="stylesheet" href="css/rediseno.css">
   <script src="js/main.js" defer></script>
 </head>
 <body class="ss-pagina im-pagina">  <!-- "ss-pagina": estilo claro de SolarStrom; "im-pagina": paleta rosa y vino de la línea médica y veterinaria (ver CSS 4.4-I) -->
@@ -217,8 +219,7 @@
     <section class="seccion ss-seccion" id="ofrecemos" aria-labelledby="ofrecemos-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Qué ofrecemos</span>
-          <h2 id="ofrecemos-titulo">Qué <span class="ss-marcador">ofrecemos</span></h2>
+          <h2 id="ofrecemos-titulo">Qué ofrecemos</h2>
         </div>
         <ul class="ol-usos im-ofrecemos">
           <li class="ol-uso ss-aparece">
@@ -259,8 +260,7 @@
                <img class="foto-real im-inyector__foto" src="assets/fotos/insumos-inyector.jpg" alt="(describe la foto)" loading="lazy" width="1200" height="900"> -->
           <div class="foto im-inyector__foto"><span class="foto__leyenda">FOTO: inyector sin aguja</span></div>
           <div class="im-inyector__texto">
-            <span class="etiqueta">Inyectores</span>
-            <h2 id="inyectores-titulo">Inyectores <span class="ss-marcador">sin aguja</span></h2>
+            <h2 id="inyectores-titulo">Inyectores sin aguja</h2>
             <p>Un inyector sin aguja es un dispositivo que administra medicamento sin usar aguja. Pregúntanos qué modelos distribuimos y cómo conseguirlos.</p>
             <ul class="lista-check">
               <li>Para personas con diabetes</li>
@@ -295,8 +295,7 @@
     <section class="seccion ss-seccion ss-seccion--azul" id="principio" aria-labelledby="principio-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Cómo funciona, en general</span>
-          <h2 id="principio-titulo">Principio <span class="ss-marcador">general</span></h2>
+          <h2 id="principio-titulo">Principio general</h2>
         </div>
 
         <div class="im-principio" data-flujo>
@@ -386,8 +385,7 @@
     <section class="seccion ss-seccion" id="antes" aria-labelledby="antes-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Antes de elegir</span>
-          <h2 id="antes-titulo">Antes de elegir un <span class="ss-marcador">producto de salud</span></h2>
+          <h2 id="antes-titulo">Antes de elegir un producto de salud</h2>
         </div>
         <ul class="ss-ventajas ss-ventajas--3">
           <li class="ss-ventaja ss-aparece">
@@ -418,8 +416,7 @@
         <div class="im-mas ss-aparece">
           <span class="im-mas__icono" aria-hidden="true"><svg class="icono"><use href="#i-caja"/></svg></span>
           <div>
-            <span class="etiqueta">Más productos</span>
-            <h2 id="mas-titulo">Una línea <span class="ss-marcador">en crecimiento</span></h2>
+            <h2 id="mas-titulo">Una línea en crecimiento</h2>
             <p>Nuestra línea médica y veterinaria está creciendo. Si buscas otro insumo médico o veterinario, pregúntanos.</p>
             <a class="boton boton--principal" href="https://wa.me/524491835772"
                data-whatsapp="Hola GreatLife, ¿qué otros insumos médicos y veterinarios distribuyen?" target="_blank" rel="noopener">
@@ -431,33 +428,10 @@
       </div>
     </section>
 
-    <!-- =================================================================
-         7. CIERRE: llamado a la acción (banda pastel rosa)
-         ================================================================= -->
-    <section class="ss-cierre" aria-labelledby="ss-cierre-titulo">
-      <div class="contenedor ss-cierre__interior ss-aparece">
-        <span class="ss-insignia">Línea médica y veterinaria</span>
-        <h2 id="ss-cierre-titulo">Pregunta por lo que necesitas</h2>
-        <p>Escríbenos y te decimos qué productos e insumos tenemos disponibles.</p>
-        <div class="portada__botones">
-          <a class="boton boton--claro" href="https://wa.me/524491835772"
-             data-whatsapp="Hola GreatLife, quiero información de la línea médica y veterinaria." target="_blank" rel="noopener">
-            <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-            Escríbenos por WhatsApp
-          </a>
-          <a class="boton boton--borde" href="tel:+524491835772">
-            <svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg>
-            Llamar
-          </a>
-        </div>
-      </div>
-    </section>
-
     <!-- 8. CONTACTO: cierre de la página -->
     <section class="seccion contacto-final ss-contacto" id="contacto-empresa" aria-labelledby="contacto-empresa-titulo">
       <div class="contenedor cierre__interior">
-        <span class="etiqueta">Contacto</span>
-        <h2 id="contacto-empresa-titulo">¿Buscas algún producto o insumo? <span class="ss-marcador">Hablemos</span></h2>
+        <h2 id="contacto-empresa-titulo">¿Buscas algún producto o insumo? Hablemos</h2>
         <address class="contacto-final__datos">
           <strong>GreatLife</strong><br>
           <!-- DIRECCIÓN: si cambia, actualizar en todo el sitio -->
@@ -465,7 +439,7 @@
           Cel. <a href="tel:+524491835772">(449) 183 57 72</a>
         </address>
         <div class="portada__botones">
-          <a class="boton boton--claro" href="https://wa.me/524491835772" data-whatsapp target="_blank" rel="noopener">
+          <a class="boton boton--principal" href="https://wa.me/524491835772" data-whatsapp="Hola GreatLife, quiero información de la línea médica y veterinaria." target="_blank" rel="noopener">
             <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Contáctanos por WhatsApp
           </a>

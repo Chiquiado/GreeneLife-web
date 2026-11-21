@@ -68,8 +68,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Source+Sans+3:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Rediseño "Almanac" (nov 2026). Para volver al diseño anterior, borra la línea de abajo. -->
+  <link rel="stylesheet" href="css/rediseno.css">
   <script src="js/main.js" defer></script>
 </head>
 <body class="ss-pagina gd-pagina">  <!-- "ss-pagina": estilo claro de SolarStrom; "gd-pagina": paleta arena y ocre de Geodrill (ver CSS 4.4-H) -->
@@ -217,8 +219,7 @@
     <section class="seccion ss-seccion" id="promesa" aria-labelledby="promesa-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Nuestra promesa</span>
-          <h2 id="promesa-titulo">Segura, cómoda <span class="ss-marcador">y efectiva</span></h2>
+          <h2 id="promesa-titulo">Segura, cómoda y efectiva</h2>
         </div>
         <ul class="gd-promesa">
           <li class="gd-promesa__tarjeta ss-aparece">
@@ -261,8 +262,7 @@
     <section class="seccion ss-seccion ss-seccion--azul" id="proceso" aria-labelledby="proceso-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">El proceso</span>
-          <h2 id="proceso-titulo">De la roca <span class="ss-marcador">al mineral</span></h2>
+          <h2 id="proceso-titulo">De la roca al mineral</h2>
           <p>En una mina la roca pasa por varias etapas, y en cada una se usan productos distintos.</p>
         </div>
 
@@ -500,8 +500,7 @@
     <section class="seccion ss-seccion" id="productos" aria-labelledby="productos-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <span class="etiqueta">Productos</span>
-          <h2 id="productos-titulo">8 categorías para <span class="ss-marcador">tu operación</span></h2>
+          <h2 id="productos-titulo">8 categorías para tu operación</h2>
         </div>
         <ul class="ol-usos gd-categorias">
           <li class="ol-uso gd-categoria ss-aparece">
@@ -596,7 +595,6 @@
             <span class="foto-ilustrativa__etiqueta">Imagen ilustrativa</span>
           </div>
           <div class="gd-brocas__texto">
-            <span class="etiqueta">Brocas</span>
             <h3>Brocas para fracturar y remover roca</h3>
             <p>Brocas diseñadas para fracturar y remover roca por percusión, rotación o ambas.</p>
             <ul class="lista-check">
@@ -614,8 +612,7 @@
     <section class="seccion seccion--suave" id="marcas" aria-labelledby="marcas-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro">
-          <span class="etiqueta">Marcas</span>
-          <h2 id="marcas-titulo">Marcas que <span class="ss-marcador">manejamos</span></h2>
+          <h2 id="marcas-titulo">Marcas que manejamos</h2>
         </div>
         <ul class="logos logos--muchos">
               <li class="logo-tarjeta"><img src="assets/marcas/lux-power-tek.png" alt="Lux Power Tek" width="320" height="75" loading="lazy"></li>
@@ -654,33 +651,11 @@
         </ul>
       </div>
     </section>
-    <!-- =================================================================
-         6. CIERRE: llamado a la acción (banda pastel arena)
-         ================================================================= -->
-    <section class="ss-cierre" aria-labelledby="ss-cierre-titulo">
-      <div class="contenedor ss-cierre__interior ss-aparece">
-        <span class="ss-insignia">Geodrill</span>
-        <h2 id="ss-cierre-titulo">Cuenta con tu proveedor minero</h2>
-        <p>Cuéntanos qué necesita tu operación y te preparamos una cotización sin compromiso.</p>
-        <div class="portada__botones">
-          <a class="boton boton--claro" href="https://wa.me/524491835772"
-             data-whatsapp="Hola GreatLife, me interesa una cotización de Geodrill." target="_blank" rel="noopener">
-            <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-            Escríbenos por WhatsApp
-          </a>
-          <a class="boton boton--borde" href="tel:+524491835772">
-            <svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg>
-            Llamar
-          </a>
-        </div>
-      </div>
-    </section>
 
     <!-- 7. CONTACTO: cierre de la página -->
     <section class="seccion contacto-final ss-contacto" id="contacto-empresa" aria-labelledby="contacto-empresa-titulo">
       <div class="contenedor cierre__interior">
-        <span class="etiqueta">Contacto</span>
-        <h2 id="contacto-empresa-titulo">¿Te interesa Geodrill? <span class="ss-marcador">Hablemos</span></h2>
+        <h2 id="contacto-empresa-titulo">¿Te interesa Geodrill? Hablemos</h2>
         <address class="contacto-final__datos">
           <strong>GreatLife</strong><br>
           <!-- DIRECCIÓN: si cambia, actualizar en todo el sitio -->
@@ -688,7 +663,7 @@
           Cel. <a href="tel:+524491835772">(449) 183 57 72</a>
         </address>
         <div class="portada__botones">
-          <a class="boton boton--claro" href="https://wa.me/524491835772" data-whatsapp target="_blank" rel="noopener">
+          <a class="boton boton--principal" href="https://wa.me/524491835772" data-whatsapp="Hola GreatLife, me interesa una cotización de Geodrill." target="_blank" rel="noopener">
             <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Contáctanos por WhatsApp
           </a>
