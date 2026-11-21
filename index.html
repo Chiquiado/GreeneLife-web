@@ -181,8 +181,10 @@
       <img class="portada__fondo" src="assets/fotos/portada.jpg" alt="" width="1920" height="1080" fetchpriority="high">
 
       <div class="contenedor portada__contenido">
-        <span class="etiqueta etiqueta--clara">Empresa 100% mexicana · Empresa ecológica</span>
+        <!-- Título y UNA frase que dice qué hacemos (antes era una etiqueta en mayúsculas encima del título;
+             sus datos, "100% mexicana" y "ecológica", ahora van dentro de la frase) -->
         <h1 id="portada-titulo">Tecnología y energía limpia</h1>
+        <p class="portada__texto">Empresa 100% mexicana y ecológica de energía solar para hogares y empresas.</p>
         <div class="portada__botones">
           <a class="boton boton--claro" href="historia.html">
             Ver más<span class="solo-lector"> sobre nuestra historia</span>
@@ -202,8 +204,7 @@
     <section class="seccion" id="sectores" aria-labelledby="sectores-titulo">
       <div class="contenedor quienes">
         <div class="encabezado">
-          <span class="etiqueta">Quiénes somos</span>
-          <h2 id="sectores-titulo">Proyectos integrales para <span class="acento">cada sector</span></h2>
+          <h2 id="sectores-titulo">Proyectos integrales para cada sector</h2>
           <p>Somos GreatLife: más de 12 años en desarrollo tecnológico, asesoría e implementación de proyectos de generación eléctrica y aprovechamiento de recursos naturales. Atendemos a los sectores industrial, comercial, ganadero, minero, agrícola y de vivienda.</p>
         </div>
         <!-- Cifras (datos confirmados por el cliente). Usamos una lista porque son varios datos del mismo tipo. -->
@@ -240,8 +241,7 @@
     <section class="seccion seccion--oscura" id="empresas" aria-labelledby="empresas-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro">
-          <span class="etiqueta">Nuestras empresas</span>
-          <h2 id="empresas-titulo">Una solución para <span class="acento">cada necesidad</span></h2>
+          <h2 id="empresas-titulo">Nuestras empresas</h2>
           <p>GreatLife agrupa empresas especializadas en energía, iluminación, seguridad, eficiencia y proveeduría.</p>
         </div>
       </div>
@@ -336,8 +336,7 @@
     <section class="seccion seccion--suave" id="como-funciona" aria-labelledby="como-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro">
-          <span class="etiqueta">Cómo funciona</span>
-          <h2 id="como-titulo">Tu sistema solar en <span class="acento">3 pasos</span></h2>
+          <h2 id="como-titulo">Tu sistema solar en 3 pasos</h2>
           <p>Te acompañamos desde la primera llamada hasta que empiezas a ahorrar.</p>
         </div>
 
@@ -379,8 +378,7 @@
 
         <!-- Columna de datos de contacto -->
         <div class="contacto__info">
-          <span class="etiqueta">Contacto</span>
-          <h2 id="contacto-titulo">Hablemos de <span class="acento">tu proyecto</span></h2>
+          <h2 id="contacto-titulo">Hablemos de tu proyecto</h2>
           <p class="contacto__intro">Cotización gratis y sin compromiso. Escríbenos por WhatsApp o déjanos tus datos y te contactamos.</p>
 
           <a class="boton boton--principal contacto__whatsapp" href="https://wa.me/524491835772" data-whatsapp target="_blank" rel="noopener">
@@ -409,7 +407,7 @@
               Jesús María, Aguascalientes, México</span>
             </p>
           </address>
-          <p class="contacto__cobertura">Sede en Aguascalientes · Atendemos en todo México</p>
+          <p class="contacto__cobertura">Sede en Aguascalientes, atendemos en todo México</p>
         </div>
 
         <!-- Formulario. novalidate: la validación la hace main.js con mensajes en español -->
