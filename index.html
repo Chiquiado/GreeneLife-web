@@ -79,7 +79,7 @@
   <link rel="stylesheet" href="css/rediseno.css">
   <script src="js/main.js" defer></script>
 </head>
-<body>
+<body class="inicio-pagina">  <!-- "inicio-pagina": reglas solo del inicio (ver css/rediseno.css, sección 14) -->
   <!-- Enlace oculto que aparece al presionar Tab: permite a quien usa teclado saltar directo al contenido -->
   <a class="salto" href="#contenido">Saltar al contenido</a>
 
@@ -228,68 +228,25 @@
     </section>
 
     <!-- =================================================================
-         4. MISIÓN (texto de la presentación de la empresa, diapositiva 3)
+         4. VISIÓN Y MERCADO (presentación de la empresa, diapositivas 4 y 5)
+         Una sección dividida a la mitad: Visión a la izquierda y Mercado a
+         la derecha. En celular quedan una debajo de la otra.
          ================================================================= -->
-    <section class="seccion seccion--suave" id="mision" aria-labelledby="mision-titulo">
-      <div class="contenedor mision">
-        <h2 id="mision-titulo">Misión</h2>
-        <p class="mision__texto">Contribuir y posicionarnos como líderes en el sector solar, ofreciendo tecnología y soluciones de última generación con los más altos estándares de calidad para la satisfacción de nuestros clientes.</p>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         5. MERCADO (presentación de la empresa, diapositivas 5 y 25)
-         Cada sector es una fila: nombre, tarifa de CFE y a quién va dirigido.
-         Las claves de tarifa (GDMTH, PDBT, DAC...) van en letra mono, como en una tabla.
-         ================================================================= -->
-    <section class="seccion" id="mercado" aria-labelledby="mercado-titulo">
-      <div class="contenedor">
-        <div class="encabezado">
-          <h2 id="mercado-titulo">Mercado</h2>
-          <p>Llegamos a los sectores industrial, comercial, ganadero, minero, agrícola y de vivienda con proyectos integrales y soluciones para sus nuevas demandas de energía.</p>
+    <section class="seccion seccion--suave" id="vision-mercado" aria-label="Visión y mercado">
+      <div class="contenedor mitades">
+        <div class="mitad" id="vision">
+          <h2 id="vision-titulo">Visión</h2>
+          <p>Convertirnos en una compañía global que encabece el uso de ahorro de energía, como es la energía solar como una energía fiable y que contribuya a la protección del medio ambiente.</p>
         </div>
-        <ul class="mercado">
-          <li class="mercado__fila">
-            <h3 class="mercado__sector">Industrial</h3>
-            <span class="mercado__tarifa">GDMTH</span>
-            <p class="mercado__texto">Grandes empresas manufactureras y de transformación.</p>
-          </li>
-          <li class="mercado__fila">
-            <h3 class="mercado__sector">Agropecuario</h3>
-            <span class="mercado__tarifa">GDMTO</span>
-            <p class="mercado__texto">Campo y ganadería, donde el costo de la luz frena la productividad.</p>
-          </li>
-          <li class="mercado__fila">
-            <h3 class="mercado__sector">Minero</h3>
-            <span class="mercado__tarifa" aria-hidden="true">—</span>
-            <p class="mercado__texto">Soluciones para cualquier mina donde la energía eléctrica es vital.</p>
-          </li>
-          <li class="mercado__fila">
-            <h3 class="mercado__sector">Pequeños negocios</h3>
-            <span class="mercado__tarifa">PDBT</span>
-            <p class="mercado__texto">Tortillerías, neverías, carnicerías, abarrotes y negocios donde la luz es un insumo principal.</p>
-          </li>
-          <li class="mercado__fila">
-            <h3 class="mercado__sector">Hogares de alto consumo</h3>
-            <span class="mercado__tarifa">DAC</span>
-            <p class="mercado__texto">Casas con Tarifa Doméstica de Alto Consumo.</p>
-          </li>
-          <li class="mercado__fila">
-            <h3 class="mercado__sector">Hogares</h3>
-            <span class="mercado__tarifa">01</span>
-            <p class="mercado__texto">Casas que pagan más de $800 al bimestre.</p>
-          </li>
-          <li class="mercado__fila">
-            <h3 class="mercado__sector">Gobierno</h3>
-            <span class="mercado__tarifa" aria-hidden="true">—</span>
-            <p class="mercado__texto">Oficinas, parques, alumbrado público y demás espacios públicos.</p>
-          </li>
-        </ul>
+        <div class="mitad" id="mercado">
+          <h2 id="mercado-titulo">Mercado</h2>
+          <p>Llegamos a los sectores industriales, comerciales, ganaderos, minero, agrícolas y de vivienda a través de proyectos integrales y de diferentes soluciones que buscan satisfacer las nuevas demandas de energía de nuestros clientes.</p>
+        </div>
       </div>
     </section>
 
     <!-- =================================================================
-         6. NUESTRAS EMPRESAS — carrusel giratorio
+         5. NUESTRAS EMPRESAS — carrusel giratorio
          Cómo funciona (resumen):
          - JavaScript le pone a cada tarjeta un atributo data-pos con su lugar
            respecto al centro: 0 = centro, -1 / 1 = a los lados, -2 / 2 = extremos,
@@ -514,7 +471,7 @@
             <li><a href="#inicio">Inicio</a></li>
             <li><a href="historia.html">Nuestra historia</a></li>
             <li><a href="solarstrom.html#certificaciones">Certificaciones</a></li>
-            <li><a href="#mision">Misión</a></li>
+            <li><a href="#vision">Visión</a></li>
             <li><a href="#mercado">Mercado</a></li>
             <li><a href="#contacto">Contacto</a></li>
           </ul>
