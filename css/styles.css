@@ -206,9 +206,12 @@
 html {
   scroll-behavior: smooth;                         /* desplazamiento suave al usar el menú */
   scroll-padding-top: calc(var(--alto-barra) + 8px); /* evita que la barra fija tape el título de la sección */
+  overflow-x: clip;   /* candado: si algo se sale por la derecha, se recorta y la página no se mueve de lado.
+                         "clip" (no "hidden") para no romper la barra pegada arriba (sticky) */
 }
 
 body {
+  overflow-x: clip;   /* el mismo candado (ver html) */
   margin: 0;
   font-family: var(--fuente);
   font-size: 1.0625rem;      /* 17px: cómodo de leer en celular */
@@ -359,7 +362,7 @@ a:hover { color: var(--verde-boton-hover); }
 .foto-ilustrativa > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .foto-ilustrativa__etiqueta {
   position: absolute; left: 8px; bottom: 8px; padding: 2px 10px;
-  font-size: .78rem; font-weight: 700; line-height: 1.5; color: #fff;
+  font-size: .78rem; font-weight: 700; line-height: 1.5; color: var(--blanco);
   background: rgba(0, 0, 0, .7); border-radius: 999px;
 }
 
@@ -838,7 +841,7 @@ a:hover { color: var(--verde-boton-hover); }
 
 /* ---------- 4.4-C Certificaciones y cuadrículas de logos ---------- */
 .certificaciones { display: grid; gap: 40px; }
-@media (min-width: 900px) { .certificaciones { grid-template-columns: 4fr 3fr; gap: 32px; } }
+@media (min-width: 900px) { .certificaciones { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); gap: 32px; } }
 .certificaciones__titulo { margin-bottom: 16px; font-size: 1.15rem; text-align: center; color: var(--texto); }
 
 /* Cuadrícula de logos: flex-wrap acomoda los que quepan por fila y
@@ -916,7 +919,7 @@ a:hover { color: var(--verde-boton-hover); }
 
 /* Logo + texto lado a lado (SolarWatch: apoyo de Conacyt) */
 .respaldo { display: grid; gap: 24px; align-items: center; }
-@media (min-width: 768px) { .respaldo { grid-template-columns: 220px 1fr; gap: 40px; } }
+@media (min-width: 768px) { .respaldo { grid-template-columns: 220px minmax(0, 1fr); gap: 40px; } }
 .respaldo img { width: 100%; max-width: 220px; height: auto; padding: 16px; background: var(--blanco); border-radius: var(--radio); }
 .respaldo p { margin: 0; color: var(--texto-suave); }
 
@@ -1138,9 +1141,9 @@ a:hover { color: var(--verde-boton-hover); }
   .ss-portada--anima .ss-portada__leyenda { --o: var(--o-logo, 1); }
   .ss-portada--anima .ss-insignia         { --o: var(--o-insignia, 1); }
   .ss-portada--anima .portada__contenido > .etiqueta { --o: var(--o-insignia, 1); }   /* inicio: la etiqueta de arriba */
-  .ss-portada--anima .ss-portada__texto   { --o: var(--o-texto, 1); }
+  .ss-portada--anima :is(.ss-portada__texto, .portada__contenido > .portada__texto) { --o: var(--o-texto, 1); }   /* .portada__texto: la frase del inicio */
   .ss-portada--anima .portada__botones    { --o: var(--o-botones, 1); }
-  .ss-portada--anima :is(.ss-portada__logo, .ss-portada__leyenda, .ss-insignia, .portada__contenido > .etiqueta, .ss-portada__texto, .portada__botones) {
+  .ss-portada--anima :is(.ss-portada__logo, .ss-portada__leyenda, .ss-insignia, .portada__contenido > .etiqueta, .ss-portada__texto, .portada__contenido > .portada__texto, .portada__botones) {
     opacity: var(--o);
     transform: translateY(calc((1 - var(--o)) * 24px));
   }
@@ -1175,7 +1178,7 @@ a:hover { color: var(--verde-boton-hover); }
    align-items: start → abrir "Conocer más" en una tarjeta NO estira a las demás.
    Para que cerradas midan lo mismo, main.js les pone un min-height igual por fila. */
 .ss-soluciones { display: grid; gap: 24px; align-items: start; }
-@media (min-width: 640px) { .ss-soluciones { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 640px) { .ss-soluciones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ss-solucion {
   display: flex; flex-direction: column;   /* columna: así el botón puede irse al fondo */
   padding: 28px 24px;
@@ -1305,7 +1308,7 @@ a:hover { color: var(--verde-boton-hover); }
 .ss .lista-check li::before { background-color: var(--menta-pastel); box-shadow: inset 0 0 0 1.5px var(--menta-oscuro); }
 
 /* Campos de la calculadora */
-.ss .campo input:focus { border-color: var(--menta-oscuro); }
+.ss .campo input:focus-visible { outline-color: var(--menta-oscuro); }   /* foco por contorno, igual que en el resto del sitio */
 .ss .campo input[type="range"], .ss .opcion input { accent-color: var(--menta-oscuro); }   /* 4.2:1, mínimo 3:1 para controles */
 .ss .opcion:has(input:checked) { border-color: var(--menta-oscuro); background: var(--menta-pastel); }
 
@@ -2163,7 +2166,7 @@ a:hover { color: var(--verde-boton-hover); }
   display: grid; gap: 24px; align-items: center; margin-top: 40px; padding: 24px;
   background: var(--azul-claro); border-radius: var(--radio);
 }
-@media (min-width: 768px) { .gd-brocas { grid-template-columns: 1fr 1fr; gap: 40px; padding: 32px; } }
+@media (min-width: 768px) { .gd-brocas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; padding: 32px; } }
 .gd-brocas__foto { aspect-ratio: 4 / 3; border-radius: var(--radio); }
 .gd-brocas__texto h3 { margin: 10px 0 8px; font-size: 1.5rem; color: var(--verde-noche); }
 .gd-brocas__texto p { color: var(--verde-noche); }
@@ -2355,7 +2358,7 @@ a:hover { color: var(--verde-boton-hover); }
   display: grid; gap: 28px; align-items: center; padding: 24px;
   background: var(--azul-claro); border-radius: var(--radio);
 }
-@media (min-width: 768px) { .im-inyector { grid-template-columns: 1fr 1fr; gap: 44px; padding: 36px; } }
+@media (min-width: 768px) { .im-inyector { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; padding: 36px; } }
 .im-inyector__foto { aspect-ratio: 4 / 3; border-radius: var(--radio); }
 .im-inyector__texto h2 { margin: 10px 0 12px; }
 .im-inyector__texto p { color: var(--verde-noche); }
@@ -2550,7 +2553,9 @@ a:hover { color: var(--verde-boton-hover); }
   border-radius: 10px;
 }
 .campo textarea { min-height: 130px; resize: vertical; }
-.campo input:focus, .campo select:focus, .campo textarea:focus { border-color: var(--verde-boton); }
+/* Foco de los campos: un contorno (outline) por fuera, no un cambio de borde.
+   Así el campo no cambia de tamaño ni de forma, y aparece al instante. */
+.campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible { outline-color: var(--verde-boton); }
 .campo__ayuda { margin: 8px 0 0; font-size: .925rem; color: var(--texto-suave); }
 
 /* Campo con el signo $ dentro */
@@ -2592,7 +2597,9 @@ a:hover { color: var(--verde-boton-hover); }
 .ss-barras__titulo { margin: 0 0 10px; color: #e6efe9; font-weight: 600; }
 .ss-barra { display: grid; grid-template-columns: 7.5em 1fr auto; align-items: center; gap: 10px; margin-bottom: 8px; font-size: .925rem; }
 .ss-barra__pista { height: 14px; background: rgba(255, 255, 255, .12); border-radius: 999px; overflow: hidden; }
-.ss-barra__relleno { display: block; height: 100%; width: 0; border-radius: inherit; transition: width .6s ease-out; }
+/* La barra mide todo el ancho y se "estira" desde la izquierda con scaleX (0 = vacía, 1 = llena); main.js pone el valor.
+   Animar transform es más fluido que animar el ancho. La pista (con overflow: hidden) le redondea las puntas. */
+.ss-barra__relleno { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; transition: transform .6s ease-out; }
 .ss-barra__relleno--actual { background: var(--texto-suave); }   /* gris: 4.2:1 sobre la menta pastel */
 .ss-barra__relleno--solar { background: var(--menta-texto); }   /* verde oscuro: 4.6:1 sobre la menta pastel */
 .ss-barra__valor { font-weight: 800; }
@@ -2670,8 +2677,8 @@ a:hover { color: var(--verde-boton-hover); }
 }
 
 .pie__columnas { display: grid; gap: 40px; }
-@media (min-width: 768px)  { .pie__columnas { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1100px) { .pie__columnas { grid-template-columns: 1.5fr 1fr 1.1fr 1.3fr; } }
+@media (min-width: 768px)  { .pie__columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .pie__columnas { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.3fr); } }
 
 /* inline-block: los enlaces "en línea" no se pueden agrandar con scale; así sí */
 .pie a { display: inline-block; color: var(--blanco); text-decoration: none; }
@@ -2770,6 +2777,13 @@ a:hover { color: var(--verde-boton-hover); }
     background-color var(--interaccion-tiempo) ease-out,
     border-color var(--interaccion-tiempo) ease-out,
     box-shadow var(--interaccion-tiempo) ease-out;
+}
+/* Con el teclado, la marca de foco aparece AL INSTANTE (sin desvanecerse): quien navega con Tab
+   necesita ver de inmediato dónde está. Por eso aquí se quita "box-shadow" de la transición
+   (los enlaces del menú dibujan su subrayado de foco con box-shadow). */
+:is(.boton, .enlace-flecha, .enlace-accion, .barra__boton-menu, .menu__lista a,
+    .whatsapp-flotante, .pie a, .tarjeta-enlace, .logo-tarjeta):focus-visible {
+  transition-property: scale, translate, color, background-color, border-color;
 }
 
 /* 5.3 Mouse encima — solo en dispositivos con mouse (hover: hover).

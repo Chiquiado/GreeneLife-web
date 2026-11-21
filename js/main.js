@@ -258,8 +258,9 @@ function calcularAhorro() {
   mostrarConConteo(textoPagoSolar, pagoConSolar);
 
   // Barras: el pago actual es el 100 %; el pago con solar, lo que queda
-  barraActual.style.width = pago.valor > 0 ? '100%' : '0';
-  barraSolar.style.width = pago.valor > 0 ? (100 - porcentaje) + '%' : '0';
+  // Se usa "scaleX" (estirar de 0 a 1) en vez de cambiar el ancho: el navegador lo anima más fluido.
+  barraActual.style.transform = 'scaleX(' + (pago.valor > 0 ? 1 : 0) + ')';
+  barraSolar.style.transform = 'scaleX(' + (pago.valor > 0 ? (100 - porcentaje) / 100 : 0) + ')';
 
   // Ahorro acumulado (ahorro anual × años), sin considerar cambios en la tarifa
   listaAcumulado.innerHTML = '';
@@ -646,7 +647,7 @@ function iniciarPortadaAnimada(seccion) {
   const aparecen = [
     ['.ss-portada__logo', '--o-logo', PORTADA_VENTANAS.logo],
     ['.ss-insignia, .portada__contenido > .etiqueta', '--o-insignia', PORTADA_VENTANAS.insignia],
-    ['.ss-portada__texto', '--o-texto', PORTADA_VENTANAS.texto],
+    ['.ss-portada__texto, .portada__contenido > .portada__texto', '--o-texto', PORTADA_VENTANAS.texto],
     ['.portada__botones', '--o-botones', PORTADA_VENTANAS.botones]
   ].map(function (a) { return { el: seccion.querySelector(a[0]), variable: a[1], ventana: a[2] }; })
    .filter(function (a) { return a.el; });
