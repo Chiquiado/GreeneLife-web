@@ -285,9 +285,10 @@ main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hov
 /* ---------- 9. Logos de certificaciones y marcas: una rejilla de líneas finas ---------- */
 .logos { gap: 0; border-top: var(--rule-hair) solid var(--color-rule-2); border-left: var(--rule-hair) solid var(--color-rule); }
 .logo-tarjeta { background: var(--color-sheet); border: 0; border-right: var(--rule-hair) solid var(--color-rule); border-bottom: var(--rule-hair) solid var(--color-rule); }
-/* En la sección "Marcas" (SolarStrom y SolarHeat) los logos ya no tienen fondo blanco,
-   así que la celda toma el mismo color que el fondo de la sección. Solo quedan las líneas finas. */
-#marcas .logo-tarjeta { background: transparent; }
+/* Los logos de marcas, certificaciones y clientes ya no tienen fondo blanco,
+   así que todas las celdas toman el mismo color que el fondo de la sección. Solo quedan las líneas finas.
+   (Las imágenes originales, con fondo blanco, están en assets/originales/.) */
+.logo-tarjeta { background: transparent; }
 .logo-tarjeta span { font-family: var(--font-body); color: var(--color-muted); }
 .certificaciones__titulo, .logos__subtitulo { font-family: var(--font-display); font-weight: 600; color: var(--color-ink); }
 
@@ -313,7 +314,8 @@ main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hov
 }
 .etiqueta { letter-spacing: 0; text-transform: none; font-family: var(--font-body); font-weight: 500; font-size: var(--text-sm); color: var(--color-muted); background: none; border: 0; padding: 0; }
 .cabecera-pagina { background: var(--color-ink); }
-.cabecera-pagina__logo, .respaldo img { background: var(--color-sheet); }
+.cabecera-pagina__logo { background: var(--color-sheet); }
+.respaldo img { background: transparent; } /* logo de RENIECYT en SolarWatch: ya sin fondo blanco */
 
 /* ---------- 13. Movimiento: solo cambia el color (sin lift ni escala) ---------- */
 @media (hover: hover) {
