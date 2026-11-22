@@ -111,7 +111,7 @@ body {
 }
 ::selection { background: color-mix(in oklab, var(--color-accent) 25%, transparent); color: var(--color-ink); }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 0; }
-:is(.seccion--oscura, .pie, .ss-porque, .portada, .ss-portada--foto) :focus-visible { outline-color: var(--color-sheet); }
+:is(.seccion--oscura, .pie, .portada, .ss-portada--foto) :focus-visible { outline-color: var(--color-sheet); }
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
@@ -121,7 +121,7 @@ h1, h2, h3, h4 {
   overflow-wrap: break-word; min-width: 0;
 }
 /* Sobre fotos y bandas oscuras, los títulos heredan el color claro de su sección */
-:is(.portada, .ss-portada--foto, .seccion--oscura, .ss-porque, .pie, .cabecera-pagina) :is(h1, h2, h3, h4) { color: inherit; }
+:is(.portada, .ss-portada--foto, .seccion--oscura, .pie, .cabecera-pagina) :is(h1, h2, h3, h4) { color: inherit; }
 h1 { letter-spacing: -0.035em; line-height: .98; }
 h2 { line-height: 1.05; }
 h3, .ss h3, main h3 { line-height: 1.2; letter-spacing: -0.01em; font-family: var(--font-display); font-weight: 600; }
@@ -188,15 +188,15 @@ main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hov
 /* ---------- 6. Secciones: papel, papel 2 y UNA banda de tinta ---------- */
 .seccion--suave, .ss-seccion--azul { background: var(--color-paper-2); }
 .ss-seccion, .seccion { border-top: var(--rule-hair) solid var(--color-rule); }
-.seccion--oscura, .ss-porque {
+.seccion--oscura {
   background: var(--color-ink);
   color: var(--color-sheet);
 }
-.seccion--oscura .encabezado h2, .ss .ss-porque .encabezado h2, .ss-porque h2 { color: var(--color-sheet); }
-.seccion--oscura .encabezado p, .ss-porque .encabezado p { color: color-mix(in oklab, var(--color-sheet) 85%, var(--color-ink)); }
+.seccion--oscura .encabezado h2 { color: var(--color-sheet); }
+.seccion--oscura .encabezado p { color: color-mix(in oklab, var(--color-sheet) 85%, var(--color-ink)); }
 /* Encabezado de sección: a la izquierda, con una línea firme arriba (como un libro de consulta) */
 .encabezado { padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-rule-2); }
-.seccion--oscura .encabezado, .ss-porque .encabezado { border-top-color: color-mix(in oklab, var(--color-sheet) 60%, transparent); }
+.seccion--oscura .encabezado { border-top-color: color-mix(in oklab, var(--color-sheet) 60%, transparent); }
 .encabezado--centro { text-align: left; }
 .encabezado--centro p { margin-inline: 0; }
 .encabezado p { color: var(--color-muted); max-width: 60ch; }
@@ -219,9 +219,6 @@ main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hov
   border-top: var(--rule-bar) solid var(--color-rule-2);
   padding: var(--space-md) 0 0;
 }
-.ss-porque .ss-razon { border-top-color: color-mix(in oklab, var(--color-sheet) 60%, transparent); color: var(--color-sheet); }
-.ss .ss-porque .ss-razon h3 { color: var(--color-sheet); }
-.ss-porque .ss-razon p { color: color-mix(in oklab, var(--color-sheet) 85%, var(--color-ink)); }
 
 /* Íconos sin círculo de color: del tamaño del texto, en verde */
 :is(.ss-ventaja, .ss-razon, .objetivo, .dato, .ol-uso, .gd-promesa__tarjeta) .icono,
@@ -230,7 +227,7 @@ main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hov
   background: none; border: 0;
   color: var(--color-accent);
 }
-.ss-porque .ss-razon .icono, .seccion--oscura .paso__icono { color: var(--color-accent-soft); }
+.seccion--oscura .paso__icono { color: var(--color-accent-soft); }
 .lista-check li::before, .ss .lista-check li::before { background-color: transparent; border: var(--rule-hair) solid var(--color-accent); }
 
 /* "Cómo funciona" (inicio) y "Por qué" (SolarStrom): el texto se ve siempre, sin esperar al mouse */
@@ -269,10 +266,7 @@ main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hov
 .cifra__numero { color: var(--color-ink); font-size: clamp(2.25rem, 3vw + 1rem, 3.25rem); }
 .cifra__texto { color: var(--color-muted); }
 
-/* Cifras de SolarStrom ("Más de 100", "Más de 6 años") sobre la banda de tinta */
-.ss-cifras { justify-content: flex-start; gap: var(--space-xl); }
-.ss-cifras li { background: transparent; padding: 0; text-align: left; color: var(--color-sheet); font-weight: 400; }
-.ss-cifras strong { font-size: clamp(2rem, 2.5vw + 1rem, 3rem); color: var(--color-sheet); }
+/* Las cifras de SolarStrom ("Más de 100", "Más de 6 años") están en la sección 16 */
 
 /* Campos: borde fino gris y esquinas rectas */
 .campo input, .campo select, .campo textarea { background: var(--color-sheet); border: var(--rule-hair) solid var(--color-muted); }
@@ -346,3 +340,70 @@ main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hov
 .inicio-pagina :is(main, .pie) :is(p, li, address, label, legend, small, .requerido, .cifra__texto, .pie__sede, input, select, textarea):not(.carrusel *, .portada *) {
   font-size: var(--texto-inicio);
 }
+
+/* ---------- 16. SolarStrom: banda "Verde. Así queremos que sea el futuro" (#por-que) ----------
+   Antes era una banda oscura con cifras enormes y tres columnas con línea gruesa.
+   Ahora es una sección CLARA y ordenada, con mucho aire:
+     1) el título es lo primero que se lee;
+     2) el párrafo tiene un ancho cómodo de lectura (unos 62 caracteres por línea);
+     3) las cifras van en una fila discreta, más chicas que el título;
+     4) las 3 razones quedan bajo UNA sola línea fina, sin líneas por columna.
+   El verde solo aparece en 3 detalles pequeños: los íconos de las razones.
+   Arriba tiene la portada (foto) y abajo "Soluciones" (papel), por eso usa papel 2:
+   se distingue de sus vecinas sin ser otra banda oscura. */
+.ss-porque {
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  padding-block: clamp(80px, 9vw, 144px);   /* más alto que antes: mejor amplia que apretada */
+}
+/* Encabezado: línea fina en vez de la firme, y el párrafo en tinta suave */
+.ss-porque .encabezado { border-top: var(--rule-hair) solid var(--color-rule-2); padding-top: var(--space-lg); margin-bottom: 0; }
+.ss .ss-porque .encabezado h2 { color: var(--color-ink); margin-bottom: var(--space-lg); }
+.ss-porque .encabezado p { max-width: 62ch; color: var(--color-ink-2); margin: 0; }
+
+/* Cifras: una fila discreta, separada del título con bastante espacio.
+   El número en mono de tamaño medio (28–32 px; el título mide unos 48 px) y la etiqueta chica abajo. */
+.ss-porque .ss-cifras {
+  display: flex; flex-wrap: wrap; justify-content: flex-start;
+  gap: var(--space-lg) var(--space-3xl);
+  margin: var(--space-2xl) 0 0; padding: 0; list-style: none;
+}
+.ss-porque .ss-cifras li {
+  padding: 0; background: transparent; text-align: left;
+  font-family: var(--font-body); font-weight: 400;
+  font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted);
+}
+.ss-porque .ss-cifras strong {
+  display: block; margin-bottom: var(--space-2xs);
+  font-size: clamp(1.5rem, 1vw + 1.1rem, 2rem); font-weight: 500; line-height: 1.1;
+  color: var(--color-ink);
+}
+
+/* Las 3 razones: una sola línea fina arriba del grupo (ninguna por columna).
+   Celular: una debajo de otra con buen espacio. Desde 900 px: tres columnas. */
+.ss-porque .ss-razones {
+  display: grid; gap: var(--space-2xl);
+  margin-top: var(--space-3xl); padding-top: var(--space-2xl);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+@media (min-width: 900px) {
+  .ss-porque .ss-razones { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xl) var(--space-xl); }
+}
+.ss-porque .ss-razon {
+  display: flex; flex-direction: column; gap: 0;
+  padding: 0; border: 0; background: transparent; color: var(--color-ink-2);
+  min-height: 0; cursor: auto;
+}
+/* Ícono chico en el verde del sitio (el único color de acento de la banda).
+   Se usa la versión oscura (--color-accent-2): sobre este papel da 4.3:1; la clara daba 2.9:1, bajo el mínimo de 3:1 para gráficos */
+.ss-porque .ss-razon .icono,
+.ss-porque .ss-razon:is(:hover, :focus-within) .icono {
+  width: 24px; height: 24px; padding: 0; margin-bottom: var(--space-md);
+  background: none; box-shadow: none; color: var(--color-accent-2);
+}
+.ss .ss-porque .ss-razon h3 { margin: 0 0 var(--space-sm); font-size: var(--text-lg); color: var(--color-ink); }
+.ss-porque .ss-razon p { margin: 0; max-width: 40ch; color: var(--color-muted); }
+/* El texto de cada razón se ve SIEMPRE (también en computadora): ya no se esconde hasta pasar el mouse */
+.ss-porque .ss-razon__detalle { display: block; margin: 0; }
+.ss-porque .ss-razon__detalle > p { opacity: 1; overflow: visible; min-height: 0; }
+.ss-porque .ss-razon__detalle > p::before { content: none; }
