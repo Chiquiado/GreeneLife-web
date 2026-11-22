@@ -317,7 +317,7 @@ main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hov
   :is(.servicio, .cifra, .ss-ventaja, .logo-tarjeta, .para-quien__lista li):hover { scale: 1; translate: none; }
 }
 
-/* ---------- 14. Inicio: Visión y Mercado (sección dividida a la mitad) ---------- */
+/* ---------- 14. Inicio: Visión y Misión (a la mitad) y Mercado abajo ---------- */
 /* Dos columnas iguales, cada una con su título y su párrafo, separadas por una
    línea vertical fina. En celular quedan una debajo de la otra. */
 .mitades { display: grid; gap: var(--space-xl); }
@@ -328,6 +328,9 @@ main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hov
   .mitades { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
   .mitad { padding-right: var(--gap-columns); }
   .mitad + .mitad { padding-left: var(--gap-columns); padding-right: 0; border-left: var(--rule-hair) solid var(--color-rule); }
+  /* Mercado: abajo, a todo lo ancho, sin la línea vertical y con espacio arriba */
+  .mitad.mitad--ancha { grid-column: 1 / -1; margin-top: var(--space-2xl); padding-left: 0; padding-right: 0; border-left: 0; }
+  .mitad--ancha p { max-width: 70ch; }
 }
 
 /* ---------- 15. Inicio: TODO el texto del mismo tamaño ----------
