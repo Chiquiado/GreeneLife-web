@@ -146,12 +146,64 @@ window.addEventListener('scroll', function () {
 
 /* =====================================================================
    CALCULADORA DE AHORRO (solarstrom.html)
-   Fórmula (aproximada):
-     ahorro por periodo = pago por periodo × (porcentaje ÷ 100)
-     pago con solar     = pago por periodo × (1 − porcentaje ÷ 100)
-     ahorro anual       = ahorro por periodo × periodos al año (12 mensual, 6 bimestral)
+   Cómo calcula (aproximado), según la TARIFA de CFE que elige el cliente:
+     1. El pago del recibo se pasa a "pesos por mes, sin IVA":  pago ÷ 1.16 ÷ meses del periodo (1 o 2).
+     2. Se resta el cargo fijo de la tarifa: ese no cambia aunque pongas paneles.
+     3. En media tensión (GDMTO, GDMTH, RAMT) una parte del recibo es "demanda" (kW),
+        que los paneles no quitan: solo se toma la parte de energía (ver CALC_FACTOR_CARGA_MT).
+     4. Los pesos de energía se convierten a kWh con el precio de la tarifa.
+        En la tarifa 01 se usan sus escalones (básico, intermedio, excedente).
+     5. kWh que cubren los paneles = kWh × porcentaje elegido.
+     6. Ahorro = esos kWh × precio medio del kWh, más IVA, por los meses del periodo.
+   Con "No sé cuál es mi tarifa" se usa la estimación general: ahorro = pago × porcentaje.
+     pago con solar = pago − ahorro
+     ahorro anual   = ahorro por periodo × periodos al año (12 mensual, 6 bimestral)
    No se guarda ni se envía nada: todo se calcula aquí, en el navegador.
    ===================================================================== */
+
+/* ---- CONFIRMAR con el dueño: precios por tarifa ----
+   TODOS los precios de la calculadora están en esta tabla. Para actualizarlos,
+   cambia solo los números de aquí: la lógica de abajo no se toca.
+
+   Fuente: página oficial de tarifas de CFE (cuotas de NOVIEMBRE de 2026), consultada el 23/11/2026:
+     01    https://app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCRECasa/Tarifas/Tarifa1.aspx
+     DAC   https://app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCRECasa/Tarifas/TarifaDAC.aspx  (región "Central")
+     PDBT  https://app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCRENegocio/Tarifas/PequenaDemandaBT.aspx
+     GDMTO https://app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCRENegocio/Tarifas/GranDemandaMTO.aspx
+     GDMTH https://app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCRENegocio/Tarifas/GranDemandaMTH.aspx
+     RAMT  https://app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCRENegocio/Tarifas/RiegoAgricolaMT.aspx
+   PDBT, GDMTO, GDMTH y RAMT: estado Aguascalientes, municipio Aguascalientes, división Bajío.
+
+   Son VALORES DE REFERENCIA: CFE los actualiza (las tarifas de negocio cambian cada mes)
+   y cambian según la región. Precios en pesos, SIN IVA (CFE los publica así).
+     fijo      = cargo fijo, $ por mes
+     precio    = precio de la energía, $ por kWh
+     escalones = solo tarifa 01: límite de kWh al mes de cada escalón y su precio
+     demanda   = solo media tensión: distribución + capacidad, $ por kW al mes
+     periodo   = cada cuánto se paga normalmente (casas: bimestral; negocios: mensual) */
+const CALC_IVA = 0.16;
+const CALC_TARIFAS = {
+  '01': {
+    nombre: '01 – Casa (consumo normal)', periodo: 'bimestral', fijo: 0, nota: '01',
+    // 75 kWh básicos a $1.144, 65 intermedios a $1.389 y el resto (excedente) a $4.067
+    escalones: [{ hasta: 75, precio: 1.144 }, { hasta: 140, precio: 1.389 }, { hasta: Infinity, precio: 4.067 }]
+  },
+  // CONFIRMAR con el dueño: tomamos la región "Central" de DAC para Aguascalientes
+  'DAC':   { nombre: 'DAC – Casa (alto consumo)', periodo: 'bimestral', fijo: 146.01, precio: 6.869 },
+  'PDBT':  { nombre: 'PDBT – Comercio pequeño (baja tensión)', periodo: 'mensual', fijo: 42.72, precio: 3.719 },
+  'GDMTO': { nombre: 'GDMTO – Industria / empresa (media tensión, ordinaria)', periodo: 'mensual', fijo: 427.19, precio: 1.487, demanda: 97.88 + 324.69, nota: 'mt' },
+  // GDMTH tiene 3 precios: base $1.0228, intermedia $1.8107 y punta $2.0620. Usamos el INTERMEDIO
+  // porque los paneles producen de día, que en esta región es casi todo horario intermedio (CONFIRMAR).
+  'GDMTH': { nombre: 'GDMTH – Industria / empresa (media tensión, horaria)', periodo: 'mensual', fijo: 427.19, precio: 1.8107, demanda: 97.88 + 377.16, nota: 'mt' },
+  'RAMT':  { nombre: 'RAMT – Riego agrícola (media tensión)', periodo: 'mensual', fijo: 427.19, precio: 0.893, demanda: 97.88 + 148.27, nota: 'mt' },
+  'nose':  { nombre: 'No sé cuál es mi tarifa', periodo: null, nota: 'nose' }
+};
+/* CONFIRMAR con el dueño (valor PROVISIONAL, no viene de CFE):
+   "factor de carga" de media tensión = qué tanto usa el negocio su demanda contratada (0.5 = 50 %).
+   Con él estimamos qué parte del recibo es energía y qué parte es demanda.
+   Con 0.5 sale: energía ≈ 56 % del recibo (GDMTO), ≈ 58 % (GDMTH) y ≈ 57 % (RAMT). */
+const CALC_FACTOR_CARGA_MT = 0.5;
+const CALC_HORAS_MES = 730;   // horas promedio de un mes (8760 ÷ 12)
 
 // Da formato de dinero mexicano: 2500 → "$2,500"
 const formatoPesos = new Intl.NumberFormat('es-MX', {
@@ -168,9 +220,62 @@ const CALC_DURACION_CONTEO = 500;     // ms del efecto de conteo de los números
 
 // Datos de cada periodo: cuántos hay en un año y cómo se escribe
 const PERIODOS = {
-  mensual:   { porAnio: 12, texto: 'al mes' },
-  bimestral: { porAnio: 6,  texto: 'al bimestre' }
+  mensual:   { porAnio: 12, meses: 1, texto: 'al mes' },
+  bimestral: { porAnio: 6,  meses: 2, texto: 'al bimestre' }
 };
+
+// Formato de kWh sin decimales: 1234.5 → "1,235"
+const formatoKwh = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 0 });
+
+// Tarifa 01: cuánto cuestan (sin IVA) "kwh" kilowatts-hora en un mes, sumando escalón por escalón
+function costoEscalones(escalones, kwh) {
+  let costo = 0, desde = 0;
+  for (const e of escalones) {
+    if (kwh <= desde) break;
+    costo += (Math.min(kwh, e.hasta) - desde) * e.precio;
+    desde = e.hasta;
+  }
+  return costo;
+}
+
+// Tarifa 01, al revés: con "pesos" (sin IVA) de un mes, ¿cuántos kWh se consumieron?
+function kwhDesdeEscalones(escalones, pesos) {
+  let kwh = 0, desde = 0;
+  for (const e of escalones) {
+    const costoEscalon = (e.hasta - desde) * e.precio;   // Infinity en el último escalón
+    if (pesos <= costoEscalon) return kwh + pesos / e.precio;
+    pesos -= costoEscalon;
+    kwh = e.hasta;
+    desde = e.hasta;
+  }
+  return kwh;
+}
+
+// Media tensión: qué parte del recibo (sin cargo fijo) es energía. El resto es demanda (kW).
+//   energía de 1 kW en un mes = factor de carga × horas del mes × precio del kWh
+function parteEnergia(t) {
+  const energiaPorKw = CALC_FACTOR_CARGA_MT * CALC_HORAS_MES * t.precio;
+  return energiaPorKw / (energiaPorKw + t.demanda);
+}
+
+/* Ahorro de UN MES con la tarifa "t".
+   pagoMes = lo que paga en un mes, con IVA. pct = porcentaje a cubrir (0 a 1).
+   Devuelve { ahorro, kwh, kwhCubiertos, bajoFijo }. kwh es null si la tarifa es "No sé". */
+function ahorroMensual(t, pagoMes, pct) {
+  // "No sé cuál es mi tarifa": estimación general, sin precios
+  if (!t.precio && !t.escalones) return { ahorro: pagoMes * pct, kwh: null, kwhCubiertos: null, bajoFijo: false };
+
+  let energiaPesos = pagoMes / (1 + CALC_IVA) - t.fijo;      // sin IVA y sin cargo fijo
+  if (energiaPesos <= 0) return { ahorro: 0, kwh: 0, kwhCubiertos: 0, bajoFijo: true };
+  if (t.demanda) energiaPesos *= parteEnergia(t);             // media tensión: solo la energía
+
+  const kwh = t.escalones ? kwhDesdeEscalones(t.escalones, energiaPesos) : energiaPesos / t.precio;
+  // Precio MEDIO del kWh. En la 01 los paneles quitan primero los kWh más caros (excedente),
+  // así que el ahorro real puede ser algo mayor; usamos el promedio para no prometer de más.
+  const precioMedio = energiaPesos / kwh;
+  const kwhCubiertos = kwh * pct;
+  return { ahorro: kwhCubiertos * precioMedio * (1 + CALC_IVA), kwh: kwh, kwhCubiertos: kwhCubiertos, bajoFijo: false };
+}
 
 const formCalculadora = document.getElementById('form-calculadora');
 
@@ -192,6 +297,16 @@ const barraSolar = document.getElementById('calc-barra-solar');
 const listaAcumulado = document.getElementById('calc-acumulado');
 const botonCalcWhatsApp = document.getElementById('calc-whatsapp');
 const anuncioCalc = document.getElementById('calc-anuncio');
+const campoTarifa = document.getElementById('calc-tarifa');
+const textoTarifa = document.getElementById('calc-tarifa-nombre');
+const textoEnergia = document.getElementById('calc-energia');
+// Notas que cambian según la tarifa (solo se ve una a la vez)
+const notasTarifa = {
+  nose: document.getElementById('calc-nota-nose'),
+  '01': document.getElementById('calc-nota-01'),
+  mt:   document.getElementById('calc-nota-mt'),
+  fijo: document.getElementById('calc-nota-fijo')
+};
 const reducirMovimientoCalc = window.matchMedia('(prefers-reduced-motion: reduce)');
 let pagoTocado = false;     // solo mostramos errores después de que la persona escribe algo
 let esperaAnuncio = null;
@@ -224,7 +339,9 @@ function mostrarConConteo(elemento, valorFinal) {
   }
   const t0 = performance.now();
   function paso(t) {
-    const p = Math.min(1, (t - t0) / CALC_DURACION_CONTEO);
+    // Math.max(0, …): el primer cuadro puede traer un tiempo un poquito ANTERIOR a t0,
+    // y sin este tope el número se iría por un instante a negativo (por ejemplo "-$381").
+    const p = Math.max(0, Math.min(1, (t - t0) / CALC_DURACION_CONTEO));
     const suave = 1 - Math.pow(1 - p, 3);   // empieza rápido y frena al final
     elemento.textContent = formatoPesos.format(inicio + (valorFinal - inicio) * suave);
     if (p < 1) elemento.dataset.cuadro = requestAnimationFrame(paso);
@@ -234,6 +351,7 @@ function mostrarConConteo(elemento, valorFinal) {
 
 function calcularAhorro() {
   const periodo = PERIODOS[periodoElegido()];
+  const tarifa = CALC_TARIFAS[campoTarifa.value] || CALC_TARIFAS.nose;
   const pago = leerPago();
   const porcentaje = Number(campoPorcentaje.value);
 
@@ -242,14 +360,28 @@ function calcularAhorro() {
   errorPago.textContent = hayError ? pago.error : '';
   campoPago.setAttribute('aria-invalid', hayError ? 'true' : 'false');
 
-  // Las cuentas
-  const ahorro = pago.valor * (porcentaje / 100);
+  // Las cuentas: se calcula un mes con la tarifa y se multiplica por los meses del periodo
+  const mes = ahorroMensual(tarifa, pago.valor / periodo.meses, porcentaje / 100);
+  const ahorro = Math.min(pago.valor, mes.ahorro * periodo.meses);   // nunca más de lo que paga
   const pagoConSolar = pago.valor - ahorro;
   const anual = ahorro * periodo.porAnio;
 
   // Textos que dicen "al mes" o "al bimestre"
   document.querySelectorAll('[data-periodo-texto]').forEach(function (s) { s.textContent = periodo.texto; });
   textoPorcentaje.textContent = porcentaje + ' %';
+
+  // Tarifa elegida y kWh que cubrirían los paneles (solo si sabemos la tarifa y hay un pago válido)
+  textoTarifa.textContent = tarifa.nombre;
+  const hayKwh = pago.valor > 0 && mes.kwh !== null && !mes.bajoFijo;
+  textoEnergia.hidden = !hayKwh;
+  textoEnergia.textContent = hayKwh
+    ? 'Los paneles cubrirían unos ' + formatoKwh.format(mes.kwhCubiertos * periodo.meses) + ' kWh ' + periodo.texto +
+      ' de unos ' + formatoKwh.format(mes.kwh * periodo.meses) + ' kWh que consumes en energía.'
+    : '';
+
+  // Nota de la tarifa: si el pago no alcanza ni el cargo fijo, se avisa eso en su lugar
+  const notaVisible = (pago.valor > 0 && mes.bajoFijo) ? 'fijo' : tarifa.nota;
+  Object.keys(notasTarifa).forEach(function (clave) { notasTarifa[clave].hidden = clave !== notaVisible; });
 
   // Resultados con efecto de conteo
   mostrarConConteo(textoAhorro, ahorro);
@@ -260,7 +392,7 @@ function calcularAhorro() {
   // Barras: el pago actual es el 100 %; el pago con solar, lo que queda
   // Se usa "scaleX" (estirar de 0 a 1) en vez de cambiar el ancho: el navegador lo anima más fluido.
   barraActual.style.transform = 'scaleX(' + (pago.valor > 0 ? 1 : 0) + ')';
-  barraSolar.style.transform = 'scaleX(' + (pago.valor > 0 ? (100 - porcentaje) / 100 : 0) + ')';
+  barraSolar.style.transform = 'scaleX(' + (pago.valor > 0 ? pagoConSolar / pago.valor : 0) + ')';
 
   // Ahorro acumulado (ahorro anual × años), sin considerar cambios en la tarifa
   listaAcumulado.innerHTML = '';
@@ -274,10 +406,11 @@ function calcularAhorro() {
   }
 
   // Botón de WhatsApp con los datos escritos
-  let mensaje = 'Hola GreatLife, me interesa una cotización de SolarStrom.';
+  let mensaje = 'Hola GreatLife, me interesa una cotización de SolarStrom.' +
+    ' Tarifa de CFE: ' + tarifa.nombre + '. Recibo ' + periodoElegido() + '.';
   if (pago.valor > 0) {
-    mensaje += ' Pago de luz: ' + formatoPesos.format(pago.valor) + ' ' + periodo.texto +
-      ' (recibo ' + periodoElegido() + '). Quiero cubrir el ' + porcentaje + ' % con energía solar.' +
+    mensaje += ' Pago de luz: ' + formatoPesos.format(pago.valor) + ' ' + periodo.texto + '.' +
+      ' Quiero cubrir el ' + porcentaje + ' % con energía solar.' +
       ' Ahorro estimado según la calculadora: ' + formatoPesos.format(ahorro) + ' ' + periodo.texto +
       ' (' + formatoPesos.format(anual) + ' al año).';
   }
@@ -287,10 +420,19 @@ function calcularAhorro() {
   clearTimeout(esperaAnuncio);
   esperaAnuncio = setTimeout(function () {
     anuncioCalc.textContent = pago.valor > 0
-      ? 'Ahorro aproximado: ' + formatoPesos.format(ahorro) + ' ' + periodo.texto + ', ' + formatoPesos.format(anual) + ' al año.'
+      ? 'Tarifa ' + tarifa.nombre + '. Ahorro aproximado: ' + formatoPesos.format(ahorro) + ' ' + periodo.texto + ', ' + formatoPesos.format(anual) + ' al año.'
       : '';
   }, CALC_ESPERA_ANUNCIO);
 }
+
+// Elegir tarifa: marca el periodo con el que se paga esa tarifa (la persona aún puede cambiarlo)
+campoTarifa.addEventListener('change', function () {
+  const tarifa = CALC_TARIFAS[campoTarifa.value];
+  if (tarifa && tarifa.periodo) {
+    formCalculadora.querySelector('input[name="periodo"][value="' + tarifa.periodo + '"]').checked = true;
+  }
+  calcularAhorro();
+});
 
 // Escribir en el pago
 campoPago.addEventListener('input', function () { pagoTocado = true; calcularAhorro(); });

@@ -298,6 +298,30 @@ Netlify o Cloudflare publicarán la nueva versión solos en uno o dos minutos.
 
 ---
 
+### Calculadora de ahorro (SolarStrom): precios por tarifa de CFE
+
+La calculadora de `solarstrom.html` pide la **tarifa de CFE** del recibo (01, DAC, PDBT, GDMTO, GDMTH, RAMT o "No sé").
+Al elegir la tarifa marca sola el periodo (casas: bimestral; negocios, industria y riego: mensual).
+Con el precio de esa tarifa convierte lo que paga el cliente a kWh y calcula cuánto cubren los paneles:
+quita el IVA (16 %) y el cargo fijo, y en media tensión (GDMTO, GDMTH, RAMT) solo toma la parte de energía, porque la demanda (kW) no se quita con paneles.
+Con "No sé" usa la estimación general (pago × porcentaje).
+
+**Cómo actualizar los precios (en un solo lugar):**
+1. Abre `js/main.js` y busca `CONFIRMAR con el dueño: precios por tarifa`.
+2. En la tabla `CALC_TARIFAS` cambia solo los números. Son pesos **sin IVA**, como los publica CFE:
+   - `fijo`: cargo fijo, $ al mes.
+   - `precio`: $ por kWh.
+   - `escalones`: solo para la tarifa 01.
+   - `demanda`: distribución + capacidad, $ por kW.
+3. Los precios salen de la página oficial de CFE (las direcciones están en el comentario). En las tarifas de negocio elige el mes, estado **Aguascalientes**, municipio **Aguascalientes** y división **Bajío**. Para DAC usamos la región **Central**.
+4. Actualiza la fecha de consulta en el comentario. Las tarifas de negocio cambian **cada mes**.
+
+Valores actuales: cuotas de noviembre de 2026, consultadas el 23/11/2026. Quedan dos supuestos **provisionales** marcados con CONFIRMAR:
+- `CALC_FACTOR_CARGA_MT = 0.5`: qué parte del recibo de media tensión es energía. No viene de CFE.
+- En GDMTH se usa el precio **intermedio**, porque los paneles producen de día.
+
+La región "Central" de DAC para Aguascalientes también está por confirmar.
+
 ## 7. Pendientes
 
 ### Páginas del sitio

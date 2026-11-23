@@ -380,8 +380,10 @@
     <!-- =================================================================
          4. CALCULADORA DE AHORRO
          El cálculo lo hace main.js (bloque "CALCULADORA DE AHORRO").
-           ahorro por periodo = pago × porcentaje
-           ahorro anual       = ahorro por periodo × (12 si es mensual, 6 si es bimestral)
+         Usa la TARIFA de CFE: convierte el pago a kWh con el precio de esa tarifa
+         (sin IVA, sin cargo fijo y, en media tensión, sin la parte de demanda) y calcula
+         cuánto cubren los paneles. Los precios están en main.js, tabla CALC_TARIFAS.
+           ahorro anual = ahorro por periodo × (12 si es mensual, 6 si es bimestral)
          No se guarda ni se envía nada: todo se calcula en tu navegador.
          ================================================================= -->
     <section class="seccion seccion--suave ss-seccion ss-seccion--azul" id="ahorro" aria-labelledby="ahorro-titulo">
@@ -393,6 +395,26 @@
           <!-- Cada <label> está unido a su campo con for="..." = id="...":
                al tocar el texto se activa el campo y los lectores de pantalla lo leen en voz alta. -->
           <form id="form-calculadora" novalidate>
+            <!-- Tarifa de CFE. Los precios de cada tarifa están en main.js (tabla CALC_TARIFAS).
+                 Al elegir una tarifa, main.js marca solo el periodo que le corresponde
+                 (casas: bimestral; comercios, industria y riego: mensual). -->
+            <div class="campo">
+              <label for="calc-tarifa">Tarifa de tu recibo de CFE</label>
+              <select id="calc-tarifa" name="tarifa" aria-describedby="calc-tarifa-ayuda">
+                <option value="01">01 – Casa (consumo normal)</option>
+                <option value="DAC">DAC – Casa (alto consumo)</option>
+                <option value="PDBT">PDBT – Comercio pequeño (baja tensión)</option>
+                <option value="GDMTO">GDMTO – Industria / empresa (media tensión, ordinaria)</option>
+                <option value="GDMTH">GDMTH – Industria / empresa (media tensión, horaria)</option>
+                <option value="RAMT">RAMT – Riego agrícola (media tensión)</option>
+                <option value="nose" selected>No sé cuál es mi tarifa</option>
+              </select>
+              <p class="campo__ayuda" id="calc-tarifa-ayuda">
+                Tu tarifa aparece en tu recibo de CFE, en el campo "Tarifa".
+                Si dice 1A, 1B, 1C, 1D, 1E o 1F, elige "01 – Casa".
+              </p>
+            </div>
+
             <!-- ¿El recibo es mensual o bimestral? (CFE suele cobrar cada dos meses en casas) -->
             <fieldset class="campo campo--opciones">
               <legend>Mi recibo de luz es</legend>
@@ -434,6 +456,11 @@
 
         <!-- Tarjeta de resultados -->
         <div class="calculadora__resultado ss-resultado ss-aparece">
+          <!-- Tarifa elegida y energía que cubrirían los paneles (main.js los llena) -->
+          <p class="ss-tarifa-elegida">
+            Tarifa: <strong id="calc-tarifa-nombre">No sé cuál es mi tarifa</strong>
+            <span id="calc-energia" hidden></span>
+          </p>
           <div class="resultado">
             <span class="resultado__etiqueta">Ahorro <span data-periodo-texto>al mes</span> aproximado</span>
             <span class="resultado__valor" id="calc-mensual">$0</span>
@@ -465,8 +492,25 @@
             <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Quiero esta cotización
           </a>
+          <!-- Notas según la tarifa: main.js muestra solo la que corresponde (atributo hidden).
+               Sin JavaScript se ve la de "No sé", que es la opción marcada de inicio. -->
+          <p class="calculadora__aviso ss-nota-tarifa" id="calc-nota-nose">
+            Estimación general. Con tu recibo te damos un cálculo más exacto.
+          </p>
+          <p class="calculadora__aviso ss-nota-tarifa" id="calc-nota-01" hidden>
+            En la tarifa 01 el precio sube por escalones (básico, intermedio y excedente), así que el cálculo es aproximado.
+          </p>
+          <p class="calculadora__aviso ss-nota-tarifa" id="calc-nota-mt" hidden>
+            En tarifas de media tensión, los paneles reducen la parte de energía de tu recibo; el cargo por demanda se analiza en la visita técnica.
+          </p>
+          <p class="calculadora__aviso ss-nota-tarifa" id="calc-nota-fijo" hidden>
+            Tu pago es menor o igual al cargo fijo de esta tarifa, que no cambia con paneles. Revisa la cantidad o el periodo.
+          </p>
           <p class="calculadora__aviso">
-            Este es un estimado. La cotización real depende de tu consumo, ubicación y condiciones del lugar de instalación.
+            Este es un estimado informativo, no una cotización ni una promesa de ahorro. La cotización real depende de tu consumo, ubicación y condiciones del lugar de instalación.
+          </p>
+          <p class="calculadora__aviso">
+            <small>Precios de referencia de CFE, pueden variar. Estimación informativa.</small>
           </p>
           <!-- Solo para lectores de pantalla: resume el resultado un momento después de que dejas de escribir -->
           <p class="solo-lector" aria-live="polite" id="calc-anuncio"></p>

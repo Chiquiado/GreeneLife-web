@@ -415,3 +415,13 @@ main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hov
 .ss-porque .ss-razon__detalle { display: block; margin: 0; }
 .ss-porque .ss-razon__detalle > p { opacity: 1; overflow: visible; min-height: 0; }
 .ss-porque .ss-razon__detalle > p::before { content: none; }
+
+/* ---------- 17. Calculadora de SolarStrom: tarifa de CFE ---------- */
+/* Línea con la tarifa elegida y los kWh que cubrirían los paneles, arriba del resultado */
+.ss-tarifa-elegida { margin: 0 0 var(--space-md); padding-bottom: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); }
+.ss-tarifa-elegida strong { color: var(--color-ink); }
+.ss-tarifa-elegida span { display: block; margin-top: var(--space-2xs); color: var(--color-ink-2); }
+/* El texto de cada opción es largo: que el selector nunca se salga de su columna en celular */
+#calc-tarifa { max-width: 100%; text-overflow: ellipsis; }
+/* Nota de la tarifa: un filete a la izquierda para distinguirla del aviso general */
+.ss-nota-tarifa { padding-left: var(--space-sm); border-left: var(--rule-bar) solid var(--color-accent); }
