@@ -114,53 +114,190 @@
   </header>
 
   <main id="contenido">
+    <!-- =================================================================
+         NUESTRA HISTORIA (página "Ver más" de la portada)
+         Estructura de página corporativa, como las de los grandes fabricantes solares:
+           0. Cabecera con un índice de la página
+           1. Quiénes somos: perfil y cifras
+           2. Misión, visión y mercado
+           3. Cómo trabajamos: el servicio integral en 6 pasos
+           4. El grupo: las 6 empresas
+           5. Certificaciones
+           6. Clientes
+           7. Cierre
+         Los textos vienen de la presentación de la empresa, con la redacción corregida.
+         PENDIENTE (pedir al dueño): año de fundación e hitos para una línea de tiempo,
+         valores, fotos reales, proyectos destacados y estados donde se ha trabajado.
+         ================================================================= -->
 
-    <!-- Cabecera de la página (franja verde oscuro) -->
+    <!-- 0. Cabecera (banda de tinta) con un índice para saltar a cada sección -->
     <section class="cabecera-pagina" aria-labelledby="historia-titulo">
       <div class="contenedor">
         <h1 id="historia-titulo">Más de 12 años generando energía limpia</h1>
         <p class="cabecera-pagina__texto">Una empresa 100% mexicana dedicada al desarrollo tecnológico y a proyectos de energía para el cuidado del medio ambiente.</p>
+        <nav class="gl-indice" aria-label="En esta página">
+          <ul>
+            <li><a href="#quienes-somos">Quiénes somos</a></li>
+            <li><a href="#mision-vision">Misión y visión</a></li>
+            <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
+            <li><a href="#grupo">Nuestras empresas</a></li>
+            <li><a href="#certificaciones">Certificaciones</a></li>
+            <li><a href="#clientes">Clientes</a></li>
+          </ul>
+        </nav>
       </div>
     </section>
 
-    <!-- 1. HISTORIA -->
-    <section class="seccion" id="historia" aria-labelledby="historia-sec-titulo">
-      <div class="contenedor">
-        <div class="encabezado">
-          <h2 id="historia-sec-titulo">Tecnología y proyectos de energía desde hace más de 12 años</h2>
-          <p>A lo largo de más de 12 años hemos desarrollado tecnología y proyectos de energía para la industria, los comercios y los hogares. Hoy sumamos más de 300 sistemas instalados y más de 20,000 paneles solares suministrados.</p>
+    <!-- 1. QUIÉNES SOMOS: texto a la izquierda, cifras a la derecha (en celular, una debajo de otra) -->
+    <section class="seccion" id="quienes-somos" aria-labelledby="quienes-titulo">
+      <div class="contenedor gl-perfil">
+        <div class="gl-perfil__texto">
+          <h2 id="quienes-titulo">Quiénes somos</h2>
+          <p>Somos una empresa 100% mexicana con más de 12 años en el desarrollo tecnológico, la asesoría y la implementación de proyectos de generación eléctrica y de aprovechamiento de recursos naturales para el cuidado del medio ambiente.</p>
+          <p>Hemos desarrollado tecnología y proyectos de energía para la industria, los comercios y los hogares. Hoy sumamos más de 300 sistemas instalados y más de 20,000 paneles solares suministrados.</p>
+          <p>Desde Jesús María, Aguascalientes, acompañamos cada proyecto de principio a fin: del estudio de viabilidad al mantenimiento.</p>
         </div>
-        <ul class="cifras__lista">
+        <ul class="cifras__lista gl-perfil__cifras">
           <li class="cifra"><span class="cifra__numero">+12</span><span class="cifra__texto">años de experiencia</span></li>
           <li class="cifra"><span class="cifra__numero">+300</span><span class="cifra__texto">sistemas instalados</span></li>
           <li class="cifra"><span class="cifra__numero">+20,000</span><span class="cifra__texto">paneles solares suministrados</span></li>
+          <!-- CONFIRMAR con el dueño: la presentación dice "alrededor de 10,000 KW/H".
+               Lo tomamos como capacidad instalada (10,000 kW = 10 MW), que cuadra con 20,000 paneles de unos 500 W. -->
+          <li class="cifra"><span class="cifra__numero">≈10 MW</span><span class="cifra__texto">de capacidad instalada</span></li>
         </ul>
       </div>
     </section>
 
-    <!-- 2. OBJETIVOS: misión y visión -->
-    <section class="seccion seccion--suave" id="objetivos" aria-labelledby="objetivos-titulo">
-      <div class="contenedor">
-        <div class="encabezado encabezado--centro">
-          <h2 id="objetivos-titulo">Hacia dónde vamos</h2>
+    <!-- 2. MISIÓN, VISIÓN Y MERCADO (mismos textos y diseño que en el inicio: dos mitades y el mercado abajo) -->
+    <section class="seccion seccion--suave" id="mision-vision" aria-label="Misión, visión y mercado">
+      <div class="contenedor mitades">
+        <div class="mitad">
+          <h2 id="mision-titulo">Misión</h2>
+          <p>Contribuir y posicionarnos como líderes en el sector solar, ofreciendo tecnología y soluciones de última generación con los más altos estándares de calidad para la satisfacción de nuestros clientes.</p>
         </div>
-        <div class="objetivos">
-          <article class="objetivo">
-            <svg class="icono objetivo__icono" aria-hidden="true"><use href="#i-check"/></svg>
-            <h3>Misión</h3>
-            <p>Ser líder en el sector solar, ofreciendo tecnología y soluciones de última generación con altos estándares de calidad.</p>
-          </article>
-          <article class="objetivo">
-            <svg class="icono objetivo__icono" aria-hidden="true"><use href="#i-ahorro"/></svg>
-            <h3>Visión</h3>
-            <p>Ser una compañía global que encabece el ahorro de energía, con la energía solar como una fuente fiable que protege el medio ambiente.</p>
-          </article>
+        <div class="mitad">
+          <h2 id="vision-titulo">Visión</h2>
+          <p>Convertirnos en una compañía global que encabece el ahorro de energía, impulsando la energía solar como una fuente fiable que contribuye a la protección del medio ambiente.</p>
+        </div>
+        <div class="mitad mitad--ancha">
+          <h2 id="mercado-titulo">Mercado</h2>
+          <p>Llegamos a los sectores industrial, comercial, ganadero, minero, agrícola y de vivienda con proyectos integrales y soluciones que responden a las nuevas demandas de energía de nuestros clientes.</p>
         </div>
       </div>
     </section>
 
-    <!-- 3. CLIENTES (logos en assets/clientes/, tomados de la presentación) -->
-    <section class="seccion" id="clientes" aria-labelledby="clientes-titulo">
+    <!-- 3. CÓMO TRABAJAMOS: los 6 pasos del servicio (diapositiva "¿Qué incluye el servicio?").
+         CONFIRMAR con el dueño: las frases de cada paso las redactamos a partir del título;
+         sobre todo qué cubre la garantía (paso 2) y el beneficio fiscal (paso 3, de la diapositiva "Beneficio fiscal"). -->
+    <section class="seccion" id="como-trabajamos" aria-labelledby="como-titulo">
+      <div class="contenedor">
+        <div class="encabezado">
+          <h2 id="como-titulo">Cómo trabajamos</h2>
+          <p>Un servicio integral: nos encargamos de todo el proyecto, desde la primera revisión hasta el mantenimiento.</p>
+        </div>
+        <ol class="gl-proceso">
+          <li class="gl-paso">
+            <h3>Estudio de viabilidad</h3>
+            <p>Revisamos tu consumo y el lugar de instalación para saber qué sistema te conviene y cuánto puedes ahorrar.</p>
+          </li>
+          <li class="gl-paso">
+            <h3>Desarrollo del proyecto garantizado</h3>
+            <p>Diseñamos e instalamos el sistema a la medida, con equipos de las mejores marcas y con garantía.</p>
+          </li>
+          <li class="gl-paso">
+            <h3>Modelos de negocio fiscales y financieros</h3>
+            <p>Te orientamos sobre las formas de pago y el beneficio fiscal: los sistemas fotovoltaicos se pueden deducir al 100% en un año.</p>
+          </li>
+          <li class="gl-paso">
+            <h3>Gestión de recursos</h3>
+            <p>Nos encargamos de conseguir los equipos y materiales que necesita tu proyecto.</p>
+          </li>
+          <li class="gl-paso">
+            <h3>Seguimiento y monitoreo</h3>
+            <p>Después de instalar, revisamos que tu sistema produzca lo esperado.</p>
+          </li>
+          <li class="gl-paso">
+            <h3>Mantenimiento</h3>
+            <p>Damos mantenimiento a tus sistemas fotovoltaicos para que sigan rindiendo con los años.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. EL GRUPO: las 6 empresas, una fila por empresa con su enlace.
+         (Insumos médicos no aparece: su página sigue oculta hasta confirmar lo legal con COFEPRIS.) -->
+    <section class="seccion seccion--suave" id="grupo" aria-labelledby="grupo-titulo">
+      <div class="contenedor">
+        <div class="encabezado">
+          <h2 id="grupo-titulo">Un grupo, seis empresas</h2>
+          <p>Cada empresa de GreatLife se especializa en una forma de aprovechar mejor la energía.</p>
+        </div>
+        <ul class="gl-grupo">
+          <li class="gl-empresa">
+            <h3>SolarStrom</h3>
+            <p>Sistemas fotovoltaicos interconectados o autónomos, inversores y baterías.</p>
+            <a href="solarstrom.html">Conocer SolarStrom<svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          </li>
+          <li class="gl-empresa">
+            <h3>SolarHeat</h3>
+            <p>Calentadores solares para casa, comercio e industria, y minisplits ahorradores.</p>
+            <a href="solarheat.html">Conocer SolarHeat<svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          </li>
+          <li class="gl-empresa">
+            <h3>Ownlight</h3>
+            <p>Iluminación LED, lámparas solares y tubos solares.</p>
+            <a href="ownlight.html">Conocer Ownlight<svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          </li>
+          <li class="gl-empresa">
+            <h3>SolarWatch</h3>
+            <p>Torres de vigilancia que funcionan con energía solar para ranchos, granjas, industrias y minas.</p>
+            <a href="solarwatch.html">Conocer SolarWatch<svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          </li>
+          <li class="gl-empresa">
+            <h3>The Best Force</h3>
+            <p>Eficiencia energética: monitoreo del consumo con Eniscope y ahorro en refrigeración con Cooledge.</p>
+            <a href="the-best-force.html">Conocer The Best Force<svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          </li>
+          <li class="gl-empresa">
+            <h3>Geodrill</h3>
+            <p>Brocas, refacciones y equipo de seguridad para la minería.</p>
+            <a href="geodrill.html">Conocer Geodrill<svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. CERTIFICACIONES (los mismos logos que en SolarStrom, en assets/certificaciones/) -->
+    <section class="seccion" id="certificaciones" aria-labelledby="certificaciones-titulo">
+      <div class="contenedor">
+        <div class="encabezado">
+          <h2 id="certificaciones-titulo">Certificaciones</h2>
+          <p>La empresa y los equipos que instalamos cuentan con estas certificaciones.</p>
+        </div>
+        <div class="certificaciones">
+          <div class="certificaciones__grupo">
+            <h3 class="certificaciones__titulo">De la empresa</h3>
+            <ul class="logos">
+              <li class="logo-tarjeta"><img src="assets/certificaciones/reniecyt.png" alt="" width="301" height="167" loading="lazy"><span>RENIECYT</span></li>
+              <li class="logo-tarjeta"><img src="assets/certificaciones/ageca.png" alt="" width="320" height="107" loading="lazy"><span>AGECA</span></li>
+              <li class="logo-tarjeta"><img src="assets/certificaciones/ance.png" alt="" width="224" height="200" loading="lazy"><span>ANCE</span></li>
+              <li class="logo-tarjeta"><img src="assets/certificaciones/fide.png" alt="" width="198" height="200" loading="lazy"><span>FIDE</span></li>
+            </ul>
+          </div>
+          <div class="certificaciones__grupo">
+            <h3 class="certificaciones__titulo">De nuestros equipos</h3>
+            <ul class="logos">
+              <li class="logo-tarjeta"><img src="assets/certificaciones/etl-intertek.png" alt="" width="190" height="200" loading="lazy"><span>ETL (Intertek)</span></li>
+              <li class="logo-tarjeta"><img src="assets/certificaciones/tuv-sud-iso-9001.png" alt="" width="234" height="200" loading="lazy"><span>TÜV SÜD ISO 9001</span></li>
+              <li class="logo-tarjeta"><img src="assets/certificaciones/ul.png" alt="" width="200" height="199" loading="lazy"><span>UL</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CLIENTES (logos en assets/clientes/, tomados de la presentación) -->
+    <section class="seccion seccion--suave" id="clientes" aria-labelledby="clientes-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro">
           <h2 id="clientes-titulo">Confían en nosotros</h2>
@@ -195,7 +332,7 @@
     </section>
 
 
-    <!-- Llamado a la acción -->
+    <!-- 7. Cierre: llamado a la acción -->
     <section class="seccion cierre" aria-labelledby="cierre-titulo">
       <div class="contenedor cierre__interior">
         <h2 id="cierre-titulo">¿Listo para tu proyecto?</h2>
@@ -205,7 +342,6 @@
         </div>
       </div>
     </section>
-
   </main>
   <!-- =====================================================================
        9. PIE DE PÁGINA
