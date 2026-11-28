@@ -16,21 +16,39 @@
      <link rel="stylesheet" href="css/rediseno.css">
    de cada página (o usa la rama de git "respaldo-antes-rediseno").
 
-   La idea del diseño (tema "Almanac" de hallmark, con el verde de GreatLife):
-     - Papel gris pizarra, tinta azul casi negra, UN solo color de acento: el verde del logo.
-     - Títulos en Hanken Grotesk, textos en Newsreader (letra con remates, de libro),
-       y las CIFRAS en IBM Plex Mono, alineadas como en una tabla.
+   La idea del diseño (tema "Almanac" de hallmark, con el verde de GreatLife).
+   Ajustado el 28/11/2026 para verse más profesional:
+     - Fondo casi blanco (papel) y hojas blancas; bandas de azul marino casi negro
+       (carrusel, cabeceras y pie) para dar ritmo claro / oscuro.
+     - UN solo color de acento: el verde del logo, solo en botones, enlaces, íconos y líneas.
+     - El naranja del sol del logo (#FFAA01) aparece en UN solo detalle decorativo:
+       la línea corta bajo los títulos de sección (sección 19). Nunca como color de texto.
+     - TODO en Hanken Grotesk (títulos y textos). Las cifras grandes en negrita con
+       números tabulares (todos del mismo ancho), para que se alineen en columna.
+     - Texto que no es título: 18 px en todas las páginas (sección 15).
      - Nada de tarjetas con sombra ni esquinas redondas: las secciones se separan
        con líneas finas (1 px) o una línea firme (2 px).
      - Lo que NO cambia a propósito: el carrusel de empresas y la animación de la portada.
 
-   Contraste medido (WCAG AA: 4.5:1 texto normal, 3:1 gráficos y texto grande):
-     --color-ink-2 sobre --color-paper ............ 9.6:1 ✓ texto normal
-     --color-muted sobre --color-paper ............ 5.0:1 ✓ texto secundario
-     --color-accent-ink sobre --color-accent ...... 5.0:1 ✓ botón verde
-     --color-accent-2 sobre --color-paper ......... 4.8:1 ✓ texto verde chico (hover)
-     --color-accent sobre --color-paper ........... 3.2:1 ✓ solo líneas, íconos y subrayados
-     --color-sheet sobre --color-ink .............. 15:1  ✓ texto claro en las bandas oscuras
+   Contraste medido el 28/11/2026 (WCAG AA: 4.5:1 texto normal; 3:1 texto grande, íconos y controles).
+   Fondos: paper 97 %, paper-2 94.5 %, paper-3 91.5 %, sheet 99.5 % (todos oklch, casi blancos).
+     --color-ink sobre --color-paper ............. 16.9:1 ✓ títulos
+     --color-ink-2 sobre --color-paper ........... 14.2:1 ✓ texto normal (12.1:1 sobre paper-3)
+     --color-muted sobre --color-paper ............ 6.8:1 ✓ texto secundario (5.8:1 sobre paper-3, 7.3:1 sobre sheet)
+     --color-muted (borde de campos) sobre sheet .. 7.3:1 ✓ controles
+     --color-accent-ink sobre --color-accent ...... 4.8:1 ✓ texto del botón verde
+     --color-accent sobre --color-paper ........... 4.8:1 ✓ texto, íconos y líneas verdes
+     --color-accent sobre --color-paper-3 ......... 4.0:1 ✗ texto chico → ahí se usa --color-accent-2
+     --color-accent-2 sobre --color-paper ......... 6.8:1 ✓ texto verde chico (5.8:1 sobre paper-3)
+     --color-focus sobre --color-paper ............ 4.9:1 ✓ anillo de foco (4.2:1 sobre paper-3)
+     --color-rule-2 sobre --color-paper .......... 11.6:1 ✓ líneas firmes (2 px) de los encabezados
+     --color-sheet sobre --color-ink ............. 18.2:1 ✓ texto claro en las bandas oscuras
+     --color-accent-soft sobre --color-ink ........ 9.2:1 ✓ enlaces al pasar el mouse en el pie
+     --color-rule sobre --color-paper ............. 1.5:1 — líneas finas DECORATIVAS entre filas: no llevan
+                                                          información (WCAG 1.4.11 no las exige). Si se quieren
+                                                          más marcadas, oscurece --color-rule en tokens.css.
+     naranja #FFAA01 sobre --color-paper .......... 1.8:1 — solo adorno decorativo (sin texto ni información);
+                                                          sobre la tinta da 9.7:1.
    ===================================================================== */
 
 /* ---------- 1. Colores: el verde de GreatLife como único acento ---------- */
@@ -105,7 +123,7 @@ body {
   background: var(--color-paper);
   color: var(--color-ink-2);
   font-family: var(--font-body);
-  font-size: 1.125rem;        /* 18px: Newsreader se ve más chica que una letra sin remates */
+  font-size: 1.125rem;        /* 18 px: tamaño base de todo el texto */
   line-height: 1.55;
   caret-color: var(--color-accent);
 }
@@ -137,11 +155,11 @@ main p a:not(.boton), main address a:not(.boton), .enlace-accion {
 }
 main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hover { text-decoration-thickness: 2px; color: var(--color-ink); }
 
-/* Cifras: siempre en mono y con números del mismo ancho (se alinean en columna) */
+/* Cifras: Hanken Grotesk en negrita, con números TABULARES (todos del mismo ancho, se alinean en columna) */
 :is(.cifra__numero, .resultado__valor, .ss-barra__valor, .ss-cifras strong, .ss-acumulado strong, .num) {
-  font-family: var(--font-outlier);
+  font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
@@ -338,15 +356,14 @@ main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hov
   .mitad--ancha p { max-width: 70ch; }
 }
 
-/* ---------- 15. Inicio: TODO el texto del mismo tamaño ----------
-   Pedido del dueño: en la página principal, todo lo que no es título ni
-   subtítulo va al mismo tamaño (--texto-inicio). Si quieres el texto más
-   grande o más chico, cambia SOLO este número.
+/* ---------- 15. TODO el texto del mismo tamaño, en TODAS las páginas ----------
+   Pedido del dueño: todo lo que no es título ni subtítulo va al mismo tamaño
+   (--texto-base). Si quieres el texto más grande o más chico, cambia SOLO este número.
    Quedan fuera a propósito: títulos (h1–h3), cifras grandes, botones y menú,
-   y el carrusel de empresas (sus tarjetas son chicas y se conservan igual). */
-.inicio-pagina { --texto-inicio: 1.125rem; }  /* 18 px */
-.inicio-pagina :is(main, .pie) :is(p, li, address, label, legend, small, .requerido, .cifra__texto, .pie__sede, input, select, textarea):not(.carrusel *, .portada *) {
-  font-size: var(--texto-inicio);
+   el carrusel de empresas y las portadas (se conservan igual, por pedido del dueño). */
+:root { --texto-base: 1.125rem; }  /* 18 px */
+:is(main, .pie) :is(p, li, address, label, legend, small, .requerido, .cifra__texto, .pie__sede, input, select, textarea):not(.carrusel *, .portada *, .ss-portada *) {
+  font-size: var(--texto-base);
 }
 
 /* ---------- 16. SolarStrom: banda "Verde. Así queremos que sea el futuro" (#por-que) ----------
@@ -383,7 +400,7 @@ main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hov
 }
 .ss-porque .ss-cifras strong {
   display: block; margin-bottom: var(--space-2xs);
-  font-size: clamp(1.5rem, 1vw + 1.1rem, 2rem); font-weight: 500; line-height: 1.1;
+  font-size: clamp(1.5rem, 1vw + 1.1rem, 2rem); font-weight: 700; line-height: 1.1;
   color: var(--color-ink);
 }
 
@@ -461,7 +478,7 @@ main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hov
 .gl-paso::before {
   content: counter(paso, decimal-leading-zero);   /* 01, 02, 03… */
   display: block; margin-bottom: var(--space-xs);
-  font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-accent-2);
+  font-family: var(--font-display); font-weight: 700; font-variant-numeric: tabular-nums; font-size: var(--text-sm); color: var(--color-accent-2);
 }
 .gl-paso h3 { margin: 0 0 var(--space-2xs); font-size: var(--text-lg); }
 .gl-paso p { margin: 0; max-width: 42ch; color: var(--color-muted); }
@@ -484,3 +501,25 @@ main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hov
   .gl-empresa a { justify-self: end; }
 }
 @media (prefers-reduced-motion: reduce) { .gl-empresa a .icono { transition: none; } }
+
+/* ---------- 19. El naranja del sol (UN solo detalle decorativo) ----------
+   El naranja del logo (#FFAA01) solo aparece aquí: una línea corta debajo de
+   cada título de sección. Es un adorno (no lleva información), así que nunca
+   se usa para texto ni para fondos grandes. Para quitarlo, borra esta sección. */
+:root { --color-sol: #FFAA01; }
+:is(.encabezado, .mitad, .gl-perfil__texto) > h2::after {
+  content: "";
+  display: block;
+  width: 48px; height: 3px;
+  margin-top: var(--space-sm);
+  background: var(--color-sol);
+}
+
+/* ---------- 20. Ajustes por el fondo claro (28/11/2026) ----------
+   Con el papel casi blanco, algunos rellenos "pastel" (que ahora son la hoja blanca)
+   ya no se distinguen del fondo. Aquí les damos un verde medio para que se vean. */
+.tbf-barra__relleno { background: color-mix(in oklab, var(--color-accent) 55%, var(--color-sheet)); }   /* relleno verde medio; la forma la marca su borde verde (4:1 o más) */
+/* Botón "Quiero esta cotización" de la calculadora: era claro sobre la hoja blanca
+   y no se veía como botón. Ahora es el botón verde (texto claro sobre verde: 4.8:1). */
+.calculadora__resultado .boton--claro { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.calculadora__resultado .boton--claro:hover, .calculadora__resultado .boton--claro:focus-visible { background: var(--color-accent-2); border-color: var(--color-accent-2); color: var(--color-accent-ink); }
