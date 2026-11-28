@@ -523,3 +523,33 @@ main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hov
    y no se veía como botón. Ahora es el botón verde (texto claro sobre verde: 4.8:1). */
 .calculadora__resultado .boton--claro { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
 .calculadora__resultado .boton--claro:hover, .calculadora__resultado .boton--claro:focus-visible { background: var(--color-accent-2); border-color: var(--color-accent-2); color: var(--color-accent-ink); }
+
+/* ---------- 21. Mapa de Contacto (index.html) ----------
+   Va debajo de la dirección, en la misma columna (a la izquierda del formulario en
+   computadora; en celular queda justo debajo de los datos, antes del formulario).
+   Primero se ve un recuadro con la dirección; al presionar "Ver mapa", main.js lo
+   cambia por el mapa de Google. Sin esquinas redondeadas ni sombra: solo una línea fina. */
+.mapa { margin: var(--space-lg) 0 var(--space-xl); }
+.mapa__vista, .mapa__marco {
+  display: block;
+  width: 100%; height: 280px;                         /* celular */
+  border: var(--rule-hair) solid var(--color-rule-2);  /* línea fina: 11.6:1 sobre el papel */
+  border-radius: 0; box-shadow: none;
+}
+@media (min-width: 768px) { .mapa__vista, .mapa__marco { height: 360px; } }   /* computadora */
+.mapa__vista {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; padding: 24px; text-align: center;
+  background: var(--color-sheet);
+  /* cuadrícula muy suave, como un plano, para que se entienda que ahí va un mapa */
+  background-image:
+    linear-gradient(var(--color-paper-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-paper-2) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.mapa .mapa__icono { width: 40px; height: 40px; color: var(--color-accent); }
+.mapa__direccion { margin: 0; color: var(--color-ink-2); max-width: 32ch; }
+.mapa__direccion strong { color: var(--color-ink); }
+.mapa__nota { margin: 0; color: var(--color-muted); }
+.mapa__botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.mapa__botones .boton { min-height: 44px; }   /* tamaño mínimo para el dedo */

@@ -391,6 +391,44 @@
               Jesús María, Aguascalientes, México</span>
             </p>
           </address>
+          <!-- MAPA DE LA OFICINA (Google Maps, sin llave de API)
+               Para no cargar Google en cuanto alguien abre la página, primero se ve un
+               recuadro con la dirección. El mapa real (iframe) se carga solo al presionar
+               "Ver mapa" (lo hace main.js, bloque "Mapa de Contacto").
+               Sin JavaScript, "Ver mapa" es un enlace normal que abre Google Maps en otra pestaña.
+               La dirección va "codificada" para URL: %20 es un espacio, %23 es #, %2C es coma,
+               %C3%BA es ú y %C3%AD es í.
+               SI EL PIN NO QUEDA EXACTO: en Google Maps busca la oficina, presiona Compartir →
+               Insertar un mapa, copia solo lo que está dentro de src="..." y pégalo en
+               data-mapa-src (abajo), en lugar de la dirección actual.
+               CONFIRMAR con el dueño: al probarlo (28/11/2026), Google puso el pin en
+               "Av Independencia 124-Int 1, Rancho San Miguel, 20907 Paseos de Aguascalientes",
+               no en Miravalle. Revisar que sea el lugar correcto. -->
+
+          <div class="mapa" id="mapa">
+            <div class="mapa__vista" data-mapa-vista>
+              <svg class="icono mapa__icono" aria-hidden="true"><use href="#i-ubicacion"/></svg>
+              <p class="mapa__direccion"><strong>Oficina GreatLife</strong><br>
+              Av. Independencia #124 Int 1, Loc. Miravalle, Jesús María, Aguascalientes</p>
+              <p class="mapa__nota">El mapa es de Google y se carga solo cuando lo pides.</p>
+            </div>
+            <div class="mapa__botones">
+              <a class="boton boton--principal" data-mapa-cargar
+                 href="https://www.google.com/maps?q=Av.%20Independencia%20%23124%20Int%201%2C%20Loc.%20Miravalle%2C%20Jes%C3%BAs%20Mar%C3%ADa%2C%20Aguascalientes"
+                 data-mapa-src="https://www.google.com/maps?q=Av.%20Independencia%20%23124%20Int%201%2C%20Loc.%20Miravalle%2C%20Jes%C3%BAs%20Mar%C3%ADa%2C%20Aguascalientes&amp;output=embed"
+                 target="_blank" rel="noopener">
+                <svg class="icono" aria-hidden="true"><use href="#i-ubicacion"/></svg>
+                Ver mapa
+              </a>
+              <a class="boton boton--borde"
+                 href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20Independencia%20%23124%20Int%201%2C%20Loc.%20Miravalle%2C%20Jes%C3%BAs%20Mar%C3%ADa%2C%20Aguascalientes"
+                 target="_blank" rel="noopener">
+                Cómo llegar<span class="solo-lector"> (se abre Google Maps en otra pestaña)</span>
+              </a>
+            </div>
+            <!-- role="status": avisa al lector de pantalla cuando el mapa ya cargó -->
+            <p class="solo-lector" role="status" data-mapa-estado></p>
+          </div>
           <p class="contacto__cobertura">Sede en Aguascalientes, atendemos en todo México</p>
         </div>
 
