@@ -553,3 +553,13 @@ main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hov
 .mapa__nota { margin: 0; color: var(--color-muted); }
 .mapa__botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .mapa__botones .boton { min-height: 44px; }   /* tamaño mínimo para el dedo */
+
+/* ---------- 22. Cifras de "Quiénes somos" en celular ----------
+   En celular la columna de cifras es angosta y, con el texto a 18 px,
+   "suministrados" no cabía. Quitamos relleno a los lados para que quepa
+   sin achicar la letra. Si una palabra aún no cabe, se parte con guion. */
+@media (max-width: 599px) {
+  .quienes .cifras__lista--vertical { padding-inline: 10px; }
+  .quienes .cifras__lista--vertical .cifra { padding-inline: 0; }
+  .quienes .cifras__lista--vertical .cifra__texto { hyphens: auto; overflow-wrap: break-word; }
+}
