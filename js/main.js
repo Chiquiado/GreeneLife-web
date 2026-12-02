@@ -1450,6 +1450,12 @@ document.querySelectorAll('[data-carrusel]').forEach(function (carrusel) {
   carrusel.classList.add('carrusel--listo');   // activa el modo continuo del CSS
   leerLugares();
   dibujar();
+  // Safari (iPhone) puede correr este código ANTES de terminar de aplicar el CSS:
+  // entonces lee todos los lugares en 0 y las tarjetas quedan invisibles.
+  // Por eso, cuando la página termina de cargar, volvemos a leerlos y a dibujar.
+  if (document.readyState !== 'complete') {
+    window.addEventListener('load', function () { leerLugares(); dibujar(); }, { once: true });
+  }
   asentar();
   reiniciarReloj();
 });
