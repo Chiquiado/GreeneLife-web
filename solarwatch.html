@@ -503,51 +503,35 @@
     </section>
 
     <!-- =================================================================
-         6. DÓNDE SE USA (mismas tarjetas que en Ownlight; aquí el brillo es lima, de "activo")
-         CONFIRMAR con el dueño: ejemplos concretos de instalaciones y qué versión
-         se usa en cada lugar.
+         6. DÓNDE SE USA (como en la página anterior de SolarWatch, 02/12/2026):
+         4 tarjetas con ícono y nombre. Reutiliza las tarjetas de Ownlight ("ol-uso");
+         "sw-lugar" las centra y deja solo ícono + nombre (sección "SolarWatch: dónde se usa"
+         de css/rediseno.css).
+         CONFIRMAR con el dueño: si se agregan otros lugares (antes estaban también
+         líneas petroleras y polvorines).
          ================================================================= -->
     <section class="seccion ss-seccion ss-seccion--azul" id="usos" aria-labelledby="usos-titulo">
       <div class="contenedor">
         <div class="encabezado encabezado--centro ss-aparece">
-          <h2 id="usos-titulo">Seguridad donde no llega la red</h2>
+          <h2 id="usos-titulo">SolarWatch</h2>
+          <p>Es la solución inteligente para esos lugares lejanos con activos importantes, como:</p>
         </div>
-        <ul class="ol-usos sw-usos">
-          <li class="ol-uso ss-aparece">
+        <ul class="ol-usos sw-lugares">
+          <li class="ol-uso sw-lugar ss-aparece">
             <span class="ol-uso__foco" aria-hidden="true"><svg class="icono"><use href="#i-ganado"/></svg></span>
             <h3>Ranchos</h3>
-            <p>Vigilancia de terrenos y accesos lejos de la ciudad.</p>
-            <ul class="ol-chips" aria-label="Versión para ranchos"><li class="ol-chip">Versión normal</li></ul>
           </li>
-          <li class="ol-uso ss-aparece">
+          <li class="ol-uso sw-lugar ss-aparece">
             <span class="ol-uso__foco" aria-hidden="true"><svg class="icono"><use href="#i-agro"/></svg></span>
             <h3>Granjas</h3>
-            <p>Control de entradas y alarma de intrusos sin depender de la red eléctrica.</p>
-            <ul class="ol-chips" aria-label="Versión para granjas"><li class="ol-chip">Versión normal</li></ul>
           </li>
-          <li class="ol-uso ss-aparece">
+          <li class="ol-uso sw-lugar ss-aparece">
             <span class="ol-uso__foco" aria-hidden="true"><svg class="icono"><use href="#i-industria"/></svg></span>
             <h3>Industrias</h3>
-            <p>Registro del personal autorizado y avisos al instante.</p>
-            <ul class="ol-chips" aria-label="Versión para industrias"><li class="ol-chip">Versión normal</li></ul>
           </li>
-          <li class="ol-uso ss-aparece">
+          <li class="ol-uso sw-lugar ss-aparece">
             <span class="ol-uso__foco" aria-hidden="true"><svg class="icono"><use href="#i-mineria"/></svg></span>
             <h3>Minas</h3>
-            <p>Vigilancia en sitios alejados y con riesgo de explosión.</p>
-            <ul class="ol-chips" aria-label="Versión para minas"><li class="ol-chip">Apta para lugares explosivos</li></ul>
-          </li>
-          <li class="ol-uso ss-aparece">
-            <span class="ol-uso__foco" aria-hidden="true"><svg class="icono"><use href="#i-oleoducto"/></svg></span>
-            <h3>Líneas petroleras</h3>
-            <p>Vigilancia a lo largo de instalaciones extensas y aisladas.</p>
-            <ul class="ol-chips" aria-label="Versión para líneas petroleras"><li class="ol-chip">Apta para lugares explosivos</li></ul>
-          </li>
-          <li class="ol-uso ss-aparece">
-            <span class="ol-uso__foco" aria-hidden="true"><svg class="icono"><use href="#i-polvorin"/></svg></span>
-            <h3>Polvorines</h3>
-            <p>Control de quién entra y sale de lugares con material explosivo.</p>
-            <ul class="ol-chips" aria-label="Versión para polvorines"><li class="ol-chip">Apta para lugares explosivos</li></ul>
           </li>
         </ul>
       </div>
