@@ -1606,34 +1606,4 @@ if (formContacto) formContacto.addEventListener('submit', async function (evento
 });
 
 
-/* ==========================================================
-   Mapa de Contacto (solo en index.html)
-   Al presionar "Ver mapa", cambia el recuadro con la dirección por el
-   mapa de Google (un iframe). Así Google solo se carga si la persona lo pide.
-   Sin JavaScript, el botón es un enlace que abre Google Maps en otra pestaña.
-   ========================================================== */
-const mapaBoton = document.querySelector('[data-mapa-cargar]');
-const mapaVista = document.querySelector('[data-mapa-vista]');
-if (mapaBoton && mapaVista) {   // si la página no tiene mapa, no hace nada
-  mapaBoton.addEventListener('click', (evento) => {
-    if (mapaBoton.dataset.mapaListo) return;   // ya cargado: el enlace abre Google Maps normal
-    evento.preventDefault();                   // no abras otra pestaña: carga el mapa aquí
-
-    const iframe = document.createElement('iframe');
-    iframe.src = mapaBoton.dataset.mapaSrc;
-    iframe.title = 'Ubicación de GreatLife en Google Maps';
-    iframe.loading = 'lazy';
-    iframe.referrerPolicy = 'no-referrer-when-downgrade';
-    iframe.className = 'mapa__marco';
-    mapaVista.replaceWith(iframe);
-
-    // El mismo botón ahora abre Google Maps completo en otra pestaña
-    mapaBoton.dataset.mapaListo = 'si';
-    mapaBoton.lastChild.textContent = ' Abrir en Google Maps ';
-    const estado = document.querySelector('[data-mapa-estado]');
-    if (estado) estado.textContent = 'Mapa cargado debajo de la dirección.';
-  });
-}
-
-
 // Fin de main.js

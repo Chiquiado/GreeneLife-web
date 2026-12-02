@@ -174,17 +174,6 @@ En el HTML, todo el contenido de la portada va dentro de `<div class="ss-portada
 Al inicio de `js/main.js` están `WHATSAPP_NUMERO` y `WHATSAPP_MENSAJE` ("Hola GreatLife, me gustaría recibir una cotización."). Desde ahí se actualizan todos los botones de WhatsApp.
 Los enlaces de `index.html` también traen el número escrito, para que funcionen aunque el JavaScript falle. Si cambias de número, busca `524491835772` con `Ctrl + F` y reemplázalo en todos los archivos.
 
-### Mapa de Contacto (inicio)
-En la sección Contacto de `index.html`, debajo de la dirección, hay un mapa de Google Maps (sin llave de API, gratis):
-- **Primero se ve un recuadro** con un ícono de ubicación y la dirección escrita. Google no se carga todavía (así la página es más rápida y no se mandan datos a Google sin que la persona lo pida).
-- **"Ver mapa"** cambia el recuadro por el mapa real (un `<iframe>` de 360 px de alto en computadora y 280 px en celular). Después, el mismo botón dice "Abrir en Google Maps". Sin JavaScript, "Ver mapa" abre Google Maps en otra pestaña.
-- **"Cómo llegar"** abre Google Maps con la ruta hasta la oficina, en otra pestaña.
-- El código está en `index.html` (bloque "MAPA DE LA OFICINA"), `js/main.js` (bloque "Mapa de Contacto") y `css/rediseno.css` (sección 21).
-- **Si el pin no queda exacto** (CONFIRMAR con el dueño: en la prueba del 28/11/2026 Google lo puso en "Rancho San Miguel, Paseos de Aguascalientes", no en Miravalle): en Google Maps busca la oficina, presiona **Compartir → Insertar un mapa**, copia solo lo que está dentro de `src="..."` y pégalo en el atributo `data-mapa-src` del botón "Ver mapa". Si quieres, cambia también el `href` de los dos botones por el enlace de **Compartir → Copiar vínculo**.
-- Si cambia la dirección, actualízala en el texto del recuadro y en los tres enlaces (van "codificados": `%20` es espacio, `%23` es #, `%2C` es coma).
-- `_headers` no necesitó cambios: `X-Frame-Options: SAMEORIGIN` solo impide que **otros** sitios metan el nuestro en un marco; no impide que nosotros mostremos el de Google, y no hay Content-Security-Policy que lo bloquee.
-- Privacidad: el aviso de privacidad debe mencionar el mapa (ver pendientes).
-
 ### Formulario de contacto
 El sitio no tiene servidor propio, así que el formulario usa un servicio externo gratuito. La dirección se configura al inicio de `js/main.js`:
 
@@ -395,7 +384,6 @@ Los logos de empresas, certificaciones, clientes y marcas se tomaron de la prese
   - Baterías de almacenamiento: marcas, capacidades, garantía y si se ofrecen sistemas con y sin respaldo (solarstrom.mx no lo detalla; la tarjeta no da cifras ni marcas).
   - Ventajas: vida útil de 20 a 25 años, mantenimiento mínimo, instalación en azoteas, estructuras o lugares sin red eléctrica, e inversores con garantía de 60 meses ampliable a 120.
 - [ ] **Aviso de privacidad**: `aviso-privacidad.html` solo dice "en preparación". Es obligatorio en México (Ley Federal de Protección de Datos Personales en Posesión de los Particulares) porque el formulario recibe datos personales. Cuando esté listo, quita `<meta name="robots" content="noindex">` de esa página y agrégala a `sitemap.xml`.
-  - El aviso debe mencionar también el **mapa de Contacto** del inicio: al presionar "Ver mapa" se carga contenido de Google (Google Maps), y Google puede recibir datos técnicos del visitante (dirección IP, navegador, cookies propias de Google). Antes de presionar el botón no se carga nada de Google.
 - [ ] **Razón social**: por ahora no aparece en ningún texto visible del sitio (el pie dice "© 2026 GreatLife" y el JSON-LD no incluye `legalName`). Decidir con el dueño y con asesoría legal cómo y dónde mostrarla, por ejemplo en el aviso de privacidad, donde normalmente debe identificarse al responsable de los datos.
 - [ ] **Endpoint del formulario**: configurar Formspree o Web3Forms (sección 3). Mientras tanto, el formulario abre WhatsApp.
 - [ ] **Logo en mayor resolución o vectorial (SVG)**: el PDF recibido parece contener el logo como imagen (se notan bordes suaves y un fondo no totalmente blanco), no en vectores. Con un SVG el logo y los favicon se verían perfectamente nítidos en cualquier tamaño.
