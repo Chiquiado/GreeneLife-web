@@ -212,7 +212,7 @@ Después sube los cambios (`git push`) y, si ya está publicado, pide a Google q
 - [x] **Aviso de privacidad** redactado (05/12/2026) y agregado al `sitemap.xml`. Falta que el dueño (de preferencia con un abogado) revise los puntos marcados `CONFIRMAR con el dueño` al inicio del aviso.
 - [ ] **Razón social**: agregarla en el aviso de privacidad, en "Quién es el responsable de tus datos" (ya está marcado el lugar).
 - [x] **Formulario**: se queda abriendo WhatsApp (decidido el 05/12/2026). Si algún día se quiere por correo, ver sección 3.
-- [ ] **Enlace a solarstrom.mx** en el pie: hoy ese sitio tiene un certificado de seguridad no válido y el navegador muestra una advertencia. Arreglar su certificado o borrar ese `<li>` del pie en todas las páginas.
+- [x] **Enlace a solarstrom.mx** en el pie: se deja (decidido el 05/12/2026) aunque ese sitio tiene el certificado de seguridad vencido desde 2022 y el navegador muestra una advertencia. Para quitarla: en el cPanel de solarstrom.mx, **SSL/TLS Status → Run AutoSSL** (gratis), o pedírselo a su hosting.
 - [ ] Revisar los textos marcados con `CONFIRMAR con el dueño`.
 - [ ] Después de publicar, abrir el sitio en un celular real (iPhone y Android) y revisar la portada animada y el menú.
 
