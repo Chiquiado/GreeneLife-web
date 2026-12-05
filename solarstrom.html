@@ -95,6 +95,7 @@
       <symbol id="i-ganado" viewBox="0 0 24 24"><path d="M3 21V10l9-6 9 6v11H3zM9 21v-6h6v6M3 10h18M9 15l6 6M15 15l-6 6"/></symbol>
       <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
       <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <!-- batería (tarjeta de baterías de almacenamiento) --><symbol id="i-bateria" viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="2"/><path d="M21.5 10.5v3M6.5 10v4M10 10v4M13.5 10v4"/></symbol>
     </defs>
   </svg>
 
@@ -276,9 +277,10 @@
             </div>
           </article>
           <!-- CONFIRMAR con el dueño: marcas, capacidades, garantía y si se ofrecen sistemas con y sin respaldo (solarstrom.mx no lo detalla) -->
-          <article class="ss-solucion ss-aparece">
-            <!-- REEMPLAZAR: foto de una batería de almacenamiento (assets/fotos/solarstrom-baterias.jpg) -->
-            <div class="foto ss-solucion__foto"><span class="foto__leyenda">FOTO: batería de almacenamiento solar</span></div>
+          <article class="ss-solucion ss-aparece ss-solucion--sin-foto">
+            <!-- Sin foto por ahora: se muestra un icono. Si consiguen una foto (propia o libre),
+                 cambia este bloque por <img class="foto-real ss-solucion__foto" src="assets/fotos/…" alt="…" width="…" height="…" loading="lazy"> -->
+            <div class="ss-solucion__icono" aria-hidden="true"><svg class="icono"><use href="#i-bateria"/></svg></div>
             <h3>Baterías de almacenamiento</h3>
             <ul class="lista-check">
               <li>Guardan la energía que producen tus paneles</li>
