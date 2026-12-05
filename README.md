@@ -134,9 +134,9 @@ Las fotos son bloques de color con la leyenda **"FOTO: …"**. Para cambiar una:
 | 4 | Servicios: Aires acondicionados | Equipo de aire acondicionado | 1600 × 900 px |
 | 5 | Servicios: Ingeniería y auditoría | Revisión de tablero eléctrico | 1600 × 900 px |
 | 6 | Redes sociales (`assets/og-image.jpg`) | Ya tiene el logo; opcionalmente rehacerla con una foto real | 1200 × 630 px |
-| 7 | SolarStrom → Soluciones: Sistemas fotovoltaicos (`assets/fotos/solarstrom-paneles.jpg`) | ✅ Ya está: foto libre ilustrativa (instalador en un techo). Cámbiala por una de un trabajo real cuando la tengan | 1200 × 900 px |
+| 7 | SolarStrom → Soluciones: Sistemas fotovoltaicos (`assets/fotos/solarstrom-techo-casa.jpg`) | ✅ Ya está: foto propia de GreatLife (paneles en una casa) | 1000 × 750 px |
 | 8 | SolarStrom → Soluciones: Inversores (`assets/fotos/solarstrom-inversor.png`) | ✅ Ya está: inversor Solis sobre fondo blanco (350 × 350 px). Si consiguen una más grande, reemplázala con el mismo nombre | 1200 × 900 px |
-| 9 | SolarStrom → Soluciones: Ingeniería y auditoría (`assets/fotos/solarstrom-ingenieria.jpg`) | Revisión de una instalación eléctrica | 1200 × 900 px |
+| 9 | SolarStrom → Soluciones: Ingeniería y auditoría (`assets/fotos/solarstrom-ingenieria.jpg`) | ✅ Ya está: foto propia de GreatLife (inversor en una pared) | 1000 × 750 px |
 | 10 | SolarStrom → Soluciones: Baterías de almacenamiento (`assets/fotos/solarstrom-baterias.jpg`) | Batería de almacenamiento solar | 1200 × 900 px |
 
 ### Fotos libres, "Imagen ilustrativa" y créditos

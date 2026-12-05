@@ -551,3 +551,13 @@ main p a:not(.boton):hover, main address a:not(.boton):hover, .enlace-accion:hov
 .sw-lugar .ol-uso__foco .icono { width: 72px; height: 72px; stroke-width: 1.5; }
 .sw-lugar h3 { font-size: var(--text-lg, 1.25rem); font-weight: 500; color: var(--color-ink); }
 @media (max-width: 639px) { .ol-uso.sw-lugar { min-height: 0; padding-block: var(--space-lg); } }
+
+/* ---------- 24. Fotos anchas (05/12/2026) ----------
+   "foto-banda": una foto que ocupa todo el ancho, debajo de una sección
+   (Nuestra historia y "Del sol a tu casa o negocio" en SolarStrom).
+   En celular es 4:3; en pantallas más anchas, 2:1 para que no sea tan alta.
+   object-fit: cover recorta las orillas sin deformar la foto. */
+.foto-real.foto-banda { display: block; margin-top: var(--space-xl); aspect-ratio: 4 / 3; }
+@media (min-width: 640px) { .foto-real.foto-banda { aspect-ratio: 2 / 1; } }
+/* En "Quiénes somos" la foto va debajo del texto y las cifras, a todo lo ancho */
+.gl-perfil__foto { grid-column: 1 / -1; margin-top: 0; }

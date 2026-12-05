@@ -19,10 +19,29 @@ en Wikimedia Commons el día de la descarga.
 | `portada.jpg` | Solar panels - 4 July 2025.jpg | Aethonatic | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Solar_panels_-_4_July_2025.jpg) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | 2026-11-18 |
 | `solarheat-hornos.jpg` | Solar cooker 1.jpg | Nadya Peek | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Solar_cooker_1.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | 2026-11-18 |
 | `solarheat-portada.jpg` | Solar Water Heater (5751093072).jpg | Eugene Kim from San Francisco, USA | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Solar_Water_Heater_(5751093072).jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | 2026-11-18 |
-| `solarstrom-paneles.jpg` | Solar panel installation at Grange farm.jpg | Kristian Buus / 1010 Climate Action | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Solar_panel_installation_at_Grange_farm.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | 2026-11-18 |
-| `solarstrom-portada.jpg` | Mount Majura Solar Farm August 2024.jpg | MrMosely | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Mount_Majura_Solar_Farm_August_2024.jpg) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | 2026-11-18 |
 | `solarwatch-portada.jpg` | CCTV cameras in The New Bulwary Park 2019 at Wolbórka River, Tomaszów Mazowiecki, Łódź Voivodeship, Poland.jpg | WrS.tm.pl | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:CCTV_cameras_in_The_New_Bulwary_Park_2019_at_Wolb%C3%B3rka_River,_Tomasz%C3%B3w_Mazowiecki,_%C5%81%C3%B3d%C5%BA_Voivodeship,_Poland.jpg) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | 2026-11-18 |
 | `the-best-force-portada.jpg` | Big Pipes at Stanford's New Central Energy Facility (37851013542).jpg | Steve Jurvetson from Los Altos, USA | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Big_Pipes_at_Stanford%27s_New_Central_Energy_Facility_(37851013542).jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) (recortada; se borraron dos etiquetas de marca) | 2026-11-18 |
+
+## Fotos propias de GreatLife (trabajos reales)
+
+Fotos de instalaciones hechas por GreatLife, que dio el dueño el 05/12/2026 (por WhatsApp).
+Son propias: no llevan la etiqueta "Imagen ilustrativa" ni necesitan crédito.
+Se recortaron y comprimieron para el sitio, y se guardaron SIN metadatos (EXIF ni ubicación GPS).
+Se recortaron para que no se vean caras, placas de auto ni nombres de clientes.
+Los originales están en `assets/originales/fotos-reales/` (no se usan en las páginas).
+
+| Archivo | Qué muestra | Dónde se usa | Original |
+|---|---|---|---|
+| `solarstrom-portada-rancho.jpg` | Techo solar sobre tractores en un rancho | SolarStrom, portada | `rancho-tractores.jpg` |
+| `solarstrom-techo-casa.jpg` | Paneles en la azotea de una casa | SolarStrom, Sistemas fotovoltaicos | `casa-techo.jpg` |
+| `solarstrom-ingenieria.jpg` | Inversor instalado en una pared | SolarStrom, Ingeniería y auditoría | `inversores-pared.jpg` |
+| `solarstrom-negocio.jpg` | Paneles en el techo de un negocio (recortada: sin el nombre del negocio) | SolarStrom, Del sol a tu casa o negocio | `negocio-techo.jpg` |
+| `historia-rancho.jpg` | Paneles sobre un establo | Nuestra historia, Quiénes somos | `rancho-panoramica.jpg` |
+| `historia-obra.jpg` | Grúa bajo una estructura solar en obra (recortada: sin las personas de abajo) | Nuestra historia, Cómo trabajamos | `obra-estructura.jpg` |
+
+Fotos libres que se dejaron de usar (las reemplazó una foto propia) están en
+`assets/originales/fotos-de-internet/`: `solarstrom-portada.jpg` (Mount Majura Solar Farm, CC0)
+y `solarstrom-paneles.jpg` (Solar panel installation at Grange farm, CC BY 2.0).
 
 ## Fotos que NO son libres de este registro
 

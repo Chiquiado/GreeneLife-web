@@ -153,11 +153,12 @@
       <!-- ESCENARIO: envuelve todo lo de la portada. Sin JavaScript no hace nada (la portada se ve normal).
            Con la animación (main.js, bloque "Portada animada") se queda fija arriba mientras la página sube. -->
       <div class="ss-portada__escenario">
-      <!-- FONDO DE LA PORTADA: foto libre assets/fotos/solarstrom-portada.jpg (1920 × 1080 px; origen y licencia en assets/fotos/CREDITOS.md).
+      <!-- FONDO DE LA PORTADA: foto PROPIA de GreatLife (un trabajo real: techo solar en un rancho),
+           assets/fotos/solarstrom-portada-rancho.jpg (1600 × 900 px). No lleva "Imagen ilustrativa" porque es un trabajo real.
            alt vacío porque es decorativa; NO lleva loading="lazy" porque es lo primero que se ve.
            Encima hay una sombra oscura suave (CSS ".ss-portada--foto::before") para que el texto BLANCO
            siempre se lea; los botones con borde usan "boton--borde-claro" (blancos) por el fondo oscuro. -->
-      <img class="ss-portada__fondo" src="assets/fotos/solarstrom-portada.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+      <img class="ss-portada__fondo" src="assets/fotos/solarstrom-portada-rancho.jpg" alt="" width="1600" height="900" fetchpriority="high">
 
       <div class="contenedor ss-portada__contenido">
         <!-- Logo para fondo oscuro: sin fondo y con la palabra gris "Strom" en blanco
@@ -239,12 +240,9 @@
           <!-- CONFIRMAR con el dueño: celdas de alta eficiencia, cajas de conexión resistentes,
                vida útil de 20 a 25 años y mantenimiento mínimo (solarstrom.mx) -->
           <article class="ss-solucion ss-aparece">
-            <!-- Foto libre: assets/fotos/solarstrom-paneles.jpg (origen y licencia en assets/fotos/CREDITOS.md).
-                 Lleva la etiqueta "Imagen ilustrativa" porque NO es un trabajo de GreatLife. -->
-            <div class="foto-ilustrativa ss-solucion__foto">
-              <img src="assets/fotos/solarstrom-paneles.jpg" alt="Instalador colocando paneles solares sobre un techo" loading="lazy" width="1200" height="900">
-              <span class="foto-ilustrativa__etiqueta">Imagen ilustrativa</span>
-            </div>
+            <!-- Foto PROPIA de GreatLife (trabajo real), sin etiqueta "Imagen ilustrativa" -->
+            <img class="foto-real ss-solucion__foto" src="assets/fotos/solarstrom-techo-casa.jpg"
+                 alt="Paneles solares instalados en la azotea de una casa, bajo un cielo azul" width="1000" height="750" loading="lazy">
             <h3>Sistemas fotovoltaicos</h3>
             <ul class="lista-check">
               <li>Paneles para hogares, negocios e industria</li>
@@ -298,8 +296,9 @@
 
           <!-- CONFIRMAR con el dueño: lista de servicios de ingeniería (solarstrom.mx) -->
           <article class="ss-solucion ss-aparece">
-            <!-- REEMPLAZAR: foto de ingeniería o auditoría (assets/fotos/solarstrom-ingenieria.jpg) -->
-            <div class="foto ss-solucion__foto"><span class="foto__leyenda">FOTO: revisión de una instalación eléctrica</span></div>
+            <!-- Foto PROPIA de GreatLife (trabajo real), sin etiqueta "Imagen ilustrativa" -->
+            <img class="foto-real ss-solucion__foto" src="assets/fotos/solarstrom-ingenieria.jpg"
+                 alt="Inversor solar instalado en una pared, con su caja de protecciones y el cableado en tubo metálico" width="1000" height="750" loading="lazy">
             <h3>Ingeniería y auditoría</h3>
             <ul class="lista-check">
               <li>Auditoría a instalaciones eléctricas</li>
@@ -374,6 +373,11 @@
             <li><strong>Tu casa o negocio</strong> <span>La energía se usa en tus aparatos e instalaciones.</span></li>
           </ol>
         </div>
+
+        <!-- Foto PROPIA de GreatLife (trabajo real en el techo de un negocio), sin etiqueta "Imagen ilustrativa".
+             Se recortó para que no se vea el nombre del negocio. -->
+        <img class="foto-real foto-banda ss-aparece" src="assets/fotos/solarstrom-negocio.jpg"
+             alt="Paneles solares instalados sobre el techo de lámina de un negocio en la ciudad" width="1200" height="675" loading="lazy">
       </div>
     </section>
 
