@@ -14,7 +14,7 @@ Sitio web de **GreatLife**, empresa con sede en Aguascalientes que instala panel
 
 ```
 index.html              Página principal (todas las secciones)
-aviso-privacidad.html   Página del aviso de privacidad (PENDIENTE)
+aviso-privacidad.html   Página del aviso de privacidad (borrador completo; falta la razón social)
 creditos-imagenes.html  Autores y licencias de las fotos libres (enlazada en el pie)
 404.html                Página "No encontramos esta página" (Netlify y Cloudflare la usan solos)
 _headers                Cabeceras de seguridad y caché para Netlify y Cloudflare Pages
@@ -209,9 +209,9 @@ Después sube los cambios (`git push`) y, si ya está publicado, pide a Google q
 
 ### Antes de publicar
 - [x] **Insumos médicos**: ya está OCULTA (desde el 19/11/2026) hasta confirmar COFEPRIS. Ver "Ocultar la página de insumos médicos" para volver a mostrarla.
-- [ ] **Aviso de privacidad** redactado (es obligatorio). Cuando esté, quita el `noindex` de `aviso-privacidad.html` y agrégalo al `sitemap.xml`.
-- [ ] **Razón social**: decidir si y dónde se muestra (lo normal es en el aviso de privacidad).
-- [ ] **Formulario**: decidir si sigue abriendo WhatsApp o se conecta a Formspree o Web3Forms (sección 3).
+- [x] **Aviso de privacidad** redactado (05/12/2026) y agregado al `sitemap.xml`. Falta que el dueño (de preferencia con un abogado) revise los puntos marcados `CONFIRMAR con el dueño` al inicio del aviso.
+- [ ] **Razón social**: agregarla en el aviso de privacidad, en "Quién es el responsable de tus datos" (ya está marcado el lugar).
+- [x] **Formulario**: se queda abriendo WhatsApp (decidido el 05/12/2026). Si algún día se quiere por correo, ver sección 3.
 - [ ] **Enlace a solarstrom.mx** en el pie: hoy ese sitio tiene un certificado de seguridad no válido y el navegador muestra una advertencia. Arreglar su certificado o borrar ese `<li>` del pie en todas las páginas.
 - [ ] Revisar los textos marcados con `CONFIRMAR con el dueño`.
 - [ ] Después de publicar, abrir el sitio en un celular real (iPhone y Android) y revisar la portada animada y el menú.
@@ -319,7 +319,7 @@ La región "Central" de DAC para Aguascalientes también está por confirmar.
 - `geodrill.html`: página completa de Geodrill en el estilo claro de SolarStrom (portada con foto, "Segura, cómoda y efectiva", 8 categorías de productos, banda de brocas, marcas, cierre y contacto). Ver pendientes.
 - `insumos-medicos.html`: página de la línea médica y veterinaria en el estilo claro de SolarStrom (portada con logo, qué ofrecemos, inyectores sin aguja con aviso médico, esquema "Principio general", "Antes de elegir un producto de salud", más productos, cierre y contacto). No lleva marcas ni certificaciones. **Oculta por ahora** (ver sección 3, "Ocultar la página de insumos médicos").
 - Todas las páginas de división tienen la misma estructura que SolarStrom (portada con logo, secciones, contacto final y botón para regresar). El botón "Ver más" de cada tarjeta del carrusel lleva a su página. **Marcas (desde el 22/11/2026):** la lista "Marcas que manejamos" (22 logos) solo está en SolarStrom, y "Marcas propias y distribuidas" (Oku, GP Solar, Astrorey, Aufit, Bicentenario, Solar Center y Sunnergy) solo en SolarHeat. Ownlight, SolarWatch, Geodrill y Nuestra historia ya no tienen sección de marcas.
-- `aviso-privacidad.html`: pendiente (ver abajo).
+- `aviso-privacidad.html`: aviso de privacidad completo (datos que se piden, para qué, derechos ARCO, cookies). Falta la razón social.
 
 Todas las páginas (también el aviso de privacidad, los créditos y la 404) repiten la misma barra superior y el mismo pie. Si cambias el menú o el pie, cámbialo en todas. En `404.html` las direcciones empiezan con `/` (por ejemplo `/index.html`): déjalas así.
 
