@@ -22,6 +22,30 @@ en Wikimedia Commons el día de la descarga.
 | `solarheat-portada.jpg` | Solar Water Heater (5751093072).jpg | Eugene Kim from San Francisco, USA | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Solar_Water_Heater_(5751093072).jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | 2026-11-18 |
 | `solarwatch-portada.jpg` | CCTV cameras in The New Bulwary Park 2019 at Wolbórka River, Tomaszów Mazowiecki, Łódź Voivodeship, Poland.jpg | WrS.tm.pl | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:CCTV_cameras_in_The_New_Bulwary_Park_2019_at_Wolb%C3%B3rka_River,_Tomasz%C3%B3w_Mazowiecki,_%C5%81%C3%B3d%C5%BA_Voivodeship,_Poland.jpg) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | 2026-11-18 |
 | `the-best-force-portada.jpg` | Big Pipes at Stanford's New Central Energy Facility (37851013542).jpg | Steve Jurvetson from Los Altos, USA | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Big_Pipes_at_Stanford%27s_New_Central_Energy_Facility_(37851013542).jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) (recortada; se borraron dos etiquetas de marca) | 2026-11-18 |
+| `solarheat-alta-presion.jpg` | Solar thermal collectors at Hotel Amic Horizonte, Palma.jpg | Amic Hoteles Hotel Horizonte | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Solar_thermal_collectors_at_Hotel_Amic_Horizonte,_Palma.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | 2026-12-05 |
+| `solarheat-condensadores.jpg` | Rooftop Packaged Units.JPG | P199 | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Rooftop_Packaged_Units.JPG) | Dominio público | 2026-12-05 |
+| `solarwatch-normal.jpg` | A Remote Video Surveillance System (RVSS) tower, including its base, in Naco, AZ with a house behind.jpg | EFF | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:A_Remote_Video_Surveillance_System_%28RVSS%29_tower,_including_its_base,_in_Naco,_AZ_with_a_house_behind.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | 2026-12-05 |
+| `solarwatch-explosivos.jpg` | Solar Powered 4G PTZ CCTV Camera Installation Chennai.jpg | Eyetechsecurities | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Solar_Powered_4G_PTZ_CCTV_Camera_Installation_Chennai.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | 2026-12-05 |
+| `the-best-force-cooledge.jpg` | Walk-in cooler (3894648278).jpg | Dwight Sipler from Stow, MA, USA | Wikimedia Commons | [ver](https://commons.wikimedia.org/wiki/File:Walk-in_cooler_%283894648278%29.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | 2026-12-05 |
+
+## Fotos de Pexels
+
+Fotos de [Pexels](https://www.pexels.com) con la [licencia de Pexels](https://www.pexels.com/license/):
+se pueden usar gratis, también para uso comercial, y no exige dar crédito (aquí se registra igual).
+Llevan la etiqueta "Imagen ilustrativa" porque no son trabajos de GreatLife. Se recortaron y comprimieron, sin metadatos.
+
+| Archivo | Título original | Autor | Página de la foto | Descargada | Nota |
+|---|---|---|---|---|---|
+| `solarstrom-baterias.jpg` | Electrician Installing Residential Battery Storage | Elite Power Group | [ver](https://www.pexels.com/photo/electrician-installing-residential-battery-storage-39057090/) | 2026-12-05 | recortada: solo se ve la batería, sin la persona ni el logo de su camisa |
+| `solarheat-gravedad.jpg` | Minimalist Urban Rooftop with Solar Heater | HRIDYAKSH GEJWAL | [ver](https://www.pexels.com/photo/minimalist-urban-rooftop-with-solar-heater-34593293/) | 2026-12-05 |  |
+| `solarheat-albercas.jpg` | Top View of Houses with Swimming Pools | On Shot | [ver](https://www.pexels.com/photo/top-view-of-houses-with-swimming-pools-6641571/) | 2026-12-05 |  |
+| `solarheat-camaras-frias.jpg` | External units of air conditioner placed on metal board near wall | ready made | [ver](https://www.pexels.com/photo/external-units-of-air-conditioner-placed-on-metal-board-near-wall-3964537/) | 2026-12-05 |  |
+| `solarheat-minisplits.jpg` | Air Conditioning Unit on Residential Wall | Erik Mclean | [ver](https://www.pexels.com/photo/air-conditioning-unit-on-residential-wall-41253532/) | 2026-12-05 |  |
+| `ownlight-led.jpg` | LED Street Light Against Cloudy Sky | Jan van der Wolf | [ver](https://www.pexels.com/photo/led-street-light-against-cloudy-sky-36070367/) | 2026-12-05 |  |
+| `ownlight-tubos-solares.jpg` | Circular Skylight with Blue Sky and Clouds | Daria Biienko | [ver](https://www.pexels.com/photo/circular-skylight-with-blue-sky-and-clouds-40457204/) | 2026-12-05 |  |
+| `the-best-force-monitoreo.jpg` | Electrical Circuit Breaker Panel with Color-Coded Wiring | ranjeet . | [ver](https://www.pexels.com/photo/electrical-circuit-breaker-panel-with-color-coded-wiring-28950842/) | 2026-12-05 |  |
+
+Las fotos originales (tal como se descargaron) están en `assets/originales/fotos-de-internet/` con el prefijo `original-`.
 
 ## Fotos propias de GreatLife (trabajos reales)
 
