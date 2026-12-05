@@ -14,7 +14,7 @@ Sitio web de **GreatLife**, empresa con sede en Aguascalientes que instala panel
 
 ```
 index.html              Página principal (todas las secciones)
-aviso-privacidad.html   Página del aviso de privacidad (borrador completo; falta la razón social)
+aviso-privacidad.html   Página del aviso de privacidad (basado en el aviso del dueño, actualizado en dic 2026)
 creditos-imagenes.html  Autores y licencias de las fotos libres (enlazada en el pie)
 404.html                Página "No encontramos esta página" (Netlify y Cloudflare la usan solos)
 _headers                Cabeceras de seguridad y caché para Netlify y Cloudflare Pages
@@ -210,7 +210,7 @@ Después sube los cambios (`git push`) y, si ya está publicado, pide a Google q
 ### Antes de publicar
 - [x] **Insumos médicos**: ya está OCULTA (desde el 19/11/2026) hasta confirmar COFEPRIS. Ver "Ocultar la página de insumos médicos" para volver a mostrarla.
 - [x] **Aviso de privacidad** redactado (05/12/2026) y agregado al `sitemap.xml`. Falta que el dueño (de preferencia con un abogado) revise los puntos marcados `CONFIRMAR con el dueño` al inicio del aviso.
-- [ ] **Razón social**: agregarla en el aviso de privacidad, en "Quién es el responsable de tus datos" (ya está marcado el lugar).
+- [x] **Razón social**: GreenLife Systems, S.A. de C.V. Ya está en el aviso de privacidad (05/12/2026). Falta que el dueño confirme que el domicilio (Paseo de las Maravillas 317A) y el correo (contacto@ownlight.com.mx) del aviso siguen vigentes.
 - [x] **Formulario**: se queda abriendo WhatsApp (decidido el 05/12/2026). Si algún día se quiere por correo, ver sección 3.
 - [x] **Enlace a solarstrom.mx** en el pie: se deja (decidido el 05/12/2026) aunque ese sitio tiene el certificado de seguridad vencido desde 2022 y el navegador muestra una advertencia. Para quitarla: en el cPanel de solarstrom.mx, **SSL/TLS Status → Run AutoSSL** (gratis), o pedírselo a su hosting.
 - [ ] Revisar los textos marcados con `CONFIRMAR con el dueño`.
@@ -319,7 +319,7 @@ La región "Central" de DAC para Aguascalientes también está por confirmar.
 - `geodrill.html`: página completa de Geodrill en el estilo claro de SolarStrom (portada con foto, "Segura, cómoda y efectiva", 8 categorías de productos, banda de brocas, marcas, cierre y contacto). Ver pendientes.
 - `insumos-medicos.html`: página de la línea médica y veterinaria en el estilo claro de SolarStrom (portada con logo, qué ofrecemos, inyectores sin aguja con aviso médico, esquema "Principio general", "Antes de elegir un producto de salud", más productos, cierre y contacto). No lleva marcas ni certificaciones. **Oculta por ahora** (ver sección 3, "Ocultar la página de insumos médicos").
 - Todas las páginas de división tienen la misma estructura que SolarStrom (portada con logo, secciones, contacto final y botón para regresar). El botón "Ver más" de cada tarjeta del carrusel lleva a su página. **Marcas (desde el 22/11/2026):** la lista "Marcas que manejamos" (22 logos) solo está en SolarStrom, y "Marcas propias y distribuidas" (Oku, GP Solar, Astrorey, Aufit, Bicentenario, Solar Center y Sunnergy) solo en SolarHeat. Ownlight, SolarWatch, Geodrill y Nuestra historia ya no tienen sección de marcas.
-- `aviso-privacidad.html`: aviso de privacidad completo (datos que se piden, para qué, derechos ARCO, cookies). Falta la razón social.
+- `aviso-privacidad.html`: aviso de privacidad completo (datos que se piden, para qué, derechos ARCO, cookies). Se basa en el aviso que mandó el dueño (2013), corregido y actualizado a la ley de 2025.
 
 Todas las páginas (también el aviso de privacidad, los créditos y la 404) repiten la misma barra superior y el mismo pie. Si cambias el menú o el pie, cámbialo en todas. En `404.html` las direcciones empiezan con `/` (por ejemplo `/index.html`): déjalas así.
 
@@ -384,7 +384,7 @@ Los logos de empresas, certificaciones, clientes y marcas se tomaron de la prese
   - Baterías de almacenamiento: marcas, capacidades, garantía y si se ofrecen sistemas con y sin respaldo (solarstrom.mx no lo detalla; la tarjeta no da cifras ni marcas).
   - Ventajas: vida útil de 20 a 25 años, mantenimiento mínimo, instalación en azoteas, estructuras o lugares sin red eléctrica, e inversores con garantía de 60 meses ampliable a 120.
 - [ ] **Aviso de privacidad**: `aviso-privacidad.html` solo dice "en preparación". Es obligatorio en México (Ley Federal de Protección de Datos Personales en Posesión de los Particulares) porque el formulario recibe datos personales. Cuando esté listo, quita `<meta name="robots" content="noindex">` de esa página y agrégala a `sitemap.xml`.
-- [ ] **Razón social**: por ahora no aparece en ningún texto visible del sitio (el pie dice "© 2026 GreatLife" y el JSON-LD no incluye `legalName`). Decidir con el dueño y con asesoría legal cómo y dónde mostrarla, por ejemplo en el aviso de privacidad, donde normalmente debe identificarse al responsable de los datos.
+- [x] **Razón social** (GreenLife Systems, S.A. de C.V.): aparece en el aviso de privacidad. El pie sigue diciendo "© 2026 GreatLife".
 - [ ] **Endpoint del formulario**: configurar Formspree o Web3Forms (sección 3). Mientras tanto, el formulario abre WhatsApp.
 - [ ] **Logo en mayor resolución o vectorial (SVG)**: el PDF recibido parece contener el logo como imagen (se notan bordes suaves y un fondo no totalmente blanco), no en vectores. Con un SVG el logo y los favicon se verían perfectamente nítidos en cualquier tamaño.
 - [x] **Peso de los logos**: resuelto el 19/11/2026. Las páginas usan copias ligeras (`logo-barra.png`, `logo-pie.png`, `logo-claro-portada.png` y `logo-tarjeta.png`); los originales están en `assets/originales/`. Ver sección 3, "Logo".
