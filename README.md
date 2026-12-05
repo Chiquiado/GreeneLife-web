@@ -210,7 +210,7 @@ Después sube los cambios (`git push`) y, si ya está publicado, pide a Google q
 ### Antes de publicar
 - [x] **Insumos médicos**: ya está OCULTA (desde el 19/11/2026) hasta confirmar COFEPRIS. Ver "Ocultar la página de insumos médicos" para volver a mostrarla.
 - [x] **Aviso de privacidad** redactado (05/12/2026) y agregado al `sitemap.xml`. Falta que el dueño (de preferencia con un abogado) revise los puntos marcados `CONFIRMAR con el dueño` al inicio del aviso.
-- [x] **Razón social**: GreenLife Systems, S.A. de C.V. Ya está en el aviso de privacidad (05/12/2026). Falta que el dueño confirme que el domicilio (Paseo de las Maravillas 317A) y el correo (contacto@ownlight.com.mx) del aviso siguen vigentes.
+- [x] **Razón social**: GreenLife Systems, S.A. de C.V. Ya está en el aviso de privacidad (05/12/2026). Falta que el dueño confirme el domicilio del aviso (Paseo de las Maravillas 317A). El correo es ing.vidal@gmail.com, como en todo el sitio.
 - [x] **Formulario**: se queda abriendo WhatsApp (decidido el 05/12/2026). Si algún día se quiere por correo, ver sección 3.
 - [x] **Enlace a solarstrom.mx** en el pie: se deja (decidido el 05/12/2026) aunque ese sitio tiene el certificado de seguridad vencido desde 2022 y el navegador muestra una advertencia. Para quitarla: en el cPanel de solarstrom.mx, **SSL/TLS Status → Run AutoSSL** (gratis), o pedírselo a su hosting.
 - [ ] Revisar los textos marcados con `CONFIRMAR con el dueño`.
