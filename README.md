@@ -18,6 +18,7 @@ aviso-privacidad.html   Página del aviso de privacidad (basado en el aviso del 
 creditos-imagenes.html  Autores y licencias de las fotos libres (enlazada en el pie)
 404.html                Página "No encontramos esta página" (Netlify y Cloudflare la usan solos)
 _headers                Cabeceras de seguridad y caché para Netlify y Cloudflare Pages
+_redirects              Esconde la carpeta assets/originales/ en Netlify (muestra la 404)
 css/styles.css          Estilos: colores, tipografía y diseño de cada sección
 js/main.js              Comportamiento: menú, calculadora, carrusel, formulario
 site.webmanifest        Íconos grandes para Android
@@ -217,6 +218,8 @@ Después sube los cambios (`git push`) y, si ya está publicado, pide a Google q
 - [ ] Después de publicar, abrir el sitio en un celular real (iPhone y Android) y revisar la portada animada y el menú.
 
 **Lo que ya está listo:** `404.html` y `_headers` funcionan solos en Netlify y Cloudflare Pages, sin configurar nada. La 404 aparece cuando alguien abre una dirección que no existe. `_headers` agrega cabeceras de seguridad sencillas y guarda las imágenes de `assets/` 30 días en el navegador (si reemplazas una foto con el mismo nombre, puede tardar hasta 30 días en verse nueva para quien ya visitó el sitio; súbela con otro nombre si es urgente). No hay ningún paso de "build": se publica la carpeta tal cual.
+
+**Carpeta `assets/originales/`:** es solo un respaldo (fotos y logos tal como llegaron, sin recortar) y ninguna página la usa. Como se publica la carpeta completa, `_redirects` hace que en Netlify quien pida algo de ahí vea la página 404; además `_headers` y `robots.txt` le piden a Google que no la muestre. **Ojo:** la regla de `_redirects` es de Netlify; si usas Cloudflare Pages, esa carpeta sí se podría abrir con el enlace exacto. Para comprobarlo después de publicar, abre `https://greenlife.mx/assets/originales/fotos-reales/negocio-techo.jpg`: debe salir "No encontramos esta página".
 
 Netlify y Cloudflare Pages son gratuitos para un sitio como este, se conectan a repositorios privados de GitHub y vuelven a publicar el sitio cada vez que haces `git push`.
 

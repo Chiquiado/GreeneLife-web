@@ -31,5 +31,11 @@
 /insumos-medicos.html
   X-Robots-Tag: noindex
 
+# --- Carpeta de originales fuera de los buscadores ---
+# Respaldo de _redirects (que es el que de verdad la esconde en Netlify):
+# si algún día se publica en otro servicio, al menos Google no la muestra.
+/assets/originales/*
+  X-Robots-Tag: noindex
+
 # NOTA: no hay Content-Security-Policy a propósito. Una mal hecha rompe las fuentes de Google
 # o el botón de WhatsApp sin avisar; se puede agregar después, probándola con calma.

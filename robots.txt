@@ -1,6 +1,8 @@
 # Instrucciones para los buscadores (Google, Bing...)
 # "Allow: /" permite revisar todo el sitio.
+# "Disallow" pide no revisar la carpeta de originales (respaldo de fotos y logos; ninguna página la usa).
 User-agent: *
 Allow: /
+Disallow: /assets/originales/
 
 Sitemap: https://greenlife.mx/sitemap.xml

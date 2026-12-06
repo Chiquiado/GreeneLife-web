@@ -1,0 +1,11 @@
+# REDIRECCIONES DEL SERVIDOR (Netlify lee este archivo solo)
+# Las líneas que empiezan con "#" son comentarios y no hacen nada.
+# Formato: ruta-que-piden   a-dónde-va   código
+
+# --- Esconder la carpeta de originales ---
+# assets/originales/ guarda las fotos y logos tal como llegaron (sin recortar), solo como respaldo.
+# Ninguna página la usa, así que nadie en internet debe poder abrirla:
+# quien pida algo de ahí ve la página "No encontramos esta página" (404.html).
+# El "!" del final obliga a la regla aunque el archivo sí exista.
+# La carpeta sigue guardada en GitHub y en tu computadora.
+/assets/originales/*   /404.html   404!
